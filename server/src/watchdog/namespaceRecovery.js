@@ -32,14 +32,34 @@ async function recoverNode(node, hostNode, host, log) {
   }
 }
 
+// Containers we stopped whose start failed: `unless-stopped` won't bring them
+// back, so later rounds retry only the start.
+const stoppedByUs = new Set();
+export const _resetStoppedForTests = () => stoppedByUs.clear();
+
 async function restartIfStale(node, hostNode, host, log) {
   const container = await inspectContainer(node.containerName);
-  if (!container?.State.Running) return null;
+  if (!container) {
+    stoppedByUs.delete(node.containerName); // removed or recreated meanwhile: not ours to start
+    return null;
+  }
+  if (!container.State.Running) {
+    if (!stoppedByUs.has(node.containerName)) return null;
+    await startContainer(node.containerName);
+    stoppedByUs.delete(node.containerName);
+    log(`${node.label}: recovered; started again after a failed restart`);
+    return node.label;
+  }
   if (!isManaged(container.Config.Labels) || belongsToAnotherSuite(container.Config.Labels)) return null;
   if (!(startedAt(host) > startedAt(container))) return null;
 
   await stopContainer(node.containerName);
-  await startContainer(node.containerName);
+  try {
+    await startContainer(node.containerName);
+  } catch (err) {
+    stoppedByUs.add(node.containerName);
+    throw new Error(`stopped, but start failed (retrying next round): ${err.message}`);
+  }
   log(`${node.label}: ${hostNode.label} restarted after it; rejoining its network`);
   return node.label;
 }
@@ -73,6 +93,7 @@ let roundRunning = false;
 // null = skipped. A Stack apply recreates these containers itself, and a slow
 // round must not overlap the next. Never rejects: it runs unattended.
 export async function runRecoveryRound() {
+  // Checked only at round start: an apply starting mid-round can overlap (worst case one extra restart).
   if (isApplyRunning() || roundRunning) return null;
   roundRunning = true;
   try {

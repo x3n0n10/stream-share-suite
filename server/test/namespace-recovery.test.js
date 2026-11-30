@@ -5,7 +5,7 @@
 import { test, before, after, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { recoverStaleNamespaces, runRecoveryRound } from "../src/watchdog/namespaceRecovery.js";
+import { recoverStaleNamespaces, runRecoveryRound, _resetStoppedForTests } from "../src/watchdog/namespaceRecovery.js";
 import { componentNodes, VPN_ENABLED_SETTING } from "../src/reconcile/catalog.js";
 import { managedLabels, LABEL_SUITE } from "../src/docker/labels.js";
 import { saveComponentValues } from "../src/store/components.js";
@@ -28,6 +28,7 @@ let requests; // "METHOD /path"
 let containers; // name -> { State, Config }
 let stopGate; // when set, stop requests wait for it
 let failing; // names whose inspect answers 500
+let startFailing; // names whose start answers 500
 let gluetunName;
 let a;
 let b;
@@ -40,6 +41,7 @@ before(async () => {
     const name = m && decodeURIComponent(m[1]);
     if (!m || !containers.has(name)) return res.writeHead(404, { "Content-Type": "application/json" }).end("{}");
     if (m[2] === "stop" && stopGate) await stopGate;
+    if (m[2] === "start" && startFailing.has(name)) return res.writeHead(500, { "Content-Type": "application/json" }).end("{}");
     if (m[2] !== "json") return res.writeHead(204).end();
     if (failing.has(name)) return res.writeHead(500, { "Content-Type": "application/json" }).end("{}");
     res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify(containers.get(name)));
@@ -61,6 +63,8 @@ beforeEach(() => {
   requests = [];
   containers = new Map();
   failing = new Set();
+  startFailing = new Set();
+  _resetStoppedForTests();
   stopGate = null;
   setSetting(VPN_ENABLED_SETTING, "true");
   saveComponentValues("gluetun", GLUETUN_CONFIG);
@@ -148,6 +152,25 @@ test("skips a missing or stopped instance", async () => {
   assert.deepEqual(actions(), []);
 });
 
+test("retries only the start of an instance whose start failed after the stop", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  startFailing.add(a);
+  assert.deepEqual(await recoverStaleNamespaces({ log() {} }), []);
+  assert.match(warn.mock.calls[0].arguments[0], /Instance A.*stopped.*start failed/);
+
+  startFailing.clear();
+  requests = [];
+  containers.set(a, container(OLD, { running: false, labels: ours("a") }));
+  const logged = [];
+  assert.deepEqual(await recoverStaleNamespaces({ log: (m) => logged.push(m) }), ["Instance A"]);
+  assert.deepEqual(actions(), [`POST ${a}/start`]);
+  assert.match(logged[0], /Instance A.*recovered/);
+
+  requests = [];
+  assert.deepEqual(await recoverStaleNamespaces({ log() {} }), []);
+  assert.deepEqual(actions(), []);
+});
+
 test("one failing inspect does not stop the other instance", async (t) => {
   failing.add(a);
   containers.set(b, container(OLD, { labels: ours("b") }));
@@ -164,7 +187,7 @@ test("skips a round while a Stack apply is running", async () => {
   assert.deepEqual(requests, []);
 });
 
-test("skips a round while the previous one is still running", async (t) => {
+test("skips a round while the previous one is still running", { timeout: 5000 }, async (t) => {
   t.mock.method(console, "log", () => {});
   let release;
   stopGate = new Promise((resolve) => (release = resolve));
