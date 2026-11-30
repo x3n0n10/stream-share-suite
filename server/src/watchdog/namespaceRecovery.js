@@ -9,6 +9,7 @@
 import { componentNodes } from "../reconcile/catalog.js";
 import { getComponentValues } from "../store/components.js";
 import { inspectContainer, stopContainer, startContainer } from "../docker/client.js";
+import { isApplyRunning } from "../reconcile/jobs.js";
 import { isManaged, belongsToAnotherSuite } from "../docker/labels.js";
 
 const startedAt = (container) => Date.parse(container.State.StartedAt);
@@ -64,4 +65,27 @@ export async function recoverStaleNamespaces({ log = console.log } = {}) {
     restarted.push(...results.filter(Boolean));
   }
   return restarted;
+}
+
+const INTERVAL_MS = 60 * 1000;
+let roundRunning = false;
+
+// null = skipped. A Stack apply recreates these containers itself, and a slow
+// round must not overlap the next. Never rejects: it runs unattended.
+export async function runRecoveryRound() {
+  if (isApplyRunning() || roundRunning) return null;
+  roundRunning = true;
+  try {
+    return await recoverStaleNamespaces();
+  } catch (err) {
+    console.warn(`namespace recovery: ${err.message}`);
+    return [];
+  } finally {
+    roundRunning = false;
+  }
+}
+
+export function startNamespaceRecovery() {
+  runRecoveryRound();
+  setInterval(runRecoveryRound, INTERVAL_MS).unref();
 }

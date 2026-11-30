@@ -36,7 +36,7 @@ import {
   removeOrphan,
   checkForUpdate,
 } from "../reconcile/reconciler.js";
-import { createJob, appendError, jobLogger, finishJob, getJob } from "../reconcile/jobs.js";
+import { createJob, appendError, jobLogger, finishJob, getJob, isApplyRunning, setApplyRunning } from "../reconcile/jobs.js";
 import { ping, DockerError } from "../docker/client.js";
 import { getSelfContainerName } from "../docker/self.js";
 import {
@@ -94,16 +94,11 @@ function dockerFailure(res, err) {
 // Runs a plan-shaped operation as a background job, answering immediately.
 // Several applies restart the network this very request is being served over,
 // so none of them may be a synchronous held-open request.
-//
-// One at a time: two applies would plan against the same containers and then
-// race to create and remove them.
-let jobRunning = false;
-
 function startJob(res, label, work) {
-  if (jobRunning) {
+  if (isApplyRunning()) {
     return sendError(res, 409, new SuiteError("apply_in_progress", "Another change is still being applied. Wait for it to finish."));
   }
-  jobRunning = true;
+  setApplyRunning(true);
   const job = createJob(label);
   res.status(202).json({ jobId: job.id });
 
@@ -115,7 +110,7 @@ function startJob(res, label, work) {
       appendError(job, err);
       finishJob(job, err);
     } finally {
-      jobRunning = false;
+      setApplyRunning(false);
       // Whatever the job did, what is running may have changed: the sidebar's
       // versions should reflect it on the next poll, not a minute later.
       invalidateVersions();

@@ -12,6 +12,7 @@ import { countUsers } from "./auth/users.js";
 import { countInstances } from "./store/instances.js";
 import { loadConfig } from "./config.js";
 import { startWatchdogScheduler } from "./watchdog/scheduler.js";
+import { startNamespaceRecovery } from "./watchdog/namespaceRecovery.js";
 import { startUpdateScheduler } from "./updates/scheduler.js";
 import { createApp } from "./app.js";
 
@@ -35,6 +36,7 @@ setInterval(pruneExpiredSessions, 24 * 60 * 60 * 1000).unref();
 
 startWatchdogScheduler();
 startUpdateScheduler();
+startNamespaceRecovery();
 
 createApp().listen(PORT, () => {
   const config = loadConfig();
