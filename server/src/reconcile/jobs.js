@@ -10,6 +10,14 @@ import { SuiteError } from "../errors.js";
 
 const jobs = new Map();
 
+// One apply at a time: two would plan against the same containers and then
+// race to create and remove them. Background recovery also stands aside for it.
+let applyRunning = false;
+export const isApplyRunning = () => applyRunning;
+export const setApplyRunning = (running) => {
+  applyRunning = running;
+};
+
 // How long a finished job stays available to be polled one last time before
 // it's cleaned up. Long enough that a frontend tab that was in the background
 // when the job finished still gets to read the final state.
