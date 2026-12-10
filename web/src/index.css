@@ -105,3 +105,44 @@ html[data-nav=pop]::view-transition-old(root), html[data-nav=pop]::view-transiti
   ::view-transition-new(root) { animation: vt-fade-in 150ms ease both !important; }
   ::view-transition-old(root) { animation: vt-fade-out 150ms ease both !important; }
 }
+
+/* Look: tokens, glass, beams, loader. Dark keys off html.dark (useTheme). */
+:root {
+  --ground: linear-gradient(170deg, #e6f6e8 0%, #f5f8f6 55%, #e9f2ed 100%);
+  --beam: #65c86b; --beam-op: 0.55; --tri: #9bf89f;
+  --card: #ffffffad; --chrome: #ffffff8f; --edge: #ffffffd0;
+  --sfg: #14201a; --smuted: #56655c; --rowline: #14201a14; --accent: #3a9a42;
+  --glass-solid: #f7faf8; --glass-strong-solid: #f2f6f3;
+}
+.dark {
+  --ground: linear-gradient(170deg, #0f2318 0%, #08100c 55%, #0c1a13 100%);
+  --beam-op: 0.45;
+  --card: #16251c94; --chrome: #0d171194; --edge: #ffffff1c;
+  --sfg: #eaf5ec; --smuted: #93a89a; --rowline: #ffffff12; --accent: #9bf89f;
+  --glass-solid: #16251c; --glass-strong-solid: #0d1711;
+}
+body { background: var(--ground) fixed; }
+
+.glass, .glass-strong {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+}
+.glass-strong { background: var(--chrome); }
+@supports not (backdrop-filter: blur(1px)) {
+  .glass { background: var(--glass-solid); }
+  .glass-strong { background: var(--glass-strong-solid); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .beams-glide { transition: transform 600ms cubic-bezier(0.6, 0, 0.2, 1); }
+  .beams-drift { will-change: transform; animation: beams-drift 14s ease-in-out infinite alternate; }
+  @keyframes beams-drift { to { transform: translate(-14px, 10px) rotate(-2deg); } }
+  .logo-loader line { stroke-dasharray: 80; stroke-dashoffset: 80; animation: ld-draw 1.8s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+  .logo-loader line:nth-child(2) { animation-delay: 0.12s; }
+  .logo-loader line:nth-child(3) { animation-delay: 0.24s; }
+  .logo-loader polygon { transform-origin: 78px 50px; animation: ld-pop 1.8s cubic-bezier(0.3, 1.6, 0.5, 1) infinite; }
+  @keyframes ld-draw { 0% { stroke-dashoffset: 80; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -80; } }
+  @keyframes ld-pop { 0%, 40% { transform: scale(0); } 55%, 82% { transform: scale(1); } 100% { transform: scale(0); } }
+}

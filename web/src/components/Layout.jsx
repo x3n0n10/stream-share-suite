@@ -139,7 +139,7 @@ export default function Layout({ title, children, headerExtra }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen">
       {/* Desktop sidebar */}
       <aside
         style={{ viewTransitionName: "sidebar" }}

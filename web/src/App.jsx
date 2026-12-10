@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
+import Beams from "./components/Beams.jsx";
 import SignIn from "./pages/SignIn.jsx";
 import { api, setCsrfToken, setUnauthorizedHandler } from "./lib/api.js";
 import { ConfigProvider } from "./lib/ConfigContext.jsx";
@@ -90,6 +91,7 @@ export default function App() {
   return (
     <ConfigProvider config={config}>
       <ActiveStreamsProvider pollIntervalMs={pollIntervalMs}>
+        <Beams />
         <Outlet context={outletContext} />
       </ActiveStreamsProvider>
     </ConfigProvider>
