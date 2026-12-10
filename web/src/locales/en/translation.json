@@ -625,6 +625,10 @@
     }
   },
   "nav": {
+    "home": "Home",
+    "activity": "Activity",
+    "content": "Content",
+    "back": "Back",
     "overview": "Overview",
     "users": "Users",
     "history": "History",

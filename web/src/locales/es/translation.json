@@ -631,6 +631,10 @@
     }
   },
   "nav": {
+    "home": "Inicio",
+    "activity": "Actividad",
+    "content": "Contenido",
+    "back": "Atrás",
     "overview": "Resumen",
     "users": "Usuarios",
     "history": "Historial",

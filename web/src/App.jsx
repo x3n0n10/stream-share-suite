@@ -4,6 +4,7 @@ import Beams from "./components/Beams.jsx";
 import SignIn from "./pages/SignIn.jsx";
 import { api, setCsrfToken, setUnauthorizedHandler } from "./lib/api.js";
 import { ConfigProvider } from "./lib/ConfigContext.jsx";
+import { UpdatesProvider } from "./lib/updates.jsx";
 import { ActiveStreamsProvider } from "./lib/ActiveStreamsContext.jsx";
 
 // Four states, and they have to be distinguished: still checking, no admin
@@ -91,8 +92,10 @@ export default function App() {
   return (
     <ConfigProvider config={config}>
       <ActiveStreamsProvider pollIntervalMs={pollIntervalMs}>
-        <Beams />
-        <Outlet context={outletContext} />
+        <UpdatesProvider>
+          <Beams />
+          <Outlet context={outletContext} />
+        </UpdatesProvider>
       </ActiveStreamsProvider>
     </ConfigProvider>
   );

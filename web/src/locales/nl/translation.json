@@ -625,6 +625,10 @@
     }
   },
   "nav": {
+    "home": "Home",
+    "activity": "Activiteit",
+    "content": "Inhoud",
+    "back": "Terug",
     "overview": "Overzicht",
     "users": "Gebruikers",
     "history": "Geschiedenis",

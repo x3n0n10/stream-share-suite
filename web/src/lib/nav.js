@@ -2,10 +2,10 @@
 // sections, legacy-route redirects and the page-transition direction.
 
 export const DESTINATIONS = [
-  { to: "/", labelKey: "nav.home", icon: "home", end: true },
+  { to: "/", labelKey: "nav.home", icon: "home", end: true, badge: "activeStreams" },
   { to: "/activity", labelKey: "nav.activity", icon: "activity", requiresInstances: true },
   { to: "/content", labelKey: "nav.content", icon: "content", requiresInstances: true },
-  { to: "/settings", labelKey: "nav.settings", icon: "settings" },
+  { to: "/settings", labelKey: "nav.settings", icon: "settings", badge: "updates" },
 ];
 
 export const SETTINGS_SECTIONS = [

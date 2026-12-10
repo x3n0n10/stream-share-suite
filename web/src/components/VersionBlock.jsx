@@ -1,10 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { usePolling } from "../lib/usePolling.js";
-import { api } from "../lib/api.js";
+import { useUpdates } from "../lib/updates.jsx";
 import { IconChevronDown } from "./Icons.jsx";
 
-const REFRESH_MS = 60_000;
 const EXPANDED_KEY = "layout.versionsExpanded";
 
 // How a row's version reads. Values that only say what the image is (rather
@@ -55,12 +53,7 @@ function Row({ label, text, muted, running, latest }) {
 // with none there is simply nothing to show, never an error banner.
 export default function VersionBlock() {
   const { t } = useTranslation();
-  const { data, refresh } = usePolling(() => api.stackVersions(), REFRESH_MS);
-  // Settings fires this after a manual update check so the hint shows at once.
-  useEffect(() => {
-    window.addEventListener("versions:refresh", refresh);
-    return () => window.removeEventListener("versions:refresh", refresh);
-  }, [refresh]);
+  const { versions: data, available: anyUpdate } = useUpdates();
   // Collapsed by default — most visits just want to confirm the Suite is on
   // the version they think it is, not read every component's. Persisted like
   // the sidebar's own collapse state, so it stays open for someone who wants
@@ -76,7 +69,6 @@ export default function VersionBlock() {
   }
 
   if (!data) return null;
-  const anyUpdate = !!data.suite.latest || (data.components ?? []).some((r) => r.latest);
 
   return (
     // The nav above never shrinks below its content, so this block is what
