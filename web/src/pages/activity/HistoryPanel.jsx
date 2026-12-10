@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import AliasLink from "../../components/AliasLink.jsx";
 import Segmented from "../../components/Segmented.jsx";
 import HoursSelect from "../../components/HoursSelect.jsx";
 import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus, Toolbar } from "../../components/common.jsx";
@@ -123,13 +123,12 @@ export default function HistoryPanel({ pollIntervalMs }) {
                           </span>
                         )}
                         {isAliasableId(e.username, e.display_name) && (
-                          <Link
-                            to={`/aliases?ip=${encodeURIComponent(e.username)}`}
-                            title={t("common.addAliasFor", { ip: e.username })}
+                          <AliasLink
+                            ip={e.username}
                             className="ml-1.5 inline-flex items-center align-middle text-slate-400 hover:text-accent-600 dark:text-slate-500 dark:hover:text-accent-400"
                           >
                             <IconTag className="h-3 w-3" />
-                          </Link>
+                          </AliasLink>
                         )}
                       </td>
                       <td className="max-w-[16rem] px-4 py-2.5">
