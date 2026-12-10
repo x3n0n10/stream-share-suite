@@ -2,7 +2,7 @@ import { Navigate, useLocation, useOutletContext, useParams } from "react-router
 import App from "./App.jsx";
 import HomePage from "./pages/Home.jsx";
 import ActivityPage from "./pages/Activity.jsx";
-import Vod from "./pages/Vod.jsx";
+import ContentPage from "./pages/Content.jsx";
 import Vpn from "./pages/Vpn.jsx";
 import Aliases from "./pages/Aliases.jsx";
 import Settings from "./pages/Settings.jsx";
@@ -29,6 +29,7 @@ const withPoll = (Page) => function Wrapped() {
 };
 const Home = withPoll(HomePage);
 const Activity = withPoll(ActivityPage);
+const Content = withPoll(ContentPage);
 
 export const routes = [
   {
@@ -36,7 +37,7 @@ export const routes = [
     children: [
       { path: "/", element: <Home /> },
       { path: "/activity", element: <Activity /> },
-      { path: "/content", element: <Vod /> },
+      { path: "/content", element: <Content /> },
       {
         path: "/settings",
         children: [

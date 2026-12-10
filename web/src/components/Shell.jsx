@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DESTINATIONS, isVisible } from "../lib/nav.js";
 import { ConfirmDialog } from "./common.jsx";
@@ -61,6 +61,20 @@ export default function Shell({ title, back, actions, children }) {
   const settings = items.find((d) => d.icon === "settings");
   const isHome = useLocation().pathname === "/";
   const heading = isHome ? siteTitle : title;
+
+  // Ctrl/Cmd+K: jump to the VOD search and focus it (not while typing elsewhere).
+  const navigate = useNavigate();
+  useEffect(() => {
+    function onKey(e) {
+      if (!(e.key === "k" && (e.ctrlKey || e.metaKey))) return;
+      const el = document.activeElement;
+      if (el?.matches?.("input, textarea, select, [contenteditable]")) return;
+      e.preventDefault();
+      navigate("/content?tab=search", { state: { focusSearch: Date.now() } });
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [navigate]);
 
   useEffect(() => {
     localStorage.setItem("layout.sidebarCollapsed", collapsed ? "1" : "0");
