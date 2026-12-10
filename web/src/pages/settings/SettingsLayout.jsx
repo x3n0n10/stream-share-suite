@@ -1,7 +1,6 @@
 import { Link, Navigate, NavLink, Outlet, useOutletContext, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Shell from "../../components/Shell.jsx";
-import { InShell } from "../../components/Layout.jsx";
 import { SETTINGS_SECTIONS, isVisible } from "../../lib/nav.js";
 import { useNavCaps } from "../../lib/useNavCaps.js";
 import { DESKTOP_QUERY } from "../../lib/useDesktop.js";
@@ -72,12 +71,11 @@ export default function SettingsLayout() {
   const context = useOutletContext();
   const sections = useVisibleSections();
   const def = SETTINGS_SECTIONS.find((s) => s.id === section);
-  if (section && !def) return <Navigate replace to="/settings" />;
+  if (section && !sections.some((s) => s.id === section)) return <Navigate replace to="/settings" />;
 
   return (
     <PlanProvider pollIntervalMs={context?.pollIntervalMs}>
     <Shell title={def ? t(def.labelKey) : t("nav.settings")} back={def ? "/settings" : undefined}>
-      <InShell.Provider value>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           <div className={`glass rounded-2xl p-3 lg:block lg:w-60 lg:shrink-0 ${section ? "hidden" : ""}`}>
             <SectionList sections={sections} />
@@ -87,7 +85,6 @@ export default function SettingsLayout() {
           </div>
         </div>
         <PlanBar />
-      </InShell.Provider>
     </Shell>
     </PlanProvider>
   );

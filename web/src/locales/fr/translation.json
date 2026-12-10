@@ -636,17 +636,13 @@
     "activity": "Activité",
     "content": "Contenu",
     "back": "Retour",
-    "overview": "Vue d'ensemble",
     "users": "Utilisateurs",
     "history": "Historique",
     "leaderboard": "Classement",
     "instances": "Instances",
     "vod": "Recherche VOD",
     "shares": "Liens de partage",
-    "aliases": "Alias",
     "vpn": "VPN",
-    "setup": "Assistant de configuration",
-    "stack": "Stack",
     "settings": "Paramètres",
     "activeStreams": "flux actifs",
     "signOut": "Se déconnecter",
@@ -909,7 +905,6 @@
       "import": "Importer",
       "plan": "Plan"
     },
-    "pendingChanges": "Modifications en attente",
     "dockerUnreachable": "Impossible de joindre le proxy du socket Docker. Définissez DOCKER_PROXY_URL, ou vérifiez que le service docker-socket-proxy est en cours d'exécution et joignable.",
     "card": {
       "notInStack": "Hors de la stack",
@@ -1026,8 +1021,7 @@
   "overview": {
     "nowPlaying": "En cours de lecture",
     "nothingPlaying": "Rien n'est en cours de lecture",
-    "nothingPlayingHint": "Les flux actifs de toutes les instances s'afficheront ici.",
-    "streams": "Flux"
+    "nothingPlayingHint": "Les flux actifs de toutes les instances s'afficheront ici."
   },
   "instances": {
     "started": "Démarré",

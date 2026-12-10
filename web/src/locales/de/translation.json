@@ -630,17 +630,13 @@
     "activity": "Aktivität",
     "content": "Inhalte",
     "back": "Zurück",
-    "overview": "Übersicht",
     "users": "Benutzer",
     "history": "Verlauf",
     "leaderboard": "Bestenliste",
     "instances": "Instanzen",
     "vod": "VOD-Suche",
     "shares": "Freigabelinks",
-    "aliases": "Aliase",
     "vpn": "VPN",
-    "setup": "Einrichtungsassistent",
-    "stack": "Stack",
     "settings": "Einstellungen",
     "activeStreams": "aktive Streams",
     "signOut": "Abmelden",
@@ -898,7 +894,6 @@
       "import": "Import",
       "plan": "Plan"
     },
-    "pendingChanges": "Ausstehende Änderungen",
     "dockerUnreachable": "Der Docker-Socket-Proxy ist nicht erreichbar. Setze DOCKER_PROXY_URL oder prüfe, ob der Dienst docker-socket-proxy läuft und erreichbar ist.",
     "card": {
       "notInStack": "Nicht im Stack",
@@ -1010,8 +1005,7 @@
   "overview": {
     "nowPlaying": "Läuft gerade",
     "nothingPlaying": "Es läuft nichts",
-    "nothingPlayingHint": "Aktive Streams aller Instanzen erscheinen hier.",
-    "streams": "Streams"
+    "nothingPlayingHint": "Aktive Streams aller Instanzen erscheinen hier."
   },
   "instances": {
     "started": "Gestartet",

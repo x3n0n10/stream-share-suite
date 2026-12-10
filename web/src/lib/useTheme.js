@@ -1,6 +1,10 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
-export function useTheme() {
+export const ThemeContext = createContext(["dark", () => {}]);
+// Read the app-wide theme (state lives in App via useThemeState).
+export const useTheme = () => useContext(ThemeContext);
+
+export function useThemeState() {
   const [theme, setTheme] = useState(() => {
     const stored = localStorage.getItem("theme");
     if (stored === "light" || stored === "dark") return stored;

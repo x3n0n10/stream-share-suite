@@ -158,7 +158,7 @@ export default function Shell({ title, back, actions, children }) {
           </div>
           <div className="flex items-center justify-end gap-1 sm:gap-2">
             {actions}
-            <LanguagePicker />
+            <LanguagePicker className="w-[5.75rem] sm:w-auto" />
             {themeBtn}
             <button onClick={() => setSignOutOpen(true)} className={`${iconBtn} lg:hidden`} aria-label={t("nav.signOut")}>
               <IconSignOut className="h-4 w-4" />

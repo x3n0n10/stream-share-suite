@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorText } from "../lib/serverText.js";
 import { api } from "../lib/api.js";
+import LogoMark from "../components/LogoMark.jsx";
 import LanguagePicker from "../components/LanguagePicker.jsx";
 import { Button, ErrorNote, FIELD } from "../components/common.jsx";
 
@@ -38,19 +39,15 @@ export default function SignIn({ setupRequired, onAuthenticated }) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+    <div className="flex min-h-screen items-center justify-center px-4 text-[color:var(--sfg)]">
       <div className="w-full max-w-sm">
-        <div className="mb-6 flex items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="" className="h-9 w-9 rounded-lg" />
-            <span className="text-lg font-semibold text-slate-900 dark:text-white">
-              StreamShare Suite
-            </span>
-          </div>
+        <div className="mb-6 flex flex-col items-center gap-3">
+          <LogoMark className="h-24 w-24 drop-shadow-lg" />
+          <span className="font-[Manrope] text-xl font-extrabold text-slate-900 dark:text-white">StreamShare Suite</span>
           <LanguagePicker />
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="glass rounded-2xl p-6">
           <h1 className="text-base font-semibold text-slate-900 dark:text-white">
             {setupRequired ? t("signIn.createTitle") : t("signIn.signInTitle")}
           </h1>

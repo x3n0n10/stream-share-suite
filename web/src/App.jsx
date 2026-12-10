@@ -5,6 +5,7 @@ import SignIn from "./pages/SignIn.jsx";
 import { api, setCsrfToken, setUnauthorizedHandler } from "./lib/api.js";
 import { ConfigProvider } from "./lib/ConfigContext.jsx";
 import { UpdatesProvider } from "./lib/updates.jsx";
+import { ThemeContext, useThemeState } from "./lib/useTheme.js";
 import { ActiveStreamsProvider } from "./lib/ActiveStreamsContext.jsx";
 
 // Four states, and they have to be distinguished: still checking, no admin
@@ -15,7 +16,16 @@ const SETUP = "setup";
 const SIGNED_OUT = "signed-out";
 const SIGNED_IN = "signed-in";
 
+// Theme state lives here (not in Shell) so sign-in, which has no Shell, gets it too.
 export default function App() {
+  return (
+    <ThemeContext.Provider value={useThemeState()}>
+      <AppInner />
+    </ThemeContext.Provider>
+  );
+}
+
+function AppInner() {
   const [authState, setAuthState] = useState(CHECKING);
   const [config, setConfig] = useState(null);
   const navigate = useNavigate();
@@ -79,13 +89,16 @@ export default function App() {
 
   if (authState !== SIGNED_IN) {
     return (
-      <SignIn
-        setupRequired={authState === SETUP}
-        onAuthenticated={(result) => {
-          setCsrfToken(result.csrfToken);
-          setAuthState(SIGNED_IN);
-        }}
-      />
+      <>
+        <Beams />
+        <SignIn
+          setupRequired={authState === SETUP}
+          onAuthenticated={(result) => {
+            setCsrfToken(result.csrfToken);
+            setAuthState(SIGNED_IN);
+          }}
+        />
+      </>
     );
   }
 

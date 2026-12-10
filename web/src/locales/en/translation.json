@@ -630,17 +630,13 @@
     "activity": "Activity",
     "content": "Content",
     "back": "Back",
-    "overview": "Overview",
     "users": "Users",
     "history": "History",
     "leaderboard": "Leaderboard",
     "instances": "Instances",
     "vod": "VOD search",
     "shares": "Share links",
-    "aliases": "Aliases",
     "vpn": "VPN",
-    "setup": "Setup wizard",
-    "stack": "Stack",
     "settings": "Settings",
     "activeStreams": "active streams",
     "signOut": "Sign out",
@@ -898,7 +894,6 @@
       "import": "Import",
       "plan": "Plan"
     },
-    "pendingChanges": "Pending changes",
     "dockerUnreachable": "Can't reach the Docker socket proxy. Set DOCKER_PROXY_URL, or check that the docker-socket-proxy service is running and reachable.",
     "card": {
       "notInStack": "Not in the stack",
@@ -1010,8 +1005,7 @@
   "overview": {
     "nowPlaying": "Now playing",
     "nothingPlaying": "Nothing is playing",
-    "nothingPlayingHint": "Active streams across every instance will show up here.",
-    "streams": "Streams"
+    "nothingPlayingHint": "Active streams across every instance will show up here."
   },
   "instances": {
     "started": "Started",

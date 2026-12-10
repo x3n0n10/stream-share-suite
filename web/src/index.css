@@ -130,7 +130,7 @@ body { background: var(--ground) fixed; }
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
 }
 .glass-strong { background: var(--chrome); }
-@supports not (backdrop-filter: blur(1px)) {
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: var(--glass-solid); }
   .glass-strong { background: var(--glass-strong-solid); }
 }
