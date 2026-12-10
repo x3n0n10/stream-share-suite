@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { IconAlert, IconRefresh } from "./Icons.jsx";
-import { useDelayedUnmount } from "../lib/useDelayedUnmount.js";
+import Sheet from "./Sheet.jsx";
+import LogoLoader from "./LogoLoader.jsx";
 import { useFormat } from "../lib/useFormat.js";
 import { errorText, messageText } from "../lib/serverText.js";
 
@@ -14,7 +15,7 @@ export function RefreshButton({ onClick }) {
   return (
     <button
       onClick={onClick}
-      className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+      className="glass rounded-full p-2 text-[var(--smuted)] transition-transform hover:text-[var(--sfg)] active:scale-95 motion-reduce:active:scale-100"
       aria-label={t("common.refresh")}
     >
       <IconRefresh className="h-4 w-4" />
@@ -33,10 +34,14 @@ export function PollStatus({ updatedAt, children, className = "" }) {
   );
 }
 
-export function Card({ children, className = "" }) {
+export function Card({ children, className = "", glass = false }) {
   return (
     <div
-      className={`rounded-2xl border border-slate-200/70 bg-white shadow-[0_8px_24px_-6px_rgba(101,200,107,0.12)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-[0_8px_24px_-6px_rgba(155,248,159,0.08)] ${className}`}
+      className={`rounded-2xl ${
+        glass
+          ? "glass"
+          : "border border-slate-200/70 bg-white shadow-[0_8px_24px_-6px_rgba(101,200,107,0.12)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-[0_8px_24px_-6px_rgba(155,248,159,0.08)]"
+      } ${className}`}
     >
       {children}
     </div>
@@ -200,7 +205,7 @@ export function Button({ children, onClick, tone = "default", disabled, loading,
       type={type}
       onClick={onClick}
       disabled={disabled || loading}
-      className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-[background-color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-50 ${toneClasses[tone]}`}
+      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-[background-color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-50 ${toneClasses[tone]}`}
     >
       {loading && (
         <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -212,33 +217,27 @@ export function Button({ children, onClick, tone = "default", disabled, loading,
 
 export function ConfirmDialog({ open, title, body, confirmLabel, tone = "rose", onConfirm, onCancel }) {
   const { t } = useTranslation();
-  const mounted = useDelayedUnmount(open, 150);
-  if (!mounted) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
-      <div
-        className={`absolute inset-0 bg-black/50 transition-opacity duration-150 ease-out ${
-          open ? "opacity-100" : "opacity-0"
-        }`}
-        onClick={onCancel}
-        aria-hidden="true"
-      />
-      <div
-        className={`relative w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-5 shadow-xl transition-[opacity,transform] duration-150 ease-out-smooth motion-reduce:transform-none dark:border-slate-800 dark:bg-slate-900 ${
-          open ? "scale-100 opacity-100" : "scale-95 opacity-0"
-        }`}
-      >
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{title}</h3>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{body}</p>
-        <div className="mt-5 flex justify-end gap-2">
-          <Button tone="ghost" onClick={onCancel}>
-            {t("common.cancel")}
-          </Button>
-          <Button tone={tone} onClick={onConfirm}>
-            {confirmLabel}
-          </Button>
-        </div>
+    <Sheet open={open} onClose={onCancel} title={title}>
+      <p className="text-sm text-[var(--smuted)]">{body}</p>
+      <div className="mt-5 flex justify-end gap-2">
+        <Button tone="ghost" onClick={onCancel}>
+          {t("common.cancel")}
+        </Button>
+        <Button tone={tone} onClick={onConfirm}>
+          {confirmLabel}
+        </Button>
       </div>
+    </Sheet>
+  );
+}
+
+// Full-page loading state.
+export function PageLoader() {
+  const { t } = useTranslation();
+  return (
+    <div className="flex justify-center py-20">
+      <LogoLoader label={t("common.loading")} />
     </div>
   );
 }
