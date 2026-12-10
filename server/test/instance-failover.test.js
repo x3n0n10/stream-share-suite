@@ -148,3 +148,16 @@ test("a peer without a valid port is skipped, not sent as http://host:NaN", () =
   const peers = JSON.parse(envOf("a").FAILOVER_INSTANCES);
   assert.deepEqual(peers.map((p) => p.name), ["C"]);
 });
+
+test("a pass-through peer is left out of FAILOVER_INSTANCES", () => {
+  add("a", 8081, { fallbacks: "b,c" });
+  add("b", 8082, { passThrough: "true" });
+  add("c", 8083);
+  assert.deepEqual(JSON.parse(envOf("a").FAILOVER_INSTANCES).map((p) => p.name), ["C"]);
+});
+
+test("a pass-through instance gets no failover env at all", () => {
+  add("a", 8081, { fallbacks: "b", passThrough: "true" });
+  add("b", 8082, { fallbacks: "a" });
+  assert.deepEqual(envOf("a"), {});
+});
