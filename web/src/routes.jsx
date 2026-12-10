@@ -1,7 +1,7 @@
 import { Navigate, useLocation, useOutletContext, useParams } from "react-router-dom";
 import App from "./App.jsx";
 import HomePage from "./pages/Home.jsx";
-import Users from "./pages/Users.jsx";
+import ActivityPage from "./pages/Activity.jsx";
 import Vod from "./pages/Vod.jsx";
 import Vpn from "./pages/Vpn.jsx";
 import Aliases from "./pages/Aliases.jsx";
@@ -28,7 +28,7 @@ const withPoll = (Page) => function Wrapped() {
   return <Page pollIntervalMs={useOutletContext().pollIntervalMs} />;
 };
 const Home = withPoll(HomePage);
-const Activity = withPoll(Users);
+const Activity = withPoll(ActivityPage);
 
 export const routes = [
   {

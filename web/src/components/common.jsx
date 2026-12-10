@@ -10,6 +10,10 @@ export const FIELD =
   "placeholder:text-slate-400 focus:border-accent-500 focus:outline-none focus:ring-1 " +
   "focus:ring-accent-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white";
 
+export function Toolbar({ children }) {
+  return <div className="mb-4 flex flex-wrap items-center justify-end gap-2">{children}</div>;
+}
+
 export function RefreshButton({ onClick }) {
   const { t } = useTranslation();
   return (

@@ -1,13 +1,12 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import Layout from "../components/Layout.jsx";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus } from "../components/common.jsx";
-import { api } from "../lib/api.js";
-import { usePolling } from "../lib/usePolling.js";
-import { streamTypeText } from "../lib/format.js";
-import { useFormat } from "../lib/useFormat.js";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus, Toolbar } from "../../components/common.jsx";
+import { api } from "../../lib/api.js";
+import { usePolling } from "../../lib/usePolling.js";
+import { streamTypeText } from "../../lib/format.js";
+import { useFormat } from "../../lib/useFormat.js";
 
-export default function Users({ pollIntervalMs }) {
+export default function UsersPanel({ pollIntervalMs }) {
   const { t } = useTranslation();
   const { formatDateTime } = useFormat();
   const [search, setSearch] = useState("");
@@ -34,12 +33,10 @@ export default function Users({ pollIntervalMs }) {
   });
 
   return (
-    <Layout
-      title={t("nav.users")}
-      headerExtra={
+    <>
+      <Toolbar>
         <RefreshButton onClick={refresh} />
-      }
-    >
+      </Toolbar>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <input
           type="search"
@@ -111,6 +108,6 @@ export default function Users({ pollIntervalMs }) {
           </Card>
         )}
       </div>
-    </Layout>
+    </>
   );
 }
