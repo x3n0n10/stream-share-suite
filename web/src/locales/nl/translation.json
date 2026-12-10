@@ -1218,5 +1218,13 @@
       "limits": "Maximaal toegestaan: 24 uur. Maximaal 3 apparaten kunnen tegelijk één link gebruiken.",
       "create": "Link aanmaken"
     }
+  },
+  "home": {
+    "review": "Bekijken",
+    "online": "{{online}}/{{total}} online",
+    "vpnSettings": "VPN-instellingen",
+    "sharedLinks": "Gedeelde links",
+    "activeShares_one": "{{count}} actief",
+    "activeShares_other": "{{count}} actief"
   }
 }

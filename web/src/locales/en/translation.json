@@ -1218,5 +1218,13 @@
       "limits": "Longest allowed: 24 hours. Up to 3 devices can use one link at once.",
       "create": "Create link"
     }
+  },
+  "home": {
+    "review": "Review",
+    "online": "{{online}}/{{total}} online",
+    "vpnSettings": "VPN settings",
+    "sharedLinks": "Shared links",
+    "activeShares_one": "{{count}} active",
+    "activeShares_other": "{{count}} active"
   }
 }

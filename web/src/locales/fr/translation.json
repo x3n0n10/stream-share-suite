@@ -1239,5 +1239,13 @@
       "limits": "Durée maximale autorisée : 24 heures. Jusqu'à 3 appareils peuvent utiliser un même lien en même temps.",
       "create": "Créer le lien"
     }
+  },
+  "home": {
+    "review": "Examiner",
+    "online": "{{online}}/{{total}} en ligne",
+    "vpnSettings": "Réglages VPN",
+    "sharedLinks": "Liens partagés",
+    "activeShares_one": "{{count}} actif",
+    "activeShares_other": "{{count}} actifs"
   }
 }

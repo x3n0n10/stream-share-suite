@@ -1218,5 +1218,13 @@
       "limits": "Maximal erlaubt: 24 Stunden. Bis zu 3 Geräte können einen Link gleichzeitig nutzen.",
       "create": "Link erstellen"
     }
+  },
+  "home": {
+    "review": "Prüfen",
+    "online": "{{online}}/{{total}} online",
+    "vpnSettings": "VPN-Einstellungen",
+    "sharedLinks": "Geteilte Links",
+    "activeShares_one": "{{count}} aktiv",
+    "activeShares_other": "{{count}} aktiv"
   }
 }
