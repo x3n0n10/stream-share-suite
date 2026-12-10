@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 import { Card, Badge, EmptyState, ErrorNote, Button } from "../../components/common.jsx";
 import { IconSearch, IconDownload, IconCopy, IconCheck, IconChevronDown } from "../../components/Icons.jsx";
@@ -75,10 +75,16 @@ function VodActions({ result, state, onDownload, onCopy }) {
 export default function VodSearch() {
   const { t } = useTranslation();
   const inputRef = useRef(null);
-  const focusSearch = useLocation().state?.focusSearch; // set by the Ctrl/Cmd+K shortcut in Shell
+  const location = useLocation();
+  const navigate = useNavigate();
+  const focusSearch = location.state?.focusSearch; // set by the Ctrl/Cmd+K shortcut in Shell
   useEffect(() => {
-    if (focusSearch) inputRef.current?.focus();
-  }, [focusSearch]);
+    if (!focusSearch) return;
+    inputRef.current?.focus();
+    // Clear it so Back/reload doesn't refocus (and pop the phone keyboard).
+    navigate(location.pathname + location.search, { replace: true, state: null });
+  }, [focusSearch]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [loading, setLoading] = useState(false);

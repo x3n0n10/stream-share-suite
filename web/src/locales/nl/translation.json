@@ -1008,6 +1008,7 @@
     "nothingPlayingHint": "Actieve streams van alle instances verschijnen hier."
   },
   "instances": {
+    "streams": "Streams",
     "started": "Gestart",
     "database": "Database",
     "connected": "verbonden",

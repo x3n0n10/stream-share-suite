@@ -145,7 +145,7 @@ export default function Home({ pollIntervalMs }) {
                 </Link>
               </Card>
             )}
-            <button type="button" onClick={() => setInstancesOpen(true)} className="text-left">
+            <button type="button" onClick={() => setInstancesOpen(true)} className="rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
               <Card glass className="p-4">
                 <p className="text-xs font-medium uppercase tracking-wide text-[var(--smuted)]">{t("nav.instances")}</p>
                 <p className="mt-1 text-xl font-semibold">
@@ -218,7 +218,7 @@ function SharesCard({ instances }) {
     <Link viewTransition to="/content?tab=shares">
       <Card glass className="p-4">
         <p className="text-xs font-medium uppercase tracking-wide text-[var(--smuted)]">{t("home.sharedLinks")}</p>
-        <p className="mt-1 text-xl font-semibold">{t("home.activeShares", { count: data ?? 0 })}</p>
+        <p className="mt-1 text-xl font-semibold">{data == null ? "–" : t("home.activeShares", { count: data })}</p>
       </Card>
     </Link>
   );

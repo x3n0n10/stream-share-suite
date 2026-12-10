@@ -1024,6 +1024,7 @@
     "nothingPlayingHint": "Les flux actifs de toutes les instances s'afficheront ici."
   },
   "instances": {
+    "streams": "Flux",
     "started": "Démarré",
     "database": "Base de données",
     "connected": "connecté",

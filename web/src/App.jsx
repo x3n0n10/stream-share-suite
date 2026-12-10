@@ -83,7 +83,9 @@ function AppInner() {
   const pollIntervalMs = config?.pollIntervalMs || 15000;
   const outletContext = useMemo(() => ({ pollIntervalMs, onConfigChanged: loadConfig }), [pollIntervalMs, loadConfig]);
 
-  if (authState === CHECKING) {
+  // Wait for config too: nav caps (aliases/vpn routes) and the poll interval
+  // depend on it, and loadConfig always sets a fallback on error.
+  if (authState === CHECKING || (authState === SIGNED_IN && !config)) {
     return <div className="min-h-screen bg-slate-50 dark:bg-slate-950" />;
   }
 

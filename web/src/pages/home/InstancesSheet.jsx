@@ -30,17 +30,26 @@ export default function InstancesSheet({ open, onClose, instances }) {
               {i.online ? (
                 <>
                   <dl className="mt-3 grid grid-cols-2 gap-y-2 text-sm">
+                    {[
+                      [t("instances.streams"), i.stats?.active_streams ?? i.status?.streams_count],
+                      [t("common.viewers"), i.stats?.active_viewers ?? i.status?.users_count_active],
+                    ].map(([label, n]) => (
+                      <div key={label}>
+                        <dt className="text-xs text-[var(--smuted)]">{label}</dt>
+                        <dd className="font-medium">{n ?? "–"}</dd>
+                      </div>
+                    ))}
                     <div>
                       <dt className="text-xs text-[var(--smuted)]">{t("common.uptime")}</dt>
-                      <dd className="font-medium">{i.instance ? formatDuration(i.instance.uptime_seconds) : "—"}</dd>
+                      <dd className="font-medium">{i.instance ? formatDuration(i.instance.uptime_seconds) : "–"}</dd>
                     </div>
                     <div>
                       <dt className="text-xs text-[var(--smuted)]">{t("instances.started")}</dt>
-                      <dd className="font-medium">{i.instance ? formatDateTime(i.instance.started_at) : "—"}</dd>
+                      <dd className="font-medium">{i.instance ? formatDateTime(i.instance.started_at) : "–"}</dd>
                     </div>
                     <div>
                       <dt className="text-xs text-[var(--smuted)]">{t("instances.database")}</dt>
-                      <dd className="font-medium">{i.instance?.db_connected ? t("instances.connected") : "—"}</dd>
+                      <dd className="font-medium">{i.instance?.db_connected ? t("instances.connected") : "–"}</dd>
                     </div>
                   </dl>
                   <div className="mt-3 flex flex-wrap gap-1.5">

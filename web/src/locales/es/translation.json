@@ -1024,6 +1024,7 @@
     "nothingPlayingHint": "Los streams activos de todas las instancias aparecerán aquí."
   },
   "instances": {
+    "streams": "Streams",
     "started": "Iniciado",
     "database": "Base de datos",
     "connected": "conectada",
