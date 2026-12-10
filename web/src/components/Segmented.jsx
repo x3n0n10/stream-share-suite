@@ -2,7 +2,7 @@ export default function Segmented({ value, onChange, options, className = "" }) 
   const idx = Math.max(0, options.findIndex((o) => o.id === value)); // unknown value = first
   const active = options[idx]?.id;
   return (
-    <div role="tablist" className={`glass relative inline-grid auto-cols-fr grid-flow-col rounded-full p-1 ${className}`}>
+    <div role="tablist" className={`glass relative inline-grid auto-cols-[minmax(0,1fr)] grid-flow-col rounded-full p-1 ${className}`}>
       <span
         aria-hidden="true"
         // 0.5rem = the container's p-1 on both sides; translateX(100%) steps one thumb width.
