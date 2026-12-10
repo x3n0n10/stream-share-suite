@@ -87,8 +87,7 @@ navigation is final from day one and VOD/Shares stay reachable.
 
 ### Settings sections
 
-- **System:** Stack (`/settings/stack`, with its existing Instances /
-  Components / Import tabs and plan panel), VPN & watchdog (`/settings/vpn`:
+- **System:** Stack (`/settings/stack`, Instances / Components / Import tabs), VPN & watchdog (`/settings/vpn`:
   start/stop and watchdog config), Aliases (`/settings/aliases`).
 - **Suite:** General, Backup, Password, API (`/settings/general` etc., the four
   cards of today's Settings page, one per section).
@@ -107,6 +106,26 @@ from today's Instances page: status, uptime, features, subscription, tech
 summary. The **VPN** card shows status plus **Reconnect**; start/stop and
 watchdog live in Settings › VPN & watchdog, and the card links there. The
 **Shared links** card opens Content › Shared links.
+
+### The stack plan: "unsaved changes"
+
+The plan (live comparison of saved config vs. running Docker state, with
+**Apply (n)** and the job log) works like unsaved changes in any app:
+
+- **Phone:** no more fourth "Plan" tab; Stack's tabs are Instances ·
+  Components · Import. When the plan has changes, a slim glass bar floats
+  just above the tab bar ("3 changes ready · Review"). Tapping it opens a
+  bottom sheet with the comparison, Apply and the live log. The sheet stays
+  open while the job runs and ends on a "Done" state once applied.
+- **The bar shows in every Settings section**, not only Stack, since VPN and
+  instance edits produce plan changes too. On the daily pages it stays
+  hidden; the Settings dot covers those.
+- **Desktop:** the side panel stays (visible while editing, resize handle
+  kept), restyled as glass. With nothing pending it collapses to one
+  "Everything matches" line.
+- **Updates use the same path:** "Check for updates" feeds the plan.
+- The plan is polled (at today's interval) only while a Settings page is
+  open, not on the daily pages.
 
 ### Updates surface on the daily side
 
