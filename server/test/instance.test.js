@@ -322,6 +322,7 @@ test("an instance with no caching enabled gets no cache volume at all", async ()
   const spec = await renderInstanceSpec(getComponentValues("instance", key), key);
 
   assert.equal(spec.volumes.some((v) => v.endsWith(":/cache")), false);
+  assert.equal("CACHE_FOLDER" in spec.env, false, "no CACHE_FOLDER without a mounted /cache");
   assert.equal(spec.volumes.some((v) => v.endsWith(":/root")), true, "the config mount is still there");
 });
 
@@ -353,7 +354,7 @@ test("caching on with no cachePath keeps the cache under the data directory, cre
   }
 });
 
-test("disk catalogue storage alone mounts the cache and sets CACHE_FOLDER; memory does not mount it", async () => {
+test("disk catalogue storage or catchup alone mounts the cache and sets CACHE_FOLDER; memory does not mount it", async () => {
   configureStack();
   vpn(false);
   const disk = provisionInstance({ ...PROVIDER, catalogStorage: "disk" });
@@ -361,6 +362,11 @@ test("disk catalogue storage alone mounts the cache and sets CACHE_FOLDER; memor
   assert.ok(diskSpec.volumes.some((v) => v.endsWith(":/cache")));
   assert.equal(diskSpec.env.CATALOG_STORAGE, "disk");
   assert.equal(diskSpec.env.CACHE_FOLDER, "/cache");
+
+  const catchup = provisionInstance({ ...PROVIDER, catchupEnabled: "true" });
+  const catchupSpec = await renderInstanceSpec(getComponentValues("instance", catchup.key), catchup.key);
+  assert.ok(catchupSpec.volumes.some((v) => v.endsWith(":/cache")));
+  assert.equal(catchupSpec.env.CACHE_FOLDER, "/cache");
 
   const mem = provisionInstance(PROVIDER);
   const memSpec = await renderInstanceSpec(getComponentValues("instance", mem.key), mem.key);

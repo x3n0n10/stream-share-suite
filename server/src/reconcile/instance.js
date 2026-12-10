@@ -170,7 +170,7 @@ export async function renderInstanceSpec(values, key) {
   // is not a field.
   env.PORT = String(port);
   env.INSTANCE_NAME = values.displayName || key;
-  if (cachingOn) env.CACHE_FOLDER = CACHE_MOUNT;
+  if (cacheDir) env.CACHE_FOLDER = CACHE_MOUNT;
   env.LDAP_ENABLED = values.authMode === "ldap" ? "true" : "false";
   if (values._apiKey) env.INTERNAL_API_KEY = values._apiKey;
   Object.assign(env, failoverEnv(key, values, listComponents("instance")));
