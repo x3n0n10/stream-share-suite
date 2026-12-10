@@ -625,6 +625,7 @@
     }
   },
   "nav": {
+    "main": "Hauptmenü",
     "home": "Start",
     "activity": "Aktivität",
     "content": "Inhalte",

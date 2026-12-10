@@ -32,13 +32,15 @@ function DestIcon({ item }) {
         </span>
       )}
       {item.badge === "updates" && available && (
-        <span title={t("versions.updateAvailable")} className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-accent-500" />
+        <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-accent-500">
+          <span className="sr-only">{t("versions.updateAvailable")}</span>
+        </span>
       )}
     </span>
   );
 }
 
-const sideBase = "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors";
+const sideBase = "outline-none focus-visible:ring-2 focus-visible:ring-accent-500 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors";
 const sideIdle = "text-slate-600 hover:bg-black/5 dark:text-slate-400 dark:hover:bg-white/10";
 const sideLink = (collapsed) => ({ isActive }) =>
   `${sideBase} ${collapsed ? "justify-center" : ""} ${
@@ -51,13 +53,14 @@ export default function Shell({ title, back, actions, children }) {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem("layout.sidebarCollapsed") === "1");
   const [signOutOpen, setSignOutOpen] = useState(false);
   const config = useConfig();
-  const siteTitle = config?.title || "StreamShare Suite";
+  const siteTitle = config?.title ?? "";
   const hasInstances = (config?.instances?.length ?? 0) > 0;
   const vpnAvailable = !!config?.gluetun?.enabled;
   const items = DESTINATIONS.filter((d) => isVisible(d, { hasInstances, vpnAvailable }));
   const main = items.filter((d) => d.icon !== "settings");
   const settings = items.find((d) => d.icon === "settings");
-  const heading = useLocation().pathname === "/" ? siteTitle : title;
+  const isHome = useLocation().pathname === "/";
+  const heading = isHome ? siteTitle : title;
 
   useEffect(() => {
     localStorage.setItem("layout.sidebarCollapsed", collapsed ? "1" : "0");
@@ -94,7 +97,7 @@ export default function Shell({ title, back, actions, children }) {
           <LogoMark className="h-7 w-7 shrink-0" />
           <span className={`truncate text-sm font-semibold text-slate-900 dark:text-white ${lbl}`}>{siteTitle}</span>
         </div>
-        <nav className="flex flex-col gap-1 px-3">
+        <nav aria-label={t("nav.main")} className="flex flex-col gap-1 px-3">
           {main.map((d) => (
             <NavLink viewTransition key={d.to} to={d.to} end={d.end} title={collapsed ? t(d.labelKey) : undefined} className={sideLink(collapsed)}>
               <DestIcon item={d} />
@@ -134,7 +137,7 @@ export default function Shell({ title, back, actions, children }) {
                 <IconChevronDown className="h-5 w-5 rotate-90" />
               </Link>
             ) : (
-              <LogoMark className="h-7 w-7 shrink-0 lg:hidden" />
+              isHome && <LogoMark className="h-7 w-7 shrink-0 lg:hidden" />
             )}
             <h1 title={heading} className="truncate text-lg font-semibold text-slate-900 dark:text-white">
               {heading}
@@ -155,6 +158,7 @@ export default function Shell({ title, back, actions, children }) {
 
       {/* Phone tab bar */}
       <nav
+        aria-label={t("nav.main")}
         style={{ viewTransitionName: "tabbar", paddingBottom: "env(safe-area-inset-bottom)" }}
         className="glass-strong fixed inset-x-3 bottom-3 z-30 flex rounded-2xl lg:hidden"
       >
@@ -165,7 +169,7 @@ export default function Shell({ title, back, actions, children }) {
             to={d.to}
             end={d.end}
             className={({ isActive }) =>
-              `relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] font-medium ${
+              `relative flex flex-1 flex-col rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-accent-500 items-center gap-0.5 py-2 text-[10px] font-medium ${
                 isActive ? "text-accent-600 dark:text-accent-400" : "text-slate-500"
               }`
             }

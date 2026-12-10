@@ -631,6 +631,7 @@
     }
   },
   "nav": {
+    "main": "Menú principal",
     "home": "Inicio",
     "activity": "Actividad",
     "content": "Contenido",
