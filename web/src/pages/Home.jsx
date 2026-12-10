@@ -34,7 +34,8 @@ function isAliasable(v) {
 
 const PILL = "max-w-full rounded-full px-2 py-0.5 text-[11px]";
 
-function ViewerChips({ viewers, className = "" }) {
+function ViewerChips({ viewers, className = "", truncate = false }) {
+  const trunc = truncate ? "truncate" : "";
   if (!viewers?.length) return null;
   return (
     <div className={`flex flex-wrap gap-1 ${className}`}>
@@ -45,11 +46,11 @@ function ViewerChips({ viewers, className = "" }) {
             ip={viewerId(v)}
             className={`${PILL} flex items-center gap-0.5 border border-dashed border-slate-300 text-slate-500 hover:border-accent-400 hover:text-accent-600 dark:border-slate-600 dark:text-slate-400 dark:hover:border-accent-500 dark:hover:text-accent-400`}
           >
-            <span className="truncate">{viewerLabel(v)}</span>
+            <span className={trunc}>{viewerLabel(v)}</span>
             <IconTag className="h-2.5 w-2.5 shrink-0" />
           </AliasLink>
         ) : (
-          <span key={viewerId(v)} className={`${PILL} truncate bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300`}>
+          <span key={viewerId(v)} className={`${PILL} ${trunc} bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300`}>
             {viewerLabel(v)}
           </span>
         )
@@ -70,9 +71,18 @@ function StreamTitle({ s, showEpg }) {
   );
 }
 
-function FailoverNote({ s }) {
+function FailoverNote({ s, truncate = false }) {
   const { t } = useTranslation();
-  return s.via ? <p className="truncate text-xs text-amber-600 dark:text-amber-400">{failoverNote(s, true, t)}</p> : null;
+  return s.via ? <p className={`${truncate ? "truncate" : ""} text-xs text-amber-600 dark:text-amber-400`}>{failoverNote(s, true, t)}</p> : null;
+}
+
+function ViewerCount({ count }) {
+  return (
+    <span className="flex items-center gap-1 font-medium">
+      <IconUsers className="h-3.5 w-3.5 text-slate-400" />
+      {count}
+    </span>
+  );
 }
 
 const viaBar = (s) => (s.via ? " shadow-[inset_3px_0_0_theme(colors.amber.500)]" : "");
@@ -86,16 +96,18 @@ function NowPlayingList({ streams }) {
         <li key={rowKey(s, idx)} className={`min-w-0 px-4 py-2.5${viaBar(s)}`}>
           <div className="flex items-baseline justify-between gap-3">
             <div className="min-w-0">
-              <StreamTitle s={s} />
+              <StreamTitle s={s} showEpg />
             </div>
             <span className="shrink-0 text-sm text-slate-500 dark:text-slate-400">{s.duration}</span>
           </div>
-          <FailoverNote s={s} />
+          <FailoverNote s={s} truncate />
+          <TechSummary tech={s.tech} className="truncate" />
           <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
             <span className="min-w-0 max-w-full truncate">
               {[s.instanceName, streamTypeText(t, s.stream_type)].filter(Boolean).join(" · ")}
             </span>
-            <ViewerChips viewers={s.viewers} />
+            <ViewerCount count={s.viewer_count} />
+            <ViewerChips viewers={s.viewers} truncate />
           </div>
         </li>
       ))}
@@ -130,10 +142,7 @@ function NowPlayingTable({ streams }) {
                 <Badge tone="slate">{streamTypeText(t, s.stream_type)}</Badge>
               </td>
               <td className="px-4 py-2.5">
-                <span className="flex items-center gap-1 font-medium">
-                  <IconUsers className="h-3.5 w-3.5 text-slate-400" />
-                  {s.viewer_count}
-                </span>
+                <ViewerCount count={s.viewer_count} />
                 <ViewerChips viewers={s.viewers} className="mt-1 max-w-[10rem]" />
               </td>
               <td className="px-4 py-2.5 text-slate-500 dark:text-slate-400">{s.duration}</td>
