@@ -411,6 +411,17 @@ export const INSTANCE_SCHEMA = {
       group: "Failover",
     },
     {
+      key: "passThrough",
+      envVar: "PASS_THROUGH",
+      label: "Pass-through (plain proxy)",
+      help: "Every viewer connection gets its own provider connection, and players see the provider's real connection limit. Turns off catchup, error slates, VOD cache, fallbacks (both ways), tech probe, Discord and connection limits on this instance.",
+      type: "select",
+      options: ["false", "true"],
+      optionLabels: { true: "On", false: "Off" },
+      default: "false",
+      group: "Failover",
+    },
+    {
       key: "extraEnv",
       envVar: null,
       label: "Extra environment variables",

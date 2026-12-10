@@ -1,6 +1,6 @@
 // web/src/pages/stack/InstancesTab.jsx
 import { useEffect, useState } from "react";
-import { Card, Button, FIELD } from "../../components/common.jsx";
+import { Badge, Card, Button, FIELD } from "../../components/common.jsx";
 import SchemaForm from "../../components/SchemaForm.jsx";
 import UseProviderCredentialsButton, { CopyProviderCredentialsButton } from "../../components/UseProviderCredentialsButton.jsx";
 import { IconRefresh, IconEdit, IconTrash } from "../../components/Icons.jsx";
@@ -280,8 +280,9 @@ export default function InstancesTab({
               <li key={instance.key} className="border-b border-slate-200 last:border-b-0 dark:border-slate-800">
                 <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
-                      {instance.displayName}
+                    <p className="flex items-center gap-2 text-sm font-medium text-slate-900 dark:text-white">
+                      <span className="truncate">{instance.displayName}</span>
+                      {instance.passThrough && <Badge>{t("stack.instances.passThrough")}</Badge>}
                     </p>
                     {(instance.containerName || instance.port) && (
                       <p className="mt-0.5 truncate text-xs text-slate-400">

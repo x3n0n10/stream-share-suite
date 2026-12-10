@@ -798,3 +798,8 @@ test("renderEnv emits CATCHUP_PAUSE_GRACE_MINUTES only when catchup is on", () =
   const off = renderEnv(INSTANCE_SCHEMA, { ...PROVIDER, catchupEnabled: "false" });
   assert.equal("CATCHUP_PAUSE_GRACE_MINUTES" in off, false);
 });
+
+test("pass-through defaults off and renders PASS_THROUGH like the other booleans", () => {
+  assert.equal(renderEnv(INSTANCE_SCHEMA, PROVIDER).PASS_THROUGH, "false");
+  assert.equal(renderEnv(INSTANCE_SCHEMA, { ...PROVIDER, passThrough: "true" }).PASS_THROUGH, "true");
+});

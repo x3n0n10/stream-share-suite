@@ -530,6 +530,14 @@
           "label": "Fallback-instances",
           "help": "Wanneer een live-kanaal niet kan starten op deze instance (zijn provider faalt, of al zijn verbindingen zijn in gebruik door andere kijkers), probeer dan deze instances op volgorde. Elk levert het kanaal alleen zolang het een vrije providerverbinding van zichzelf heeft."
         },
+        "passThrough": {
+          "label": "Pass-through (gewone proxy)",
+          "help": "Elke kijkersverbinding krijgt een eigen providerverbinding, en spelers zien de echte verbindingslimiet van de provider. Zet catchup, foutschermen, VOD-cache, fallbacks (beide kanten op), stream-details, Discord en verbindingslimieten op deze instance uit.",
+          "options": {
+            "true": "Aan",
+            "false": "Uit"
+          }
+        },
         "extraEnv": {
           "label": "Extra omgevingsvariabelen",
           "help": "Eén KEY=VALUE per regel, rechtstreeks aan de container doorgegeven — voor elke stream-share-instelling die hierboven niet is gemodelleerd. Niet gevalideerd, en een veld hierboven wint altijd als het dezelfde sleutel instelt."
@@ -737,7 +745,8 @@
     "noneYet": "Nog geen instance om toe te voegen",
     "reason": {
       "notRunning": "draait nog niet",
-      "needsNewer": "vereist een nieuwere StreamShare-versie"
+      "needsNewer": "vereist een nieuwere StreamShare-versie",
+      "passThrough": "Pass-through-instance: kan geen fallback zijn"
     },
     "note": {
       "liveChannel": "{{channel}} van {{via}} getoond in plaats daarvan",
@@ -949,7 +958,8 @@
         "dropDatabase": "Verwijder ook <code>{{database}}</code> en zijn rol. <warn>Dit wist de kijkgeschiedenis permanent.</warn> Laat dit uitgevinkt om de gegevens te behouden.",
         "typeToConfirm": "Typ <strong>{{name}}</strong> om te bevestigen",
         "confirmDrop": "Verwijderen en database wissen"
-      }
+      },
+      "passThrough": "pass-through"
     },
     "plan": {
       "title": "Stackplan",

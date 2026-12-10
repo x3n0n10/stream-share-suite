@@ -748,3 +748,12 @@ test("a container name that could escape the data directory is rejected", async 
     assert.ok(res.body.errors.some((e) => e.key === "containerName"), containerName);
   }
 });
+
+test("the instance list says which instances are pass-through", async () => {
+  const c = await signedInClient(base);
+  const plain = provisionInstance(PROVIDER);
+  const proxy = provisionInstance({ ...PROVIDER, passThrough: "true" });
+  const instances = (await c.get("/api/stack/instances")).body.instances;
+  assert.equal(instances.find((i) => i.key === plain.key).passThrough, false);
+  assert.equal(instances.find((i) => i.key === proxy.key).passThrough, true);
+});

@@ -155,12 +155,15 @@ export function createStackRouter() {
   // picked yet. One that answers with an HTTP error counts as unsupported.
   router.get("/failover-support", async (req, res) => {
     // Managed only: external slugs share the id space with managed keys.
-    const managed = req.config.instances.filter((i) => i.managed);
+    // A pass-through instance refuses fallback requests, so it is listed apart and not probed.
+    const isPassThrough = (i) => getComponentValues("instance", i.id).passThrough === "true";
+    const passThrough = req.config.instances.filter((i) => i.managed && isPassThrough(i)).map((i) => i.id);
+    const managed = req.config.instances.filter((i) => i.managed && !passThrough.includes(i.id));
     const answers = await Promise.all(
       managed.map((i) => fetchFailoverSupport(i, { timeoutMs: 3000 }).catch((e) => (e.status === 502 || e.status === 504 ? null : false)))
     );
     const idsWhere = (answer) => managed.filter((_, n) => answers[n] === answer).map((i) => i.id);
-    res.json({ supported: idsWhere(true), unreachable: idsWhere(null) });
+    res.json({ supported: idsWhere(true), unreachable: idsWhere(null), passThrough });
   });
 
   // Runs the update check now instead of waiting for the daily tick. Awaits the
@@ -411,6 +414,7 @@ export function createStackRouter() {
           url: instanceUrl(row.key, values),
           publicBaseUrl: values.publicBaseUrl || null,
           databaseName: values._dbName || null,
+          passThrough: values.passThrough === "true",
         };
       }),
       portBand: portBand(),

@@ -530,6 +530,14 @@
           "label": "Fallback-Instanzen",
           "help": "Wenn ein Live-Kanal auf dieser Instanz nicht starten kann (ihr Anbieter fällt aus oder alle Verbindungen sind von anderen Zuschauern belegt), probiere diese Instanzen der Reihe nach. Jede liefert den Kanal nur, solange sie eine freie eigene Anbieterverbindung hat."
         },
+        "passThrough": {
+          "label": "Pass-through (einfacher Proxy)",
+          "help": "Jede Zuschauerverbindung erhält eine eigene Anbieterverbindung, und Player sehen das echte Verbindungslimit des Anbieters. Schaltet Catchup, Fehlerbildschirme, VOD-Cache, Fallbacks (in beide Richtungen), Stream-Details, Discord und Verbindungslimits auf dieser Instanz ab.",
+          "options": {
+            "true": "An",
+            "false": "Aus"
+          }
+        },
         "extraEnv": {
           "label": "Zusätzliche Umgebungsvariablen",
           "help": "Ein KEY=VALUE pro Zeile, direkt an den Container übergeben — für jede stream-share-Einstellung, die oben nicht abgebildet ist. Nicht validiert, und ein Feld oben gewinnt immer, wenn es denselben Schlüssel setzt."
@@ -737,7 +745,8 @@
     "noneYet": "Noch keine Instanz zum Hinzufügen",
     "reason": {
       "notRunning": "läuft noch nicht",
-      "needsNewer": "braucht eine neuere StreamShare-Version"
+      "needsNewer": "braucht eine neuere StreamShare-Version",
+      "passThrough": "Pass-through-Instanz: kann kein Fallback sein"
     },
     "note": {
       "liveChannel": "Zeigt stattdessen {{channel}} von {{via}}",
@@ -949,7 +958,8 @@
         "dropDatabase": "Auch <code>{{database}}</code> und ihre Rolle löschen. <warn>Das löscht den Wiedergabeverlauf dauerhaft.</warn> Lass das Häkchen weg, um die Daten zu behalten.",
         "typeToConfirm": "Gib zur Bestätigung <strong>{{name}}</strong> ein",
         "confirmDrop": "Entfernen und Datenbank löschen"
-      }
+      },
+      "passThrough": "Pass-through"
     },
     "plan": {
       "title": "Stack-Plan",

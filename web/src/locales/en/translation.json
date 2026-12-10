@@ -530,6 +530,14 @@
           "label": "Fallback instances",
           "help": "When a live channel cannot start on this instance (its provider fails, or all its connections are in use by other viewers), try these instances in order. Each one serves the channel only while it has a free provider connection of its own."
         },
+        "passThrough": {
+          "label": "Pass-through (plain proxy)",
+          "help": "Every viewer connection gets its own provider connection, and players see the provider's real connection limit. Turns off catchup, error slates, VOD cache, fallbacks (both ways), tech probe, Discord and connection limits on this instance.",
+          "options": {
+            "true": "On",
+            "false": "Off"
+          }
+        },
         "extraEnv": {
           "label": "Extra environment variables",
           "help": "One KEY=VALUE per line, passed straight to the container — for any stream-share setting not modelled above. Not validated, and a field above always wins if it sets the same key."
@@ -737,7 +745,8 @@
     "noneYet": "No instance to add yet",
     "reason": {
       "notRunning": "not running yet",
-      "needsNewer": "needs a newer StreamShare version"
+      "needsNewer": "needs a newer StreamShare version",
+      "passThrough": "Pass-through instance: it cannot act as a fallback"
     },
     "note": {
       "liveChannel": "Showing {{via}}'s {{channel}} instead",
@@ -949,7 +958,8 @@
         "dropDatabase": "Also drop <code>{{database}}</code> and its role. <warn>This deletes its watch history permanently.</warn> Leave it unticked to keep the data.",
         "typeToConfirm": "Type <strong>{{name}}</strong> to confirm",
         "confirmDrop": "Remove and drop database"
-      }
+      },
+      "passThrough": "pass-through"
     },
     "plan": {
       "title": "Stack plan",
