@@ -356,6 +356,7 @@
         "nowPlaying": "Nu aan het afspelen",
         "healthCheck": "Statuscontrole",
         "errorSlates": "Foutschermen",
+        "passThrough": "Pass-through",
         "container": "Container",
         "failover": "Failover"
       },
@@ -667,7 +668,10 @@
     "createAccount": "Account aanmaken"
   },
   "schemaForm": {
-    "advanced": "Geavanceerd"
+    "advanced": "Geavanceerd",
+    "disabledHint": {
+      "passThrough": "Niet beschikbaar in pass-through-modus"
+    }
   },
   "subscription": {
     "title": "Abonnement",

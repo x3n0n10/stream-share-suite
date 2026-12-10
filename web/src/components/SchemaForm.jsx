@@ -8,6 +8,7 @@ import ChannelSearchInput from "./ChannelSearchInput.jsx";
 import DirectiveEnvEditor from "./DirectiveEnvEditor.jsx";
 import ListInput from "./ListInput.jsx";
 import FallbackPicker from "./FallbackPicker.jsx";
+import { allMet, isDisabled } from "../lib/conditions.js";
 
 // Renders a form from field metadata rather than hand-coded JSX — this is
 // the point of the schema registry: a new field on the server is a new row
@@ -40,32 +41,12 @@ export default function SchemaForm({
 
   const groups = useMemo(() => groupFields(fields), [fields]);
 
-  // Mirrors registry.js's conditionMet/isVisible on the server — see that
-  // file for why a condition can also be { any: [...] }. No shared module
-  // between client and server here, same as containerName.js's preview logic
-  // already isn't; this is a preview of the same rule, not a second source
-  // of truth the server would ever defer to.
-  function conditionMet(condition) {
-    if ("any" in condition) return condition.any.some(conditionMet);
-    const depValue = draft[condition.key];
-    return "oneOf" in condition ? condition.oneOf.includes(depValue) : depValue === condition.equals;
-  }
-
-  function isVisible(field) {
-    if (!field.dependsOn) return true;
-    const conditions = Array.isArray(field.dependsOn) ? field.dependsOn : [field.dependsOn];
-    return conditions.every(conditionMet);
-  }
+  const isVisible = (field) => allMet(field.dependsOn, draft);
 
   // A field with `requiredWhen` is only mandatory while that condition holds
   // (a Discord token only with Discord on), so the asterisk must follow it
   // rather than the bare `required` flag.
-  function isRequired(field) {
-    if (!field.required) return false;
-    if (!field.requiredWhen) return true;
-    const conditions = Array.isArray(field.requiredWhen) ? field.requiredWhen : [field.requiredWhen];
-    return conditions.every(conditionMet);
-  }
+  const isRequired = (field) => !!field.required && allMet(field.requiredWhen, draft);
 
   function set(key, value) {
     setDraft((prev) => ({ ...prev, [key]: value }));
@@ -175,6 +156,7 @@ export default function SchemaForm({
 
 function FieldInput({ kind, field, required, value, onChange, extra, componentKey, draft }) {
   const { t } = useTranslation();
+  const disabled = isDisabled(field, draft);
   const text = (part, fallback) => fieldText(t, kind, field.key, part, fallback);
   const label = text("label", field.label);
   const help = field.help && text("help", field.help);
@@ -224,7 +206,16 @@ function FieldInput({ kind, field, required, value, onChange, extra, componentKe
         {label}
         {required && <span className="text-rose-500"> *</span>}
       </span>
-      {renderControl(shown, value, onChange, extra, componentKey, draft)}
+      {/* A disabled fieldset disables every control inside, custom editors
+          (FallbackPicker, ErrorSlateEditor) included, without touching values. */}
+      <fieldset disabled={disabled} className={`min-w-0 ${disabled ? "pointer-events-none opacity-50" : ""}`}>
+        {renderControl(shown, value, onChange, extra, componentKey, draft)}
+      </fieldset>
+      {disabled && field.disabledHint && (
+        <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
+          {t(`schemaForm.disabledHint.${field.disabledHint}`)}
+        </span>
+      )}
       {hint && <span className="text-[11px] text-slate-400 dark:text-slate-500">{hint}</span>}
     </Wrapper>
   );

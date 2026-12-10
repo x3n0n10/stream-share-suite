@@ -356,6 +356,7 @@
         "nowPlaying": "Läuft gerade",
         "healthCheck": "Health-Check",
         "errorSlates": "Fehlerbildschirme",
+        "passThrough": "Pass-through",
         "container": "Container",
         "failover": "Failover"
       },
@@ -667,7 +668,10 @@
     "createAccount": "Konto erstellen"
   },
   "schemaForm": {
-    "advanced": "Erweitert"
+    "advanced": "Erweitert",
+    "disabledHint": {
+      "passThrough": "Im Pass-through-Modus nicht verfügbar"
+    }
   },
   "subscription": {
     "title": "Abo",

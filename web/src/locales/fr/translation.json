@@ -362,6 +362,7 @@
         "nowPlaying": "En cours de lecture",
         "healthCheck": "Vérification d'état",
         "errorSlates": "Écrans d'erreur",
+        "passThrough": "Pass-through",
         "container": "Conteneur",
         "failover": "Basculement"
       },
@@ -673,7 +674,10 @@
     "createAccount": "Créer le compte"
   },
   "schemaForm": {
-    "advanced": "Avancé"
+    "advanced": "Avancé",
+    "disabledHint": {
+      "passThrough": "Indisponible en mode pass-through"
+    }
   },
   "subscription": {
     "title": "Abonnement",

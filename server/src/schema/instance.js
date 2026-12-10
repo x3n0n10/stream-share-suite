@@ -24,6 +24,9 @@
 
 import { CONTAINER_NAME_RULE } from "./registry.js";
 
+// Features pass-through turns off: the form greys them out (values kept).
+const PASS_THROUGH_DISABLES = { disabledWhen: { key: "passThrough", equals: "true" }, disabledHint: "passThrough" };
+
 export const INSTANCE_SCHEMA = {
   kind: "instance",
   label: "StreamShare instance",
@@ -186,6 +189,7 @@ export const INSTANCE_SCHEMA = {
     // it from that field rather than asking a second time.
     {
       key: "discordEnabled",
+      ...PASS_THROUGH_DISABLES,
       envVar: null,
       label: "Enable Discord bot",
       type: "select",
@@ -196,6 +200,7 @@ export const INSTANCE_SCHEMA = {
     },
     {
       key: "discordBotToken",
+      ...PASS_THROUGH_DISABLES,
       envVar: "DISCORD_BOT_TOKEN",
       label: "Bot token",
       group: "Discord",
@@ -205,6 +210,7 @@ export const INSTANCE_SCHEMA = {
     },
     {
       key: "discordAdminRoleId",
+      ...PASS_THROUGH_DISABLES,
       envVar: "DISCORD_ADMIN_ROLE_ID",
       label: "Admin role ID",
       help: "Optional. A Discord role ID granted admin-level bot commands.",
@@ -216,6 +222,7 @@ export const INSTANCE_SCHEMA = {
     // --- caching ------------------------------------------------------------
     {
       key: "vodCacheEnabled",
+      ...PASS_THROUGH_DISABLES,
       envVar: "VOD_CACHE_ENABLED",
       label: "Cache VOD locally",
       help: "Stores the VOD streams on the Docker host temporarily for faster and uninterrupted access.",
@@ -227,6 +234,7 @@ export const INSTANCE_SCHEMA = {
     },
     {
       key: "catchupEnabled",
+      ...PASS_THROUGH_DISABLES,
       envVar: "CATCHUP_ENABLED",
       label: "Buffer live channels for catchup",
       help: "Adds catchup (pause and rewind) functionality to any channel if not already offered by the provider. Starts buffering when a channel is first viewed, and keeps the last few hours of it.",
@@ -238,6 +246,7 @@ export const INSTANCE_SCHEMA = {
     },
     {
       key: "catchupDurationHours",
+      ...PASS_THROUGH_DISABLES,
       envVar: "CATCHUP_DURATION_HOURS",
       label: "Hours of catchup to keep",
       group: "Caching",
@@ -246,6 +255,7 @@ export const INSTANCE_SCHEMA = {
     },
     {
       key: "catchupPauseGraceMinutes",
+      ...PASS_THROUGH_DISABLES,
       envVar: "CATCHUP_PAUSE_GRACE_MINUTES",
       label: "Minutes a paused channel is kept",
       help: 'How long a paused channel keeps its provider connection and keeps recording. While it is paused, other viewers get a fallback or an "in use" message.',
@@ -285,6 +295,7 @@ export const INSTANCE_SCHEMA = {
     // would silently undo an operator's extraEnv STREAM_TECH_PROBE_ENABLED=true.
     {
       key: "streamTechProbeEnabled",
+      ...PASS_THROUGH_DISABLES,
       envVar: "STREAM_TECH_PROBE_ENABLED",
       label: "Show stream details",
       help: "Shows the video, audio and subtitle tracks of each stream under Now playing on the Overview. Uses no extra provider connection.",
@@ -346,6 +357,7 @@ export const INSTANCE_SCHEMA = {
     // computing the path from there.
     {
       key: "errorSlateEnabled",
+      ...PASS_THROUGH_DISABLES,
       envVar: "ERROR_SLATE_ENABLED",
       label: "Show error slates",
       help: "Streams a synthetic error slate to viewers instead of failing outright when the upstream provider errors.",
@@ -357,6 +369,7 @@ export const INSTANCE_SCHEMA = {
     },
     {
       key: "errorSlateMessages",
+      ...PASS_THROUGH_DISABLES,
       envVar: null,
       label: "Custom messages",
       help: "Override the default message shown for a numeric HTTP status code, or for a connection-level failure with no status code of its own: UNREACHABLE, TIMEOUT, DNS, or TLS; or NO_RECORDING for catchup with no recording at the requested time, or IN_USE when every connection is taken by other viewers. Leave a code out to keep its default.",
@@ -367,6 +380,7 @@ export const INSTANCE_SCHEMA = {
     },
     {
       key: "errorSlateRetryMaxMinutes",
+      ...PASS_THROUGH_DISABLES,
       envVar: "ERROR_SLATE_RETRY_MAX_MINUTES",
       label: "Retry for (minutes)",
       help: "How long to keep retrying the upstream provider behind the slate before giving up on that request.",
@@ -375,6 +389,17 @@ export const INSTANCE_SCHEMA = {
       dependsOn: { key: "errorSlateEnabled", equals: "true" },
     },
     // --- the container itself -----------------------------------------------
+    {
+      key: "passThrough",
+      envVar: "PASS_THROUGH",
+      label: "Pass-through (plain proxy)",
+      help: "Every viewer connection gets its own provider connection, and players see the provider's real connection limit. Turns off catchup, error slates, VOD cache, fallbacks (both ways), tech probe, Discord and connection limits on this instance.",
+      type: "select",
+      options: ["false", "true"],
+      optionLabels: { true: "On", false: "Off" },
+      default: "false",
+      group: "Pass-through",
+    },
     {
       key: "image",
       envVar: null,
@@ -403,22 +428,12 @@ export const INSTANCE_SCHEMA = {
     },
     {
       key: "fallbacks",
+      ...PASS_THROUGH_DISABLES,
       envVar: null,
       label: "Fallback instances",
       help: "When a live channel cannot start on this instance (its provider fails, or all its connections are in use by other viewers), try these instances in order. Each one serves the channel only while it has a free provider connection of its own.",
       type: "fallbacks",
       default: "",
-      group: "Failover",
-    },
-    {
-      key: "passThrough",
-      envVar: "PASS_THROUGH",
-      label: "Pass-through (plain proxy)",
-      help: "Every viewer connection gets its own provider connection, and players see the provider's real connection limit. Turns off catchup, error slates, VOD cache, fallbacks (both ways), tech probe, Discord and connection limits on this instance.",
-      type: "select",
-      options: ["false", "true"],
-      optionLabels: { true: "On", false: "Off" },
-      default: "false",
       group: "Failover",
     },
     {
