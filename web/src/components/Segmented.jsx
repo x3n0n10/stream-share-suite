@@ -1,7 +1,8 @@
 export default function Segmented({ value, onChange, options, className = "" }) {
-  const idx = Math.max(0, options.findIndex((o) => o.id === value));
+  const idx = Math.max(0, options.findIndex((o) => o.id === value)); // unknown value = first
+  const active = options[idx]?.id;
   return (
-    <div role="tablist" className={`glass relative inline-flex rounded-full p-1 ${className}`}>
+    <div role="tablist" className={`glass relative inline-grid auto-cols-fr grid-flow-col rounded-full p-1 ${className}`}>
       <span
         aria-hidden="true"
         // 0.5rem = the container's p-1 on both sides; translateX(100%) steps one thumb width.
@@ -13,10 +14,10 @@ export default function Segmented({ value, onChange, options, className = "" }) 
           key={o.id}
           type="button"
           role="tab"
-          aria-selected={o.id === value}
+          aria-selected={o.id === active}
           onClick={() => onChange(o.id)}
-          className={`relative z-10 flex-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
-            o.id === value ? "text-white" : "text-[var(--smuted)] hover:text-[var(--sfg)]"
+          className={`relative z-10 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+            o.id === active ? "text-white" : "text-[var(--smuted)] hover:text-[var(--sfg)]"
           }`}
         >
           {o.label}

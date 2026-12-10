@@ -8,8 +8,10 @@ export function withTab(search, id) {
   return p;
 }
 
-export function useTabParam(defaultId) {
+// `ids` (optional) lists the valid tabs; an unknown ?tab= falls back to the default.
+export function useTabParam(defaultId, ids) {
   const [params, setParams] = useSearchParams();
   const setId = useCallback((id) => setParams((prev) => withTab(prev, id), { replace: true }), [setParams]);
-  return [params.get("tab") || defaultId, setId];
+  const tab = params.get("tab");
+  return [tab && (!ids || ids.includes(tab)) ? tab : defaultId, setId];
 }
