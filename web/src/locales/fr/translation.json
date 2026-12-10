@@ -970,6 +970,12 @@
     },
     "plan": {
       "title": "Plan de la stack",
+      "bar_one": "{{count}} modification prête",
+      "bar_other": "{{count}} modifications prêtes",
+      "bar_many": "{{count}} modifications prêtes",
+      "review": "Examiner",
+      "allMatch": "Tout correspond",
+      "done": "Terminé",
       "nothingToApply": "Rien à appliquer",
       "apply_one": "Appliquer {{count}} modification",
       "apply_other": "Appliquer {{count}} modifications",

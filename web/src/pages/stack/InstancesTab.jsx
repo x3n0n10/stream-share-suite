@@ -1,6 +1,7 @@
 // web/src/pages/stack/InstancesTab.jsx
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card, Button, FIELD } from "../../components/common.jsx";
+import Sheet from "../../components/Sheet.jsx";
 import SchemaForm from "../../components/SchemaForm.jsx";
 import UseProviderCredentialsButton, { CopyProviderCredentialsButton } from "../../components/UseProviderCredentialsButton.jsx";
 import { IconRefresh, IconEdit, IconTrash } from "../../components/Icons.jsx";
@@ -72,15 +73,17 @@ function RemoveInstanceDialog({ instance, dropDatabase, onToggleDrop, onConfirm,
     if (!instance) setTyped("");
   }, [instance]);
 
-  if (!instance) return null;
+  // Sheet keeps rendering through its exit animation, so hold the last instance.
+  const last = useRef(null);
+  if (instance) last.current = instance;
+  const shown = last.current;
+  if (!shown) return null;
 
-  const confirmed = !dropDatabase || typed === instance.displayName;
+  const confirmed = !dropDatabase || typed === shown.displayName;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
-      <div className="absolute inset-0 bg-black/50" onClick={onCancel} aria-hidden="true" />
-      <div className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{t("stack.instances.removeDialog.title", { name: instance.displayName })}</h3>
+    <Sheet open={!!instance} onClose={onCancel} title={t("stack.instances.removeDialog.title", { name: shown.displayName })}>
+      <div>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{t("stack.instances.removeDialog.body")}</p>
 
         <label className="mt-4 flex items-start gap-2 rounded-lg border border-slate-200 p-3 dark:border-slate-800">
@@ -93,7 +96,7 @@ function RemoveInstanceDialog({ instance, dropDatabase, onToggleDrop, onConfirm,
           <span className="text-xs text-slate-600 dark:text-slate-400">
             <Trans
               i18nKey="stack.instances.removeDialog.dropDatabase"
-              values={{ database: instance.databaseName }}
+              values={{ database: shown.databaseName }}
               components={{
                 code: <code className="rounded bg-slate-100 px-1 dark:bg-slate-800" />,
                 warn: <strong className="text-rose-600 dark:text-rose-400" />,
@@ -107,7 +110,7 @@ function RemoveInstanceDialog({ instance, dropDatabase, onToggleDrop, onConfirm,
             <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
               <Trans
                 i18nKey="stack.instances.removeDialog.typeToConfirm"
-                values={{ name: instance.displayName }}
+                values={{ name: shown.displayName }}
                 components={{ strong: <strong /> }}
               />
             </span>
@@ -129,7 +132,7 @@ function RemoveInstanceDialog({ instance, dropDatabase, onToggleDrop, onConfirm,
           </Button>
         </div>
       </div>
-    </div>
+    </Sheet>
   );
 }
 

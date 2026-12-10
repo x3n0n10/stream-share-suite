@@ -5,6 +5,8 @@ import { Trans, useTranslation } from "react-i18next";
 import { serverText, jobLine, errorText } from "../../lib/serverText.js";
 import { useFormat } from "../../lib/useFormat.js";
 import { catalogText } from "../../lib/schemaKeys.js";
+import { api } from "../../lib/api.js";
+import { usePlan, usePlanJob } from "../settings/PlanContext.jsx";
 import { Card, Badge, Button, ErrorNote, ConfirmDialog } from "../../components/common.jsx";
 
 // How each plan action reads on screen. The wording matters more than usual
@@ -175,19 +177,21 @@ function JobLog({ job }) {
 // The live diff between stored config and real Docker state, plus Apply and
 // the job log — this is what stays visible regardless of which other tab is
 // open, since editing any of them changes what this shows.
-export default function PlanPanel({ plan, planError, components, busy, job, onApply, onConfirmRemoveOrphan }) {
+export default function PlanPanel({ components = [] }) {
   const { t } = useTranslation();
+  const { plan, planError, busy, runJob } = usePlan();
+  const job = usePlanJob();
   const [orphanToConfirm, setOrphanToConfirm] = useState(null);
 
   async function confirmRemoveOrphan() {
     const target = orphanToConfirm;
     setOrphanToConfirm(null);
-    await onConfirmRemoveOrphan(target);
+    await runJob(() => api.removeOrphan(target.containerId));
   }
 
   return (
     <div className="flex flex-col gap-4">
-      {planError && <ErrorNote message={planError} />}
+      {planError && <ErrorNote message={errorText(planError, t)} />}
 
       {plan && (
         <Card className="overflow-hidden">
@@ -214,7 +218,7 @@ export default function PlanPanel({ plan, planError, components, busy, job, onAp
           )}
 
           <div className="flex flex-wrap gap-2 border-t border-slate-200 px-5 py-4 dark:border-slate-800">
-            <Button tone="accent" onClick={onApply} loading={busy} disabled={busy || plan.summary.changes === 0}>
+            <Button tone="accent" onClick={() => runJob(() => api.applyStack())} loading={busy} disabled={busy || plan.summary.changes === 0}>
               {plan.summary.changes === 0
                 ? t("stack.plan.nothingToApply")
                 : t("stack.plan.apply", { count: plan.summary.changes })}

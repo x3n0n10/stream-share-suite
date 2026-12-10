@@ -959,6 +959,11 @@
     },
     "plan": {
       "title": "Stackplan",
+      "bar_one": "{{count}} wijziging klaar",
+      "bar_other": "{{count}} wijzigingen klaar",
+      "review": "Bekijken",
+      "allMatch": "Alles komt overeen",
+      "done": "Klaar",
       "nothingToApply": "Niets toe te passen",
       "apply_one": "{{count}} wijziging toepassen",
       "apply_other": "{{count}} wijzigingen toepassen",

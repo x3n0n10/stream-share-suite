@@ -970,6 +970,12 @@
     },
     "plan": {
       "title": "Plan del stack",
+      "bar_one": "{{count}} cambio listo",
+      "bar_other": "{{count}} cambios listos",
+      "bar_many": "{{count}} cambios listos",
+      "review": "Revisar",
+      "allMatch": "Todo coincide",
+      "done": "Hecho",
       "nothingToApply": "Nada que aplicar",
       "apply_one": "Aplicar {{count}} cambio",
       "apply_other": "Aplicar {{count}} cambios",

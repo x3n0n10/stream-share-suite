@@ -959,6 +959,11 @@
     },
     "plan": {
       "title": "Stack-Plan",
+      "bar_one": "{{count}} Änderung bereit",
+      "bar_other": "{{count}} Änderungen bereit",
+      "review": "Prüfen",
+      "allMatch": "Alles stimmt überein",
+      "done": "Fertig",
       "nothingToApply": "Nichts anzuwenden",
       "apply_one": "{{count}} Änderung anwenden",
       "apply_other": "{{count}} Änderungen anwenden",

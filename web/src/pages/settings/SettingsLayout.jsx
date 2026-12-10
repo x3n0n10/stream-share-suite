@@ -4,8 +4,11 @@ import Shell from "../../components/Shell.jsx";
 import { InShell } from "../../components/Layout.jsx";
 import { SETTINGS_SECTIONS, isVisible } from "../../lib/nav.js";
 import { useNavCaps } from "../../lib/useNavCaps.js";
+import { DESKTOP_QUERY } from "../../lib/useDesktop.js";
 import { IconChevronDown } from "../../components/Icons.jsx";
-import Stack from "../Stack.jsx";
+import StackSettings from "./StackSettings.jsx";
+import { PlanProvider } from "./PlanContext.jsx";
+import PlanBar from "./PlanBar.jsx";
 import VpnSettings from "./VpnSettings.jsx";
 import AliasesSettings from "./AliasesSettings.jsx";
 import General from "./General.jsx";
@@ -13,9 +16,8 @@ import Backup from "./Backup.jsx";
 import Password from "./Password.jsx";
 import Api from "./Api.jsx";
 
-const PAGES = { stack: Stack, vpn: VpnSettings, aliases: AliasesSettings, general: General, backup: Backup, password: Password, api: Api };
+const PAGES = { stack: StackSettings, vpn: VpnSettings, aliases: AliasesSettings, general: General, backup: Backup, password: Password, api: Api };
 const GROUPS = ["system", "suite"];
-const DESKTOP = "(min-width: 1024px)";
 
 const row = "flex items-center justify-between gap-3 rounded-xl px-3 py-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent-500";
 const idle = "text-slate-700 hover:bg-black/5 dark:text-slate-300 dark:hover:bg-white/10";
@@ -28,7 +30,7 @@ function useVisibleSections() {
 // Index route: desktop jumps to the first section, phone shows the list.
 export function SettingsIndex() {
   const first = useVisibleSections()[0];
-  return first && window.matchMedia(DESKTOP).matches ? <Navigate replace to={`/settings/${first.id}`} /> : null;
+  return first && window.matchMedia(DESKTOP_QUERY).matches ? <Navigate replace to={`/settings/${first.id}`} /> : null;
 }
 
 function SectionList({ sections }) {
@@ -73,6 +75,7 @@ export default function SettingsLayout() {
   if (section && !def) return <Navigate replace to="/settings" />;
 
   return (
+    <PlanProvider pollIntervalMs={context?.pollIntervalMs}>
     <Shell title={def ? t(def.labelKey) : t("nav.settings")} back={def ? "/settings" : undefined}>
       <InShell.Provider value>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
@@ -83,8 +86,10 @@ export default function SettingsLayout() {
             <Outlet context={context} />
           </div>
         </div>
+        <PlanBar />
       </InShell.Provider>
     </Shell>
+    </PlanProvider>
   );
 }
 
