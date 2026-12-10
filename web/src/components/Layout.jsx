@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useDelayedUnmount } from "../lib/useDelayedUnmount.js";
+import { isVisible } from "../lib/nav.js";
 import { ConfirmDialog } from "./common.jsx";
 import VersionBlock from "./VersionBlock.jsx";
 import {
@@ -50,16 +51,6 @@ const NAV_ITEMS = [
 // reachable through the hamburger drawer. Filtering (rather than a fixed
 // slice) keeps this list in sync if NAV_ITEMS is ever reordered.
 const MOBILE_NAV_PATHS = ["/", "/history", "/vpn", "/vod"];
-
-// An item with no gating flag is always visible. requiresInstances/requiresVpn
-// hide it until config confirms the condition holds — see Layout()'s
-// hasInstances/vpnAvailable, sourced from GET /api/config's instances[] and
-// gluetun.enabled (server/src/routes/index.js).
-function isNavItemVisible(item, { hasInstances, vpnAvailable }) {
-  if (item.requiresInstances && !hasInstances) return false;
-  if (item.requiresVpn && !vpnAvailable) return false;
-  return true;
-}
 
 // A nav icon, with a count bubble on its corner when the item has a badge and
 // the count is above zero. The count is also read out for screen readers.
@@ -125,7 +116,7 @@ export default function Layout({ title, children, headerExtra }) {
   const hasInstances = (config?.instances?.length ?? 0) > 0;
   const vpnAvailable = !!config?.gluetun?.enabled;
   const visibleNavItems = NAV_ITEMS.filter(
-    (item) => item.separator || isNavItemVisible(item, { hasInstances, vpnAvailable })
+    (item) => item.separator || isVisible(item, { hasInstances, vpnAvailable })
   );
   const mobileNavItems = visibleNavItems.filter(
     (item) => !item.separator && MOBILE_NAV_PATHS.includes(item.to)
