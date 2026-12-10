@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import Layout from "../components/Layout.jsx";
-import HoursSelect from "../components/HoursSelect.jsx";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus } from "../components/common.jsx";
-import { api } from "../lib/api.js";
-import { usePolling } from "../lib/usePolling.js";
-import { streamTypeText } from "../lib/format.js";
-import { useFormat } from "../lib/useFormat.js";
+import HoursSelect from "../../components/HoursSelect.jsx";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus, Toolbar } from "../../components/common.jsx";
+import { api } from "../../lib/api.js";
+import { usePolling } from "../../lib/usePolling.js";
+import { streamTypeText } from "../../lib/format.js";
+import { useFormat } from "../../lib/useFormat.js";
 
 function BarRow({ primary, secondary, meta, value, max }) {
   const pct = max > 0 ? Math.max(4, Math.round((value / max) * 100)) : 0;
@@ -26,7 +25,7 @@ function BarRow({ primary, secondary, meta, value, max }) {
   );
 }
 
-export default function Leaderboard({ pollIntervalMs }) {
+export default function LeaderboardPanel({ pollIntervalMs }) {
   const { t } = useTranslation();
   const { formatDuration, formatNumber } = useFormat();
   const [hours, setHours] = useState(24);
@@ -42,15 +41,11 @@ export default function Leaderboard({ pollIntervalMs }) {
   const maxUserSeconds = Math.max(1, ...users.map((u) => u.watch_seconds));
 
   return (
-    <Layout
-      title={t("nav.leaderboard")}
-      headerExtra={
-        <>
-          <HoursSelect hours={hours} onChange={setHours} />
-          <RefreshButton onClick={refresh} />
-        </>
-      }
-    >
+    <>
+      <Toolbar>
+        <HoursSelect hours={hours} onChange={setHours} />
+        <RefreshButton onClick={refresh} />
+      </Toolbar>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <PollStatus updatedAt={updatedAt}>{t("leaderboard.summed")}</PollStatus>
         {error && <RefreshError error={error} />}
@@ -112,6 +107,6 @@ export default function Leaderboard({ pollIntervalMs }) {
           ))}
         </div>
       )}
-    </Layout>
+    </>
   );
 }

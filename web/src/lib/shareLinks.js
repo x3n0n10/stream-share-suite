@@ -76,3 +76,8 @@ export function formatWindow(startsAt, endsAt, t, weekday) {
   const sameDay = startsAt.toDateString() === endsAt.toDateString();
   return t("shareLinks.windowRange", { start: day(startsAt), end: sameDay ? clock(endsAt) : day(endsAt) });
 }
+
+// Active links across several instances' share lists (arrays of share objects).
+export function countActive(lists, now) {
+  return lists.flat().filter((s) => shareState(s, now) === "active").length;
+}

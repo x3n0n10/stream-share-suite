@@ -640,6 +640,11 @@
     }
   },
   "nav": {
+    "main": "Menú principal",
+    "home": "Inicio",
+    "activity": "Actividad",
+    "content": "Contenido",
+    "back": "Atrás",
     "overview": "Resumen",
     "users": "Usuarios",
     "history": "Historial",
@@ -907,7 +912,8 @@
       "continueWith_one": "Continuar con {{count}} instancia",
       "continueWith_other": "Continuar con {{count}} instancias",
       "continueWith_many": "Continuar con {{count}} instancias"
-    }
+    },
+    "close": "Cerrar"
   },
   "stack": {
     "tabs": {
@@ -1162,7 +1168,21 @@
       "revokeTitle": "¿Revocar el token de API?",
       "replaceTitle": "¿Sustituir el token de API?",
       "confirmBody": "Todo lo que siga usando el token actual dejará de funcionar de inmediato."
-    }
+    },
+    "sections": {
+      "stack": "Stack",
+      "vpn": "VPN",
+      "aliases": "Alias",
+      "general": "General",
+      "backup": "Copia de seguridad",
+      "password": "Contraseña",
+      "api": "Acceso a la API"
+    },
+    "groups": {
+      "system": "Sistema",
+      "suite": "Suite"
+    },
+    "runSetupAgain": "Volver a ejecutar la configuración"
   },
   "vpn": {
     "notConfigured": "Gluetun no está configurado",
@@ -1248,5 +1268,13 @@
       "limits": "Máximo permitido: 24 horas. Hasta 3 dispositivos pueden usar un enlace a la vez.",
       "create": "Crear enlace"
     }
+  },
+  "home": {
+    "review": "Revisar",
+    "online": "{{online}}/{{total}} en línea",
+    "vpnSettings": "Ajustes de VPN",
+    "sharedLinks": "Enlaces compartidos",
+    "activeShares_one": "{{count}} activo",
+    "activeShares_other": "{{count}} activos"
   }
 }

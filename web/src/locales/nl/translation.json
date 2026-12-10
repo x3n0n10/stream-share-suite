@@ -634,6 +634,11 @@
     }
   },
   "nav": {
+    "main": "Hoofdmenu",
+    "home": "Home",
+    "activity": "Activiteit",
+    "content": "Inhoud",
+    "back": "Terug",
     "overview": "Overzicht",
     "users": "Gebruikers",
     "history": "Geschiedenis",
@@ -896,7 +901,8 @@
       "addOne": "Voeg minstens één instance toe om door te gaan",
       "continueWith_one": "Doorgaan met {{count}} instance",
       "continueWith_other": "Doorgaan met {{count}} instances"
-    }
+    },
+    "close": "Sluiten"
   },
   "stack": {
     "tabs": {
@@ -1141,7 +1147,21 @@
       "revokeTitle": "Het API-token intrekken?",
       "replaceTitle": "Het API-token vervangen?",
       "confirmBody": "Alles wat nog het huidige token gebruikt, werkt direct niet meer."
-    }
+    },
+    "sections": {
+      "stack": "Stack",
+      "vpn": "VPN",
+      "aliases": "Aliassen",
+      "general": "Algemeen",
+      "backup": "Back-up",
+      "password": "Wachtwoord",
+      "api": "API-toegang"
+    },
+    "groups": {
+      "system": "Systeem",
+      "suite": "Suite"
+    },
+    "runSetupAgain": "Setup opnieuw uitvoeren"
   },
   "vpn": {
     "notConfigured": "Gluetun is niet geconfigureerd",
@@ -1227,5 +1247,13 @@
       "limits": "Maximaal toegestaan: 24 uur. Maximaal 3 apparaten kunnen tegelijk één link gebruiken.",
       "create": "Link aanmaken"
     }
+  },
+  "home": {
+    "review": "Bekijken",
+    "online": "{{online}}/{{total}} online",
+    "vpnSettings": "VPN-instellingen",
+    "sharedLinks": "Gedeelde links",
+    "activeShares_one": "{{count}} actief",
+    "activeShares_other": "{{count}} actief"
   }
 }

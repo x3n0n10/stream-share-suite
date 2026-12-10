@@ -1,18 +1,18 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import Layout from "../components/Layout.jsx";
-import HoursSelect from "../components/HoursSelect.jsx";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus } from "../components/common.jsx";
-import { IconTag } from "../components/Icons.jsx";
-import { api } from "../lib/api.js";
-import { usePolling } from "../lib/usePolling.js";
-import { streamTypeText } from "../lib/format.js";
-import { useFormat } from "../lib/useFormat.js";
-import { isAliasableId } from "../lib/aliasing.js";
-import { failoverNote } from "../lib/failover.js";
+import Segmented from "../../components/Segmented.jsx";
+import HoursSelect from "../../components/HoursSelect.jsx";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus, Toolbar } from "../../components/common.jsx";
+import { IconTag } from "../../components/Icons.jsx";
+import { api } from "../../lib/api.js";
+import { usePolling } from "../../lib/usePolling.js";
+import { streamTypeText } from "../../lib/format.js";
+import { useFormat } from "../../lib/useFormat.js";
+import { isAliasableId } from "../../lib/aliasing.js";
+import { failoverNote } from "../../lib/failover.js";
 
-export default function History({ pollIntervalMs }) {
+export default function HistoryPanel({ pollIntervalMs }) {
   const { t } = useTranslation();
   const { formatDuration, formatRelativeTime, formatDateTime } = useFormat();
   const [hours, setHours] = useState(24);
@@ -47,37 +47,16 @@ export default function History({ pollIntervalMs }) {
   }, [feed, search]);
 
   return (
-    <Layout
-      title={t("nav.history")}
-      headerExtra={
-        <>
-          <HoursSelect hours={hours} onChange={setHours} />
-          <div className="flex items-center rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-medium dark:border-slate-700 dark:bg-slate-900">
-            <button
-              onClick={() => toggleWhenFormat(false)}
-              className={`rounded-md px-2 py-1 transition-colors ${
-                !relativeTime
-                  ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                  : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
-              }`}
-            >
-              {t("history.date")}
-            </button>
-            <button
-              onClick={() => toggleWhenFormat(true)}
-              className={`rounded-md px-2 py-1 transition-colors ${
-                relativeTime
-                  ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                  : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
-              }`}
-            >
-              {t("history.relative")}
-            </button>
-          </div>
-          <RefreshButton onClick={refresh} />
-        </>
-      }
-    >
+    <>
+      <Toolbar>
+        <HoursSelect hours={hours} onChange={setHours} />
+        <Segmented
+          value={relativeTime ? "relative" : "date"}
+          onChange={(id) => toggleWhenFormat(id === "relative")}
+          options={[{ id: "date", label: t("history.date") }, { id: "relative", label: t("history.relative") }]}
+        />
+        <RefreshButton onClick={refresh} />
+      </Toolbar>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <input
           type="search"
@@ -170,6 +149,6 @@ export default function History({ pollIntervalMs }) {
           </Card>
         )}
       </div>
-    </Layout>
+    </>
   );
 }

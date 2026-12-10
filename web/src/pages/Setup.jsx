@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import Layout from "../components/Layout.jsx";
+import { Link, useNavigate } from "react-router-dom";
+import { useNavCaps } from "../lib/useNavCaps.js";
+import LogoMark from "../components/LogoMark.jsx";
+import { IconClose } from "../components/Icons.jsx";
 import { useTranslation } from "react-i18next";
 import { api } from "../lib/api.js";
 import StepWelcome from "./setup/StepWelcome.jsx";
@@ -54,6 +56,8 @@ function Progress({ step }) {
 export default function Setup() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  // Closable once instances exist, i.e. not first run (survives refresh/deep link).
+  const closable = useNavCaps().hasInstances;
   const [step, setStep] = useState("welcome");
   // The steps actually visited, in order — not a fixed prior-in-display-order
   // lookup, because the sequence itself branches (StepVpn skips StepHealthCheck
@@ -89,8 +93,21 @@ export default function Setup() {
   };
 
   return (
-    <Layout title={t("setup.title")}>
+    <div className="min-h-screen px-4 py-8 sm:px-6">
+      {closable && (
+        <Link
+          viewTransition
+          to="/settings"
+          aria-label={t("setup.close")}
+          className="fixed right-4 top-4 z-10 rounded-lg p-2 text-slate-600 hover:bg-black/5 dark:text-slate-300 dark:hover:bg-white/10"
+          style={{ top: "max(1rem, env(safe-area-inset-top))" }}
+        >
+          <IconClose className="h-5 w-5" />
+        </Link>
+      )}
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
+        <LogoMark className="mx-auto h-20 w-20" />
+        <h1 className="sr-only">{t("setup.title")}</h1>
         {step !== "welcome" && <Progress step={step} />}
 
         {step === "welcome" && <StepWelcome onNext={stepProps.onNext} />}
@@ -103,6 +120,6 @@ export default function Setup() {
         {step === "health" && <StepHealthCheck {...stepProps} />}
         {step === "done" && <StepDone navigate={navigate} onBack={stepProps.onBack} />}
       </div>
-    </Layout>
+    </div>
   );
 }

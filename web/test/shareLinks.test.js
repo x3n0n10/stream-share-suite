@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { t } from "./helpers/t.js";
 import { formatWeekday } from "../src/lib/format.js";
 import {
-  shareState,
+  shareState, countActive,
   sortShares,
   MAX_WINDOW_MS,
   defaultWindow,
@@ -126,4 +126,12 @@ test("failedPoll never reuses another instance's rows", () => {
   assert.equal(data.instanceId, "b");
   assert.deepEqual(data.shares, []);
   assert.equal(data.publicBaseUrl, null);
+});
+
+test("countActive counts only active shares across lists", () => {
+  const now = "2026-01-01T12:00:00Z";
+  const a = { startsAt: "2026-01-01T11:00:00Z", endsAt: "2026-01-01T13:00:00Z" };
+  const ended = { startsAt: "2026-01-01T09:00:00Z", endsAt: "2026-01-01T10:00:00Z" };
+  const revoked = { ...a, revokedAt: "2026-01-01T11:30:00Z" };
+  assert.equal(countActive([[a, ended], [revoked, a]], now), 2);
 });

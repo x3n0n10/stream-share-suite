@@ -1,13 +1,12 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
-import Layout from "../components/Layout.jsx";
-import { Card, Badge, EmptyState, ErrorNote, Button } from "../components/common.jsx";
-import { IconSearch, IconDownload, IconCopy, IconCheck, IconChevronDown } from "../components/Icons.jsx";
-import { api } from "../lib/api.js";
-import { copyToClipboard } from "../lib/clipboard.js";
-import { streamTypeText } from "../lib/format.js";
-import { errorText } from "../lib/serverText.js";
+import { Card, Badge, EmptyState, ErrorNote, Button } from "../../components/common.jsx";
+import { IconSearch, IconDownload, IconCopy, IconCheck, IconChevronDown } from "../../components/Icons.jsx";
+import { api } from "../../lib/api.js";
+import { copyToClipboard } from "../../lib/clipboard.js";
+import { streamTypeText } from "../../lib/format.js";
+import { errorText } from "../../lib/serverText.js";
 
 function resultKey(r) {
   return `${r.instance_id}::${r.StreamType}::${r.StreamID}`;
@@ -73,8 +72,13 @@ function VodActions({ result, state, onDownload, onCopy }) {
   );
 }
 
-export default function Vod() {
+export default function VodSearch() {
   const { t } = useTranslation();
+  const inputRef = useRef(null);
+  const focusSearch = useLocation().state?.focusSearch; // set by the Ctrl/Cmd+K shortcut in Shell
+  useEffect(() => {
+    if (focusSearch) inputRef.current?.focus();
+  }, [focusSearch]);
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [loading, setLoading] = useState(false);
@@ -144,17 +148,17 @@ export default function Vod() {
   }
 
   return (
-    <Layout title={t("nav.vod")}>
+    <>
       <p className="mb-4 text-xs text-slate-400 dark:text-slate-500">
         <Trans
           i18nKey="vod.shareLinksHint"
-          components={{ link: <Link to="/shares" className="text-accent-600 hover:underline dark:text-accent-400" /> }}
+          components={{ link: <Link to="/content?tab=shares" className="text-accent-600 hover:underline dark:text-accent-400" /> }}
         />
       </p>
       <form onSubmit={runSearch} className="flex gap-2">
         <input
           type="search"
-          autoFocus
+          ref={inputRef}
           placeholder={t("vod.searchPlaceholder")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -281,6 +285,6 @@ export default function Vod() {
           </div>
         )}
       </div>
-    </Layout>
+    </>
   );
 }
