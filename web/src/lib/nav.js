@@ -20,8 +20,8 @@ export const SETTINGS_SECTIONS = [
 ];
 
 export const REDIRECTS = {
-  "/users": "/activity",
-  "/history": "/activity?tab=history",
+  "/users": "/activity?tab=live",
+  "/history": "/activity",
   "/leaderboard": "/activity?tab=top",
   "/instances": "/",
   "/vod": "/content",

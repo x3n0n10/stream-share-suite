@@ -7,15 +7,15 @@ import HistoryPanel from "./activity/HistoryPanel.jsx";
 import LeaderboardPanel from "./activity/LeaderboardPanel.jsx";
 
 const TABS = [
-  { id: "live", labelKey: "nav.users", Panel: UsersPanel },
   { id: "history", labelKey: "nav.history", Panel: HistoryPanel },
+  { id: "live", labelKey: "nav.users", Panel: UsersPanel },
   { id: "top", labelKey: "nav.leaderboard", Panel: LeaderboardPanel },
 ];
 const IDS = TABS.map((x) => x.id);
 
 export default function Activity({ pollIntervalMs }) {
   const { t } = useTranslation();
-  const [tab, setTab] = useTabParam("live", IDS);
+  const [tab, setTab] = useTabParam("history", IDS);
   const { Panel } = TABS.find((x) => x.id === tab);
   return (
     <Shell title={t("nav.activity")}>

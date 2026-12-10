@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ErrorNote, Toolbar, RefreshButton } from "../../components/common.jsx";
+import { Button, ErrorNote, Toolbar, RefreshButton } from "../../components/common.jsx";
 import Segmented from "../../components/Segmented.jsx";
 import { useTabParam } from "../../lib/useTabParam.js";
 import { useDesktop } from "../../lib/useDesktop.js";
@@ -140,6 +140,7 @@ export default function StackSettings() {
     <>
       <Toolbar>
         <Segmented value={activeTab} onChange={setActiveTab} options={tabOptions} className="mr-auto" />
+        <Button onClick={openPlan} className="lg:hidden">{t("stack.tabs.plan")}</Button>
         <RefreshButton onClick={() => reload()} />
       </Toolbar>
       {collapsed && (

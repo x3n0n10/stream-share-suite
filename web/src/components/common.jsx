@@ -58,7 +58,7 @@ export function Badge({ children, tone = "slate" }) {
   };
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${toneClasses[tone]}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${toneClasses[tone]} ${className}`}
     >
       {children}
     </span>
@@ -190,7 +190,7 @@ export function Select({ value, onChange, options, ariaLabel, className = "" }) 
   );
 }
 
-export function Button({ children, onClick, tone = "default", disabled, loading, type = "button" }) {
+export function Button({ children, onClick, tone = "default", disabled, loading, type = "button", className = "" }) {
   const toneClasses = {
     default:
       "bg-slate-900 text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200",
