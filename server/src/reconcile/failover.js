@@ -18,14 +18,18 @@ export function peerUrl(key, values) {
   return `http://${host}:${Number(values.port)}`;
 }
 
+export const isPassThrough = (values) => values?.passThrough === "true";
+
 const keysOf = (values) => String(values.fallbacks || "").split(",").map((k) => k.trim()).filter(Boolean);
 
 export function failoverEnv(key, values, instances) {
+  // stream-share ignores failover in pass-through mode, and rejects fallback requests.
+  if (isPassThrough(values)) return {};
   const byKey = new Map(instances.map((row) => [row.key, JSON.parse(row.config_json)]));
   const peers = [];
   for (const k of new Set(keysOf(values))) {
     const peer = byKey.get(k);
-    if (k === key || !peer?._apiKey || !(Number(peer.port) > 0)) continue;
+    if (k === key || !peer?._apiKey || isPassThrough(peer) || !(Number(peer.port) > 0)) continue;
     peers.push({ name: peer.displayName || k, url: peerUrl(k, peer), key: failoverKey(peer._apiKey) });
   }
 

@@ -112,11 +112,12 @@ test("peer address: loopback with the VPN on, container name with it off", () =>
   assert.equal(peerUrl("b", values), "http://127.0.0.1:8082");
 });
 
-test("GET /failover-support lists supporting instances, and unreachable ones apart", async () => {
+test("GET /failover-support lists supporting instances, and unreachable and pass-through ones apart", async () => {
   add("a", 8081);
   add("b", 8082);
   add("c", 8083);
   add("d", 8084);
+  add("e", 8085, { passThrough: "true" });
   createInstance({ name: "Ext", url: "http://127.0.0.1:8081", apiKey: "k" });
   const server = createApp({ serveStatic: false }).listen(0);
   await new Promise((resolve) => server.once("listening", resolve));
@@ -133,7 +134,7 @@ test("GET /failover-support lists supporting instances, and unreachable ones apa
     };
     const { status, body } = await c.get("/api/stack/failover-support");
     assert.equal(status, 200);
-    assert.deepEqual(body, { supported: ["a"], unreachable: ["c"] });
+    assert.deepEqual(body, { supported: ["a"], unreachable: ["c"], passThrough: ["e"] });
   } finally {
     globalThis.fetch = realFetch;
     server.close();
@@ -146,4 +147,17 @@ test("a peer without a valid port is skipped, not sent as http://host:NaN", () =
   add("c", 8083);
   const peers = JSON.parse(envOf("a").FAILOVER_INSTANCES);
   assert.deepEqual(peers.map((p) => p.name), ["C"]);
+});
+
+test("a pass-through peer is left out of FAILOVER_INSTANCES", () => {
+  add("a", 8081, { fallbacks: "b,c" });
+  add("b", 8082, { passThrough: "true" });
+  add("c", 8083);
+  assert.deepEqual(JSON.parse(envOf("a").FAILOVER_INSTANCES).map((p) => p.name), ["C"]);
+});
+
+test("a pass-through instance gets no failover env at all", () => {
+  add("a", 8081, { fallbacks: "b", passThrough: "true" });
+  add("b", 8082, { fallbacks: "a" });
+  assert.deepEqual(envOf("a"), {});
 });

@@ -29,7 +29,7 @@ import { computeSpecHash } from "../src/docker/spec.js";
 import { loadConfig } from "../src/config.js";
 import { freshDatabase } from "./helpers.js";
 import { INSTANCE_SCHEMA } from "../src/schema/instance.js";
-import { validate, renderEnv } from "../src/schema/registry.js";
+import { validate, renderEnv, toPublicFields } from "../src/schema/registry.js";
 
 let server;
 let containers;
@@ -322,6 +322,7 @@ test("an instance with no caching enabled gets no cache volume at all", async ()
   const spec = await renderInstanceSpec(getComponentValues("instance", key), key);
 
   assert.equal(spec.volumes.some((v) => v.endsWith(":/cache")), false);
+  assert.equal("CACHE_FOLDER" in spec.env, false, "no CACHE_FOLDER without a mounted /cache");
   assert.equal(spec.volumes.some((v) => v.endsWith(":/root")), true, "the config mount is still there");
 });
 
@@ -353,7 +354,7 @@ test("caching on with no cachePath keeps the cache under the data directory, cre
   }
 });
 
-test("disk catalogue storage alone mounts the cache and sets CACHE_FOLDER; memory does not mount it", async () => {
+test("disk catalogue storage or catchup alone mounts the cache and sets CACHE_FOLDER; memory does not mount it", async () => {
   configureStack();
   vpn(false);
   const disk = provisionInstance({ ...PROVIDER, catalogStorage: "disk" });
@@ -361,6 +362,11 @@ test("disk catalogue storage alone mounts the cache and sets CACHE_FOLDER; memor
   assert.ok(diskSpec.volumes.some((v) => v.endsWith(":/cache")));
   assert.equal(diskSpec.env.CATALOG_STORAGE, "disk");
   assert.equal(diskSpec.env.CACHE_FOLDER, "/cache");
+
+  const catchup = provisionInstance({ ...PROVIDER, catchupEnabled: "true" });
+  const catchupSpec = await renderInstanceSpec(getComponentValues("instance", catchup.key), catchup.key);
+  assert.ok(catchupSpec.volumes.some((v) => v.endsWith(":/cache")));
+  assert.equal(catchupSpec.env.CACHE_FOLDER, "/cache");
 
   const mem = provisionInstance(PROVIDER);
   const memSpec = await renderInstanceSpec(getComponentValues("instance", mem.key), mem.key);
@@ -791,4 +797,34 @@ test("renderEnv emits CATCHUP_PAUSE_GRACE_MINUTES only when catchup is on", () =
   assert.equal(on.CATCHUP_PAUSE_GRACE_MINUTES, "5");
   const off = renderEnv(INSTANCE_SCHEMA, { ...PROVIDER, catchupEnabled: "false" });
   assert.equal("CATCHUP_PAUSE_GRACE_MINUTES" in off, false);
+});
+
+test("pass-through defaults off and renders PASS_THROUGH like the other booleans", () => {
+  assert.equal(renderEnv(INSTANCE_SCHEMA, PROVIDER).PASS_THROUGH, "false");
+  assert.equal(renderEnv(INSTANCE_SCHEMA, { ...PROVIDER, passThrough: "true" }).PASS_THROUGH, "true");
+});
+
+// --- Pass-through UI ---------------------------------------------------
+
+test("pass-through disables the features it turns off, in the form", () => {
+  const fields = INSTANCE_SCHEMA.fields;
+  const keys = [
+    "vodCacheEnabled", "catchupEnabled", "catchupDurationHours", "catchupPauseGraceMinutes",
+    "errorSlateEnabled", "errorSlateMessages", "errorSlateRetryMaxMinutes", "fallbacks",
+    "streamTechProbeEnabled", "discordEnabled", "discordBotToken", "discordAdminRoleId",
+  ];
+  for (const key of keys) {
+    assert.deepEqual(fields.find((f) => f.key === key).disabledWhen, { key: "passThrough", equals: "true" }, key);
+  }
+  assert.equal(fields.find((f) => f.key === "cachePath").disabledWhen, undefined);
+  const pub = toPublicFields(INSTANCE_SCHEMA, {}).find((f) => f.key === "catchupEnabled");
+  assert.deepEqual(pub.disabledWhen, { key: "passThrough", equals: "true" });
+});
+
+test("passThrough sits in its own group right before the first Container field", () => {
+  const fields = INSTANCE_SCHEMA.fields;
+  const i = fields.findIndex((f) => f.key === "passThrough");
+  assert.equal(fields[i].group, "Pass-through");
+  assert.equal(fields[i + 1].group, "Container");
+  assert.equal(fields.findIndex((f) => f.group === "Container"), i + 1);
 });
