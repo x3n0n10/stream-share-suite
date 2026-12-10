@@ -138,7 +138,7 @@ export default function Home({ pollIntervalMs }) {
           </div>
           <div className="order-1 flex flex-col gap-3 lg:order-2">
             {available && (
-              <Card glass className="flex items-center justify-between gap-3 p-4">
+              <Card className="flex items-center justify-between gap-3 p-4">
                 <span className="text-sm font-medium">{t("versions.updateAvailable")}</span>
                 <Link viewTransition to="/settings/stack?plan=1" className="text-sm font-semibold text-accent-600 hover:underline dark:text-accent-400">
                   {t("home.review")}
@@ -146,7 +146,7 @@ export default function Home({ pollIntervalMs }) {
               </Card>
             )}
             <button type="button" onClick={() => setInstancesOpen(true)} className="rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
-              <Card glass className="p-4">
+              <Card className="p-4">
                 <p className="text-xs font-medium uppercase tracking-wide text-[var(--smuted)]">{t("nav.instances")}</p>
                 <p className="mt-1 text-xl font-semibold">
                   {t("home.online", { online: instances.filter((i) => i.online).length, total: instances.length })}
@@ -169,7 +169,7 @@ function VpnCard({ pollIntervalMs }) {
   const [confirm, setConfirm] = useState(false);
   const status = data?.vpn?.status;
   return (
-    <Card glass className="p-4">
+    <Card className="p-4">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium uppercase tracking-wide text-[var(--smuted)]">{t("nav.vpn")}</p>
         <Link viewTransition to="/settings/vpn" className="text-xs font-semibold text-accent-600 hover:underline dark:text-accent-400">
@@ -216,7 +216,7 @@ function SharesCard({ instances }) {
   const { data } = usePolling(() => loadActiveShares(instances), SHARES_POLL_MS, [idKey]);
   return (
     <Link viewTransition to="/content?tab=shares">
-      <Card glass className="p-4">
+      <Card className="p-4">
         <p className="text-xs font-medium uppercase tracking-wide text-[var(--smuted)]">{t("home.sharedLinks")}</p>
         <p className="mt-1 text-xl font-semibold">{data == null ? "–" : t("home.activeShares", { count: data })}</p>
       </Card>

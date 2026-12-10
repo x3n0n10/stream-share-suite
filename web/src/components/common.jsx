@@ -31,21 +31,17 @@ export function PollStatus({ updatedAt, children, className = "" }) {
   const { t } = useTranslation();
   const { formatRelativeTime } = useFormat();
   return (
-    <p className={`text-xs text-slate-400 dark:text-slate-500 ${className}`}>
+    <p className={`text-xs text-[var(--smuted)] ${className}`}>
       {updatedAt ? t("common.updated", { when: formatRelativeTime(updatedAt.toISOString()) }) : t("common.loading")}
       {children}
     </p>
   );
 }
 
-export function Card({ children, className = "", glass = false }) {
+export function Card({ children, className = "", }) {
   return (
     <div
-      className={`rounded-2xl ${
-        glass
-          ? "glass"
-          : "border border-slate-200/70 bg-white shadow-[0_8px_24px_-6px_rgba(101,200,107,0.12)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-[0_8px_24px_-6px_rgba(155,248,159,0.08)]"
-      } ${className}`}
+      className={`card rounded-2xl ${className}`}
     >
       {children}
     </div>
@@ -117,7 +113,7 @@ export function TechSummary({ tech, className = "" }) {
   }
 
   if (parts.length === 0) return null;
-  return <p className={`text-xs text-slate-400 dark:text-slate-500 ${className}`}>{parts.join(" · ")}</p>;
+  return <p className={`text-xs text-[var(--smuted)] ${className}`}>{parts.join(" · ")}</p>;
 }
 
 export function EmptyState({ title, subtitle }) {

@@ -18,6 +18,8 @@ export default function Beams() {
           <polygon points="830,180 830,480 1060,330" fill="var(--tri)" opacity=".5" style={{ filter: "blur(34px)" }} />
         </g>
       </svg>
+      {/* Static overlay: fades the beams to the ground without a per-frame mask. */}
+      <div className="beams-fade absolute inset-0" />
     </div>
   );
 }
