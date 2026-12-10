@@ -14,8 +14,11 @@ import General from "./General.jsx";
 import Backup from "./Backup.jsx";
 import Password from "./Password.jsx";
 import Api from "./Api.jsx";
+import Appearance from "./Appearance.jsx";
+import { useSignOut } from "../../lib/useSignOut.jsx";
+import { IconSignOut } from "../../components/Icons.jsx";
 
-const PAGES = { stack: StackSettings, vpn: VpnSettings, aliases: AliasesSettings, general: General, backup: Backup, password: Password, api: Api };
+const PAGES = { stack: StackSettings, vpn: VpnSettings, aliases: AliasesSettings, general: General, backup: Backup, password: Password, api: Api, appearance: Appearance };
 const GROUPS = ["system", "suite"];
 
 const row = "flex items-center justify-between gap-3 rounded-xl px-3 py-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent-500";
@@ -34,6 +37,7 @@ export function SettingsIndex() {
 
 function SectionList({ sections }) {
   const { t } = useTranslation();
+  const [askSignOut, signOutDialog] = useSignOut();
   return (
     <nav aria-label={t("nav.settings")} className="flex flex-col gap-4">
       {GROUPS.map((g) => {
@@ -61,6 +65,11 @@ function SectionList({ sections }) {
         {t("settings.runSetupAgain")}
         <IconChevronDown className="h-4 w-4 -rotate-90 text-slate-400 lg:hidden" />
       </Link>
+      <button onClick={askSignOut} className={`${row} ${idle} w-full text-left lg:hidden`}>
+        {t("nav.signOut")}
+        <IconSignOut className="h-4 w-4 text-slate-400" />
+      </button>
+      {signOutDialog}
     </nav>
   );
 }

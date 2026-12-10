@@ -121,7 +121,7 @@ html[data-nav=pop]::view-transition-old(root), html[data-nav=pop]::view-transiti
   --beam-op: 0.45;
   --card: #16251cf0; --glass: #16251c94; --chrome: #0d171194; --edge: #ffffff1c;
   --sfg: #eaf5ec; --smuted: #93a89a; --rowline: #ffffff12; --accent: #9bf89f;
-  --glass-hi: #ffffff14; --ground-solid: #0a1510; --card-shadow: none;
+  --glass-hi: #ffffff14; --ground-solid: #09130e; --card-shadow: none;
   --glass-solid: #16251c; --glass-strong-solid: #0d1711;
 }
 body { background: var(--ground) fixed; }

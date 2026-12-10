@@ -11,6 +11,7 @@ export const DESTINATIONS = [
 export const SETTINGS_SECTIONS = [
   { group: "system", id: "stack", labelKey: "settings.sections.stack" },
   { group: "system", id: "vpn", labelKey: "settings.sections.vpn", requiresVpn: true },
+  { group: "suite", id: "appearance", labelKey: "settings.sections.appearance" },
   { group: "suite", id: "aliases", labelKey: "settings.sections.aliases", requiresInstances: true },
   { group: "suite", id: "general", labelKey: "settings.sections.general" },
   { group: "suite", id: "backup", labelKey: "settings.sections.backup" },

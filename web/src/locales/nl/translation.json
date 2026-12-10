@@ -1135,6 +1135,7 @@
       "confirmBody": "Alles wat nog het huidige token gebruikt, werkt direct niet meer."
     },
     "sections": {
+      "appearance": "Weergave",
       "stack": "Stack",
       "vpn": "VPN",
       "aliases": "Aliassen",
@@ -1147,7 +1148,12 @@
       "system": "Systeem",
       "suite": "Suite"
     },
-    "runSetupAgain": "Setup opnieuw uitvoeren"
+    "runSetupAgain": "Setup opnieuw uitvoeren",
+    "appearance": {
+      "theme": "Thema",
+      "light": "Licht",
+      "dark": "Donker"
+    }
   },
   "vpn": {
     "notConfigured": "Gluetun is niet geconfigureerd",

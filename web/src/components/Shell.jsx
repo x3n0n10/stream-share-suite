@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DESTINATIONS, isVisible } from "../lib/nav.js";
-import { ConfirmDialog } from "./common.jsx";
+import { useSignOut } from "../lib/useSignOut.jsx";
 import VersionBlock from "./VersionBlock.jsx";
 import LogoMark from "./LogoMark.jsx";
 import LanguagePicker from "./LanguagePicker.jsx";
@@ -12,7 +12,6 @@ import { useNavCaps } from "../lib/useNavCaps.js";
 import { useConfig } from "../lib/ConfigContext.jsx";
 import { useActiveStreams } from "../lib/ActiveStreamsContext.jsx";
 import { useUpdates } from "../lib/updates.jsx";
-import { api } from "../lib/api.js";
 
 const ICONS = { home: IconOverview, activity: IconActivity, content: IconContent, settings: IconSettings };
 
@@ -52,7 +51,7 @@ export default function Shell({ title, back, actions, children }) {
   const { t } = useTranslation();
   const [theme, toggleTheme] = useTheme();
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem("layout.sidebarCollapsed") === "1");
-  const [signOutOpen, setSignOutOpen] = useState(false);
+  const [askSignOut, signOutDialog] = useSignOut();
   const siteTitle = useConfig()?.title ?? "";
   const caps = useNavCaps();
   const items = DESTINATIONS.filter((d) => isVisible(d, caps));
@@ -78,17 +77,6 @@ export default function Shell({ title, back, actions, children }) {
   useEffect(() => {
     localStorage.setItem("layout.sidebarCollapsed", collapsed ? "1" : "0");
   }, [collapsed]);
-
-  // The api layer's 401 handler is what actually returns the UI to the sign-in
-  // screen, so this only has to make the next request unauthenticated.
-  async function signOut() {
-    setSignOutOpen(false);
-    try {
-      await api.logout();
-    } finally {
-      window.location.assign("/");
-    }
-  }
 
   const sideBtn = `${sideBase} ${sideIdle} w-full ${collapsed ? "justify-center" : ""}`;
   const lbl = collapsed ? "sr-only" : "";
@@ -127,7 +115,7 @@ export default function Shell({ title, back, actions, children }) {
               <span className={lbl}>{t(settings.labelKey)}</span>
             </NavLink>
           )}
-          <button onClick={() => setSignOutOpen(true)} title={collapsed ? t("nav.signOut") : undefined} className={sideBtn}>
+          <button onClick={() => askSignOut()} title={collapsed ? t("nav.signOut") : undefined} className={sideBtn}>
             <IconSignOut className="h-5 w-5 shrink-0" />
             <span className={lbl}>{t("nav.signOut")}</span>
           </button>
@@ -141,8 +129,8 @@ export default function Shell({ title, back, actions, children }) {
       <div className={`transition-[padding] duration-200 ${collapsed ? "lg:pl-20" : "lg:pl-60"}`}>
         {/* Top bar */}
         <header
-          style={{ viewTransitionName: "topbar", paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}
-          className="glass-strong sticky top-0 z-20 mx-3 mt-0 flex items-center justify-between gap-3 rounded-b-2xl px-4 pb-2 lg:mx-4 lg:mt-3 lg:rounded-2xl lg:pt-2"
+          style={{ viewTransitionName: "topbar" }}
+          className="glass-strong sticky top-0 z-20 mx-3 mt-0 box-content flex h-14 items-center justify-between gap-3 rounded-b-2xl px-4 pt-[env(safe-area-inset-top)] lg:mx-4 lg:mt-3 lg:h-auto lg:rounded-2xl lg:py-2"
         >
           <div className="flex min-w-0 items-center gap-2">
             {back ? (
@@ -156,13 +144,10 @@ export default function Shell({ title, back, actions, children }) {
               {heading}
             </h1>
           </div>
-          <div className="flex items-center justify-end gap-1 sm:gap-2">
+          <div className="hidden items-center justify-end gap-2 lg:flex">
             {actions}
-            <LanguagePicker className="w-[5.75rem] sm:w-auto" />
+            <LanguagePicker />
             {themeBtn}
-            <button onClick={() => setSignOutOpen(true)} className={`${iconBtn} lg:hidden`} aria-label={t("nav.signOut")}>
-              <IconSignOut className="h-4 w-4" />
-            </button>
           </div>
         </header>
 
@@ -200,14 +185,7 @@ export default function Shell({ title, back, actions, children }) {
         ))}
       </nav>
 
-      <ConfirmDialog
-        open={signOutOpen}
-        title={t("nav.signOutTitle")}
-        body={t("nav.signOutBody")}
-        confirmLabel={t("nav.signOut")}
-        onConfirm={signOut}
-        onCancel={() => setSignOutOpen(false)}
-      />
+      {signOutDialog}
     </div>
   );
 }

@@ -1135,6 +1135,7 @@
       "confirmBody": "Anything still using the current token will stop working immediately."
     },
     "sections": {
+      "appearance": "Appearance",
       "stack": "Stack",
       "vpn": "VPN",
       "aliases": "Aliases",
@@ -1147,7 +1148,12 @@
       "system": "System",
       "suite": "Suite"
     },
-    "runSetupAgain": "Run setup again"
+    "runSetupAgain": "Run setup again",
+    "appearance": {
+      "theme": "Theme",
+      "light": "Light",
+      "dark": "Dark"
+    }
   },
   "vpn": {
     "notConfigured": "Gluetun isn't configured",

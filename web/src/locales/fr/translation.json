@@ -1157,6 +1157,7 @@
       "confirmBody": "Tout ce qui utilise encore le jeton actuel cessera immédiatement de fonctionner."
     },
     "sections": {
+      "appearance": "Apparence",
       "stack": "Stack",
       "vpn": "VPN",
       "aliases": "Alias",
@@ -1169,7 +1170,12 @@
       "system": "Système",
       "suite": "Suite"
     },
-    "runSetupAgain": "Relancer la configuration"
+    "runSetupAgain": "Relancer la configuration",
+    "appearance": {
+      "theme": "Thème",
+      "light": "Clair",
+      "dark": "Sombre"
+    }
   },
   "vpn": {
     "notConfigured": "Gluetun n'est pas configuré",

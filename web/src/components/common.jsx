@@ -38,7 +38,7 @@ export function PollStatus({ updatedAt, children, className = "" }) {
   );
 }
 
-export function Card({ children, className = "", }) {
+export function Card({ children, className = "" }) {
   return (
     <div
       className={`card rounded-2xl ${className}`}
@@ -120,7 +120,7 @@ export function EmptyState({ title, subtitle }) {
   return (
     <div className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-slate-300 py-14 text-center dark:border-slate-700">
       <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{title}</p>
-      {subtitle && <p className="max-w-sm text-xs text-slate-400 dark:text-slate-500">{subtitle}</p>}
+      {subtitle && <p className="max-w-sm text-xs text-[var(--smuted)]">{subtitle}</p>}
     </div>
   );
 }
