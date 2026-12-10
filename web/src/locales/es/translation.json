@@ -899,7 +899,8 @@
       "continueWith_one": "Continuar con {{count}} instancia",
       "continueWith_other": "Continuar con {{count}} instancias",
       "continueWith_many": "Continuar con {{count}} instancias"
-    }
+    },
+    "close": "Cerrar"
   },
   "stack": {
     "tabs": {
@@ -1153,7 +1154,21 @@
       "revokeTitle": "¿Revocar el token de API?",
       "replaceTitle": "¿Sustituir el token de API?",
       "confirmBody": "Todo lo que siga usando el token actual dejará de funcionar de inmediato."
-    }
+    },
+    "sections": {
+      "stack": "Stack",
+      "vpn": "VPN",
+      "aliases": "Alias",
+      "general": "General",
+      "backup": "Copia de seguridad",
+      "password": "Contraseña",
+      "api": "Acceso a la API"
+    },
+    "groups": {
+      "system": "Sistema",
+      "suite": "Suite"
+    },
+    "runSetupAgain": "Volver a ejecutar la configuración"
   },
   "vpn": {
     "notConfigured": "Gluetun no está configurado",

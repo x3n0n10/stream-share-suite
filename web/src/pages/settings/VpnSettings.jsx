@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { serverText, jobLine, errorText } from "../lib/serverText.js";
-import Layout from "../components/Layout.jsx";
+import { serverText, jobLine, errorText } from "../../lib/serverText.js";
 import {
   Card,
   StatusDot,
@@ -14,15 +13,15 @@ import {
   RefreshButton,
   PollStatus,
   FIELD,
-} from "../components/common.jsx";
-import { IconRefresh, IconShield, IconGlobe } from "../components/Icons.jsx";
-import { api } from "../lib/api.js";
-import { useGluetun, ReconnectDialog, pick, vpnStatusLabel } from "../lib/useGluetun.jsx";
-import ListInput from "../components/ListInput.jsx";
-import { parseItems } from "../lib/listItems.js";
-import { useJobPolling } from "../lib/useJobPolling.js";
+} from "../../components/common.jsx";
+import { IconRefresh, IconShield, IconGlobe } from "../../components/Icons.jsx";
+import { api } from "../../lib/api.js";
+import { useGluetun, ReconnectDialog, pick, vpnStatusLabel } from "../../lib/useGluetun.jsx";
+import ListInput from "../../components/ListInput.jsx";
+import { parseItems } from "../../lib/listItems.js";
+import { useJobPolling } from "../../lib/useJobPolling.js";
 
-export default function Vpn({ pollIntervalMs }) {
+export default function VpnSettings({ pollIntervalMs }) {
   const { t } = useTranslation();
   const [pending, setPending] = useState(null); // "start" | "stop" | null
   const { data, error, loading, updatedAt, refresh, reconnecting, settling, reconnectError, reconnect } = useGluetun(pollIntervalMs);
@@ -57,15 +56,11 @@ export default function Vpn({ pollIntervalMs }) {
   const region = pick(ip, ["region"]);
 
   return (
-    <Layout
-      title={t("nav.vpn")}
-      headerExtra={
-        <RefreshButton onClick={refresh} />
-      }
-    >
+    <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <PollStatus updatedAt={updatedAt} />
         {error && <RefreshError error={error} />}
+        <RefreshButton onClick={refresh} />
       </div>
 
       {loading && !data ? (
@@ -202,7 +197,7 @@ export default function Vpn({ pollIntervalMs }) {
         }}
         onCancel={() => setConfirmReconnect(false)}
       />
-    </Layout>
+    </>
   );
 }
 

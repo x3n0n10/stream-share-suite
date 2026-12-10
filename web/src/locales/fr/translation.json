@@ -899,7 +899,8 @@
       "continueWith_one": "Continuer avec {{count}} instance",
       "continueWith_other": "Continuer avec {{count}} instances",
       "continueWith_many": "Continuer avec {{count}} instances"
-    }
+    },
+    "close": "Fermer"
   },
   "stack": {
     "tabs": {
@@ -1153,7 +1154,21 @@
       "revokeTitle": "Révoquer le jeton d'API ?",
       "replaceTitle": "Remplacer le jeton d'API ?",
       "confirmBody": "Tout ce qui utilise encore le jeton actuel cessera immédiatement de fonctionner."
-    }
+    },
+    "sections": {
+      "stack": "Stack",
+      "vpn": "VPN",
+      "aliases": "Alias",
+      "general": "Général",
+      "backup": "Sauvegarde",
+      "password": "Mot de passe",
+      "api": "Accès API"
+    },
+    "groups": {
+      "system": "Système",
+      "suite": "Suite"
+    },
+    "runSetupAgain": "Relancer la configuration"
   },
   "vpn": {
     "notConfigured": "Gluetun n'est pas configuré",

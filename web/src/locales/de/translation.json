@@ -888,7 +888,8 @@
       "addOne": "Füge mindestens eine Instanz hinzu, um fortzufahren",
       "continueWith_one": "Weiter mit {{count}} Instanz",
       "continueWith_other": "Weiter mit {{count}} Instanzen"
-    }
+    },
+    "close": "Schließen"
   },
   "stack": {
     "tabs": {
@@ -1132,7 +1133,21 @@
       "revokeTitle": "Das API-Token widerrufen?",
       "replaceTitle": "Das API-Token ersetzen?",
       "confirmBody": "Alles, was noch das aktuelle Token verwendet, funktioniert sofort nicht mehr."
-    }
+    },
+    "sections": {
+      "stack": "Stack",
+      "vpn": "VPN",
+      "aliases": "Aliase",
+      "general": "Allgemein",
+      "backup": "Backup",
+      "password": "Passwort",
+      "api": "API-Zugriff"
+    },
+    "groups": {
+      "system": "System",
+      "suite": "Suite"
+    },
+    "runSetupAgain": "Einrichtung erneut ausführen"
   },
   "vpn": {
     "notConfigured": "Gluetun ist nicht konfiguriert",

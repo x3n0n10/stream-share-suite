@@ -8,6 +8,7 @@ import LogoMark from "./LogoMark.jsx";
 import LanguagePicker from "./LanguagePicker.jsx";
 import { IconOverview, IconActivity, IconContent, IconSettings, IconSun, IconMoon, IconSignOut, IconChevronDown } from "./Icons.jsx";
 import { useTheme } from "../lib/useTheme.js";
+import { useNavCaps } from "../lib/useNavCaps.js";
 import { useConfig } from "../lib/ConfigContext.jsx";
 import { useActiveStreams } from "../lib/ActiveStreamsContext.jsx";
 import { useUpdates } from "../lib/updates.jsx";
@@ -52,11 +53,9 @@ export default function Shell({ title, back, actions, children }) {
   const [theme, toggleTheme] = useTheme();
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem("layout.sidebarCollapsed") === "1");
   const [signOutOpen, setSignOutOpen] = useState(false);
-  const config = useConfig();
-  const siteTitle = config?.title ?? "";
-  const hasInstances = (config?.instances?.length ?? 0) > 0;
-  const vpnAvailable = !!config?.gluetun?.enabled;
-  const items = DESTINATIONS.filter((d) => isVisible(d, { hasInstances, vpnAvailable }));
+  const siteTitle = useConfig()?.title ?? "";
+  const caps = useNavCaps();
+  const items = DESTINATIONS.filter((d) => isVisible(d, caps));
   const main = items.filter((d) => d.icon !== "settings");
   const settings = items.find((d) => d.icon === "settings");
   const isHome = useLocation().pathname === "/";
@@ -147,7 +146,7 @@ export default function Shell({ title, back, actions, children }) {
         >
           <div className="flex min-w-0 items-center gap-2">
             {back ? (
-              <Link viewTransition to={back} aria-label={t("nav.back")} className={`${iconBtn} -ml-2`}>
+              <Link viewTransition to={back} aria-label={t("nav.back")} className={`${iconBtn} -ml-2 lg:hidden`}>
                 <IconChevronDown className="h-5 w-5 rotate-90" />
               </Link>
             ) : (

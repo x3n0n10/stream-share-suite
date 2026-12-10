@@ -1,3 +1,4 @@
+import { Field } from "../settings/parts.jsx";
 import { useEffect, useState } from "react";
 import { Card, Button, ErrorNote, FIELD } from "../../components/common.jsx";
 import { IconEdit } from "../../components/Icons.jsx";
@@ -17,16 +18,6 @@ const PROVIDER_TYPES = ["xtream", "m3u"];
 // separate from "Provider" — both need including for this to show the same
 // fields the add-flow above collects.
 const EDIT_GROUPS = ["Instance", "Provider", "Access"];
-
-function Field({ label, hint, children }) {
-  return (
-    <label className="flex flex-col gap-1.5">
-      <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{label}</span>
-      {children}
-      {hint && <span className="text-[11px] text-slate-400 dark:text-slate-500">{hint}</span>}
-    </label>
-  );
-}
 
 function blankDraft() {
   return {
