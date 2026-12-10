@@ -81,3 +81,27 @@ body {
     animation-duration: 60ms;
   }
 }
+
+/* Page transitions. data-nav is set by lib/transitions.js. */
+@keyframes vt-from-right { from { transform: translateX(100%); } }
+@keyframes vt-to-left { to { transform: translateX(-30%); } }
+@keyframes vt-from-left { from { transform: translateX(-30%); } }
+@keyframes vt-to-right { to { transform: translateX(100%); } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-fade-out { to { opacity: 0; } }
+/* Bars look the same on both pages: no cross-fade, no slide. */
+::view-transition-old(tabbar), ::view-transition-old(topbar), ::view-transition-old(sidebar) { display: none; }
+::view-transition-new(tabbar), ::view-transition-new(topbar), ::view-transition-new(sidebar),
+::view-transition-group(tabbar), ::view-transition-group(topbar), ::view-transition-group(sidebar) { animation: none; }
+html[data-nav=push]::view-transition-new(root) { animation: vt-from-right 280ms cubic-bezier(.32,.72,0,1) both; }
+html[data-nav=push]::view-transition-old(root) { animation: vt-to-left 280ms cubic-bezier(.32,.72,0,1) both; }
+html[data-nav=back]::view-transition-new(root) { animation: vt-from-left 280ms cubic-bezier(.32,.72,0,1) both; }
+html[data-nav=back]::view-transition-old(root) { animation: vt-to-right 280ms cubic-bezier(.32,.72,0,1) both; z-index: 1; }
+html[data-nav=fade]::view-transition-new(root) { animation: vt-fade-in 200ms ease both; }
+html[data-nav=fade]::view-transition-old(root) { animation: vt-fade-out 200ms ease both; }
+html[data-nav=pop]::view-transition-old(root), html[data-nav=pop]::view-transition-new(root) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  ::view-transition-new(root) { animation: vt-fade-in 150ms ease both !important; }
+  ::view-transition-old(root) { animation: vt-fade-out 150ms ease both !important; }
+}

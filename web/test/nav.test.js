@@ -28,3 +28,8 @@ test("model shape", () => {
   assert.deepEqual(DESTINATIONS.map((d) => d.to), ["/", "/activity", "/content", "/settings"]);
   assert.deepEqual(SETTINGS_SECTIONS.map((s) => s.id), ["stack", "vpn", "aliases", "general", "backup", "password", "api"]);
 });
+
+test("redirectTarget ignores prototype keys", () => {
+  assert.equal(redirectTarget("/constructor", ""), "/constructor");
+  assert.equal(redirectTarget("/__proto__", "?a=1"), "/__proto__?a=1");
+});

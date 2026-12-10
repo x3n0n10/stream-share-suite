@@ -32,7 +32,7 @@ export const REDIRECTS = {
 
 // Old search params are appended to the target's; the target's own win on a clash.
 export function redirectTarget(pathname, search) {
-  const [path, query = ""] = (REDIRECTS[pathname] ?? pathname).split("?");
+  const [path, query = ""] = (Object.hasOwn(REDIRECTS, pathname) ? REDIRECTS[pathname] : pathname).split("?");
   const params = new URLSearchParams(query);
   for (const [k, v] of new URLSearchParams(search)) if (!params.has(k)) params.append(k, v);
   const qs = params.toString();

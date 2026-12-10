@@ -80,6 +80,7 @@ function NavList({ items, onNavigate, collapsed = false }) {
           <hr key={`separator-${index}`} className="my-2 border-slate-200 dark:border-slate-800" />
         ) : (
           <NavLink
+            viewTransition
             key={item.to}
             to={item.to}
             end={item.end}
@@ -141,6 +142,7 @@ export default function Layout({ title, children, headerExtra }) {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       {/* Desktop sidebar */}
       <aside
+        style={{ viewTransitionName: "sidebar" }}
         className={`fixed inset-y-0 left-0 hidden flex-col border-r border-slate-200 bg-white py-5 transition-[width] duration-200 dark:border-slate-800 dark:bg-slate-900 lg:flex ${
           collapsed ? "lg:w-16" : "lg:w-60"
         }`}
@@ -225,7 +227,7 @@ export default function Layout({ title, children, headerExtra }) {
       )}
 
       <div className={`transition-[padding] duration-200 ${collapsed ? "lg:pl-16" : "lg:pl-60"}`}>
-        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white/80 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80 sm:px-6">
+        <header style={{ viewTransitionName: "topbar" }} className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white/80 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               onClick={() => setDrawerOpen(true)}
@@ -252,9 +254,10 @@ export default function Layout({ title, children, headerExtra }) {
       </div>
 
       {/* Mobile bottom nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95 lg:hidden">
+      <nav style={{ viewTransitionName: "tabbar" }} className="fixed inset-x-0 bottom-0 z-30 flex border-t border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95 lg:hidden">
         {mobileNavItems.map((item) => (
           <NavLink
+            viewTransition
             key={item.to}
             to={item.to}
             end={item.end}

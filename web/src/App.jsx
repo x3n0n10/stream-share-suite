@@ -1,17 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
-import { Routes, Route, useNavigate } from "react-router-dom";
-import Overview from "./pages/Overview.jsx";
-import History from "./pages/History.jsx";
-import Leaderboard from "./pages/Leaderboard.jsx";
-import Users from "./pages/Users.jsx";
-import Instances from "./pages/Instances.jsx";
-import Vpn from "./pages/Vpn.jsx";
-import Vod from "./pages/Vod.jsx";
-import ShareLinks from "./pages/ShareLinks.jsx";
-import Aliases from "./pages/Aliases.jsx";
-import Settings from "./pages/Settings.jsx";
-import Stack from "./pages/Stack.jsx";
-import Setup from "./pages/Setup.jsx";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Outlet, useNavigate } from "react-router-dom";
 import SignIn from "./pages/SignIn.jsx";
 import { api, setCsrfToken, setUnauthorizedHandler } from "./lib/api.js";
 import { ConfigProvider } from "./lib/ConfigContext.jsx";
@@ -80,6 +68,9 @@ export default function App() {
       .catch(() => {});
   }, [authState, navigate]);
 
+  const pollIntervalMs = config?.pollIntervalMs || 15000;
+  const outletContext = useMemo(() => ({ pollIntervalMs, onConfigChanged: loadConfig }), [pollIntervalMs, loadConfig]);
+
   if (authState === CHECKING) {
     return <div className="min-h-screen bg-slate-50 dark:bg-slate-950" />;
   }
@@ -96,25 +87,10 @@ export default function App() {
     );
   }
 
-  const pollIntervalMs = config?.pollIntervalMs || 15000;
-
   return (
     <ConfigProvider config={config}>
       <ActiveStreamsProvider pollIntervalMs={pollIntervalMs}>
-        <Routes>
-          <Route path="/" element={<Overview pollIntervalMs={pollIntervalMs} />} />
-          <Route path="/history" element={<History pollIntervalMs={pollIntervalMs} />} />
-          <Route path="/leaderboard" element={<Leaderboard pollIntervalMs={pollIntervalMs} />} />
-          <Route path="/users" element={<Users pollIntervalMs={pollIntervalMs} />} />
-          <Route path="/aliases" element={<Aliases pollIntervalMs={pollIntervalMs} />} />
-          <Route path="/instances" element={<Instances pollIntervalMs={pollIntervalMs} />} />
-          <Route path="/vpn" element={<Vpn pollIntervalMs={pollIntervalMs} />} />
-          <Route path="/vod" element={<Vod />} />
-          <Route path="/shares" element={<ShareLinks pollIntervalMs={pollIntervalMs} />} />
-          <Route path="/settings" element={<Settings onConfigChanged={loadConfig} />} />
-          <Route path="/stack" element={<Stack pollIntervalMs={pollIntervalMs} />} />
-          <Route path="/setup" element={<Setup />} />
-        </Routes>
+        <Outlet context={outletContext} />
       </ActiveStreamsProvider>
     </ConfigProvider>
   );
