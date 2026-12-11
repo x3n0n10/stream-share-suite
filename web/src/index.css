@@ -40,6 +40,8 @@
 
 html {
   color-scheme: light dark;
+  /* Solid colour behind the page so phone browsers tint their bars and overscroll to match. */
+  background-color: var(--ground-solid);
 }
 
 /* Unlayered so it wins over Tailwind's utility-layer font-semibold on

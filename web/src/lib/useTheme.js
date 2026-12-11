@@ -14,6 +14,10 @@ export function useThemeState() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     localStorage.setItem("theme", theme);
+    // Browser bars follow the app theme, not the OS one.
+    // Runs after the .dark toggle above, so the token already holds this theme's value.
+    const ground = getComputedStyle(document.documentElement).getPropertyValue("--ground-solid").trim();
+    if (ground) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", ground);
   }, [theme]);
 
   const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
