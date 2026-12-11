@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FIELD } from "./common.jsx";
 import { api } from "../lib/api.js";
+import { useLatestSearch } from "../lib/useLatestSearch.js";
 
 // The health-check wizard's channel search, in the shape the picker uses.
 async function searchHealthCheckChannels(instanceKey, query) {
@@ -39,47 +40,29 @@ export default function ChannelSearchInput({
   onPick,
 }) {
   const { t } = useTranslation();
-  const [suggestions, setSuggestions] = useState([]);
   const [pickedCaption, setPickedCaption] = useState("");
-  const debounceTimer = useRef(null);
-  const latestRequest = useRef(0);
-
-  useEffect(() => {
-    // Cancel any in-flight debounce on unmount, e.g. navigating away mid-type.
-    return () => clearTimeout(debounceTimer.current);
-  }, []);
+  const { results: suggestions, run, clear } = useLatestSearch(
+    async (query) => {
+      try {
+        return await (search ? search(query) : searchHealthCheckChannels(instanceKey, query));
+      } catch (err) {
+        console.warn(`Channel search failed for ${instanceKey}:`, err.message);
+        return [];
+      }
+    },
+    { delay: 300, min: 1 },
+  );
 
   function handleChange(next) {
     onChange(next);
     setPickedCaption("");
-    clearTimeout(debounceTimer.current);
-
-    const query = next.trim();
-    if (!query || !instanceKey) {
-      latestRequest.current += 1; // supersede any in-flight request
-      setSuggestions([]);
-      return;
-    }
-    debounceTimer.current = setTimeout(async () => {
-      const seq = ++latestRequest.current;
-      try {
-        const matches = await (search ? search(query) : searchHealthCheckChannels(instanceKey, query));
-        if (latestRequest.current !== seq) return; // a newer query already answered
-        setSuggestions(matches || []);
-      } catch (err) {
-        if (latestRequest.current !== seq) return;
-        console.warn(`Channel search failed for ${instanceKey}:`, err.message);
-        setSuggestions([]);
-      }
-    }, 300);
+    run(instanceKey ? next : ""); // "" clears suggestions
   }
 
   function pick(match) {
-    clearTimeout(debounceTimer.current);
-    latestRequest.current += 1; // supersede any in-flight request
+    clear();
     onChange(pickValue ? pickValue(match) : `${match.id}.ts`);
     setPickedCaption(match.category ? `${match.category} — ${match.name}` : match.name);
-    setSuggestions([]);
     onPick?.(match);
   }
 
@@ -95,9 +78,9 @@ export default function ChannelSearchInput({
           // this blur from ever firing on a pick, so closing here can be
           // immediate — no timing hack needed for "click a suggestion" to
           // still work (compare ProviderCombobox.jsx, same pattern).
-          onBlur={() => setSuggestions([])}
+          onBlur={clear}
           onKeyDown={(e) => {
-            if (e.key === "Escape") setSuggestions([]);
+            if (e.key === "Escape") clear();
           }}
           placeholder={placeholder}
           autoComplete="off"
