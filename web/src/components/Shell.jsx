@@ -89,7 +89,7 @@ export default function Shell({ title, back, actions, children }) {
   );
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-dvh">
       {/* Desktop sidebar */}
       <aside
         style={{ viewTransitionName: "sidebar" }}

@@ -93,7 +93,7 @@ export default function Setup() {
   };
 
   return (
-    <div className="min-h-screen px-4 py-8 sm:px-6">
+    <div className="min-h-dvh px-4 py-8 sm:px-6">
       {closable && (
         <Link
           viewTransition

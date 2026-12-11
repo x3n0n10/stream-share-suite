@@ -86,7 +86,7 @@ function AppInner() {
   // Wait for config too: nav caps (aliases/vpn routes) and the poll interval
   // depend on it, and loadConfig always sets a fallback on error.
   if (authState === CHECKING || (authState === SIGNED_IN && !config)) {
-    return <div className="min-h-screen bg-slate-50 dark:bg-slate-950" />;
+    return <div className="min-h-dvh" />;
   }
 
   if (authState !== SIGNED_IN) {

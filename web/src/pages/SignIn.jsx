@@ -39,7 +39,7 @@ export default function SignIn({ setupRequired, onAuthenticated }) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 text-[color:var(--sfg)]">
+    <div className="flex min-h-dvh items-center justify-center px-4 text-[color:var(--sfg)]">
       <div className="w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center gap-3">
           <LogoMark className="h-24 w-24 drop-shadow-lg" />
