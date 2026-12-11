@@ -1086,21 +1086,13 @@
     "emptyHint": "Les utilisateurs apparaissent ici dès qu'ils se connectent à une instance stream-share."
   },
   "vod": {
-    "shareLinksHint": "Besoin d'un lien de chaîne en direct pour une plage horaire ? Utilisez <link>Liens de partage</link>.",
-    "searchPlaceholder": "Rechercher des films et séries sur toutes les instances…",
-    "search": "Rechercher",
     "copyUrl": "Copier l'URL",
     "download": "Télécharger",
-    "initialTitle": "Recherchez un film ou une série",
-    "initialHint": "Les résultats sont récupérés en direct auprès de chaque instance configurée avec un fournisseur Xtream — rien n'est indexé ni stocké ici.",
-    "searching": "Recherche…",
     "noResults": "Aucun résultat pour « {{query}} »",
     "noResultsHint": "Essayez un autre titre ou une autre orthographe.",
     "episodeCount_one": "{{count}} épisode",
     "episodeCount_other": "{{count}} épisodes",
-    "episodeCount_many": "{{count}} épisodes",
-    "hideEpisodes": "Masquer les épisodes",
-    "showEpisodes": "Afficher les épisodes"
+    "episodeCount_many": "{{count}} épisodes"
   },
   "settings": {
     "generalSaved": "Paramètres généraux enregistrés.",
@@ -1268,5 +1260,23 @@
     "sharedLinks": "Liens partagés",
     "activeShares_one": "{{count}} actif",
     "activeShares_other": "{{count}} actifs"
+  },
+  "contentSearch": {
+    "tab": "Recherche",
+    "placeholder": "Rechercher chaînes, séries et films…",
+    "clear": "Effacer la recherche",
+    "hintTitle": "Rechercher dans chaque instance",
+    "hint": "Saisissez au moins 2 caractères pour les chaînes en direct, 3 pour les films et séries. Les résultats viennent en direct de chaque instance — rien n'est stocké ici.",
+    "live": "Chaînes en direct",
+    "series": "Séries",
+    "movies": "Films",
+    "share": "Partager",
+    "showAll": "Tout afficher ({{count}})",
+    "showLess": "Afficher moins",
+    "seasons_one": "{{count}} saison",
+    "seasons_other": "{{count}} saisons",
+    "searchingVod": "Recherche de films et séries…",
+    "instanceFailed": "{{instance}} n'a pas pu être interrogée.",
+    "vodFailed": "La recherche de films et séries a échoué."
   }
 }

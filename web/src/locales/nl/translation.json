@@ -1065,20 +1065,12 @@
     "emptyHint": "Gebruikers verschijnen hier zodra ze verbinding maken met een stream-share-instance."
   },
   "vod": {
-    "shareLinksHint": "Een live-kanaallink voor een tijdvenster nodig? Gebruik <link>Deellinks</link>.",
-    "searchPlaceholder": "Zoek films en series in alle instances…",
-    "search": "Zoeken",
     "copyUrl": "URL kopiëren",
     "download": "Downloaden",
-    "initialTitle": "Zoek een film of serie",
-    "initialHint": "Resultaten worden live opgehaald uit elke instance met een Xtream-provider — hier wordt niets geïndexeerd of opgeslagen.",
-    "searching": "Zoeken…",
     "noResults": "Geen resultaten voor \"{{query}}\"",
     "noResultsHint": "Probeer een andere titel of spelling.",
     "episodeCount_one": "{{count}} aflevering",
-    "episodeCount_other": "{{count}} afleveringen",
-    "hideEpisodes": "Afleveringen verbergen",
-    "showEpisodes": "Afleveringen tonen"
+    "episodeCount_other": "{{count}} afleveringen"
   },
   "settings": {
     "generalSaved": "Algemene instellingen opgeslagen.",
@@ -1246,5 +1238,23 @@
     "sharedLinks": "Gedeelde links",
     "activeShares_one": "{{count}} actief",
     "activeShares_other": "{{count}} actief"
+  },
+  "contentSearch": {
+    "tab": "Zoeken",
+    "placeholder": "Zoek zenders, series en films…",
+    "clear": "Zoekopdracht wissen",
+    "hintTitle": "Zoek in elke instantie",
+    "hint": "Typ minstens 2 tekens voor live zenders, of 3 voor films en series. Resultaten komen live van elke instantie — hier wordt niets opgeslagen.",
+    "live": "Live zenders",
+    "series": "Series",
+    "movies": "Films",
+    "share": "Delen",
+    "showAll": "Alles tonen ({{count}})",
+    "showLess": "Minder tonen",
+    "seasons_one": "{{count}} seizoen",
+    "seasons_other": "{{count}} seizoenen",
+    "searchingVod": "Films en series zoeken…",
+    "instanceFailed": "{{instance}} kon niet worden doorzocht.",
+    "vodFailed": "Zoeken naar films en series mislukt."
   }
 }

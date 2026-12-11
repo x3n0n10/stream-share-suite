@@ -1065,20 +1065,12 @@
     "emptyHint": "Users show up here once they connect to a stream-share instance."
   },
   "vod": {
-    "shareLinksHint": "Need a live channel link for a time window? Use <link>Share links</link>.",
-    "searchPlaceholder": "Search movies and series across all instances…",
-    "search": "Search",
     "copyUrl": "Copy URL",
     "download": "Download",
-    "initialTitle": "Search for a movie or series",
-    "initialHint": "Results are pulled live from every instance that has an Xtream provider configured — nothing is indexed or stored here.",
-    "searching": "Searching…",
     "noResults": "No results for \"{{query}}\"",
     "noResultsHint": "Try a different title or spelling.",
     "episodeCount_one": "{{count}} episode",
-    "episodeCount_other": "{{count}} episodes",
-    "hideEpisodes": "Hide episodes",
-    "showEpisodes": "Show episodes"
+    "episodeCount_other": "{{count}} episodes"
   },
   "settings": {
     "generalSaved": "General settings saved.",
@@ -1246,5 +1238,23 @@
     "sharedLinks": "Shared links",
     "activeShares_one": "{{count}} active",
     "activeShares_other": "{{count}} active"
+  },
+  "contentSearch": {
+    "tab": "Search",
+    "placeholder": "Search channels, series and movies…",
+    "clear": "Clear search",
+    "hintTitle": "Search every instance",
+    "hint": "Type at least 2 characters to find live channels, or 3 for movies and series. Results come live from each instance — nothing is stored here.",
+    "live": "Live channels",
+    "series": "Series",
+    "movies": "Movies",
+    "share": "Share",
+    "showAll": "Show all ({{count}})",
+    "showLess": "Show less",
+    "seasons_one": "{{count}} season",
+    "seasons_other": "{{count}} seasons",
+    "searchingVod": "Searching movies & series…",
+    "instanceFailed": "{{instance}} could not be searched.",
+    "vodFailed": "Movie and series search failed."
   }
 }

@@ -1065,20 +1065,12 @@
     "emptyHint": "Benutzer erscheinen hier, sobald sie sich mit einer stream-share-Instanz verbinden."
   },
   "vod": {
-    "shareLinksHint": "Du brauchst einen Live-Kanal-Link für ein Zeitfenster? Nutze <link>Freigabelinks</link>.",
-    "searchPlaceholder": "Filme und Serien in allen Instanzen suchen…",
-    "search": "Suchen",
     "copyUrl": "URL kopieren",
     "download": "Herunterladen",
-    "initialTitle": "Suche nach einem Film oder einer Serie",
-    "initialHint": "Ergebnisse werden live von jeder Instanz mit konfiguriertem Xtream-Anbieter abgerufen — hier wird nichts indiziert oder gespeichert.",
-    "searching": "Suche läuft…",
     "noResults": "Keine Ergebnisse für „{{query}}“",
     "noResultsHint": "Versuche einen anderen Titel oder eine andere Schreibweise.",
     "episodeCount_one": "{{count}} Folge",
-    "episodeCount_other": "{{count}} Folgen",
-    "hideEpisodes": "Folgen ausblenden",
-    "showEpisodes": "Folgen anzeigen"
+    "episodeCount_other": "{{count}} Folgen"
   },
   "settings": {
     "generalSaved": "Allgemeine Einstellungen gespeichert.",
@@ -1246,5 +1238,23 @@
     "sharedLinks": "Geteilte Links",
     "activeShares_one": "{{count}} aktiv",
     "activeShares_other": "{{count}} aktiv"
+  },
+  "contentSearch": {
+    "tab": "Suche",
+    "placeholder": "Sender, Serien und Filme suchen…",
+    "clear": "Suche löschen",
+    "hintTitle": "Jede Instanz durchsuchen",
+    "hint": "Mindestens 2 Zeichen für Live-Sender, 3 für Filme und Serien eingeben. Die Ergebnisse kommen live von jeder Instanz — hier wird nichts gespeichert.",
+    "live": "Live-Sender",
+    "series": "Serien",
+    "movies": "Filme",
+    "share": "Teilen",
+    "showAll": "Alle anzeigen ({{count}})",
+    "showLess": "Weniger anzeigen",
+    "seasons_one": "{{count}} Staffel",
+    "seasons_other": "{{count}} Staffeln",
+    "searchingVod": "Filme und Serien werden gesucht…",
+    "instanceFailed": "{{instance}} konnte nicht durchsucht werden.",
+    "vodFailed": "Suche nach Filmen und Serien fehlgeschlagen."
   }
 }

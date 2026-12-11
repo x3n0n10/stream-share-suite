@@ -1086,21 +1086,13 @@
     "emptyHint": "Los usuarios aparecen aquí en cuanto se conectan a una instancia de stream-share."
   },
   "vod": {
-    "shareLinksHint": "¿Necesitas un enlace de canal en vivo para un intervalo de tiempo? Usa <link>Enlaces compartidos</link>.",
-    "searchPlaceholder": "Buscar películas y series en todas las instancias…",
-    "search": "Buscar",
     "copyUrl": "Copiar URL",
     "download": "Descargar",
-    "initialTitle": "Busca una película o serie",
-    "initialHint": "Los resultados se obtienen en vivo de cada instancia que tenga un proveedor Xtream configurado — aquí no se indexa ni almacena nada.",
-    "searching": "Buscando…",
     "noResults": "Sin resultados para «{{query}}»",
     "noResultsHint": "Prueba con otro título u otra ortografía.",
     "episodeCount_one": "{{count}} episodio",
     "episodeCount_other": "{{count}} episodios",
-    "episodeCount_many": "{{count}} episodios",
-    "hideEpisodes": "Ocultar episodios",
-    "showEpisodes": "Mostrar episodios"
+    "episodeCount_many": "{{count}} episodios"
   },
   "settings": {
     "generalSaved": "Ajustes generales guardados.",
@@ -1268,5 +1260,23 @@
     "sharedLinks": "Enlaces compartidos",
     "activeShares_one": "{{count}} activo",
     "activeShares_other": "{{count}} activos"
+  },
+  "contentSearch": {
+    "tab": "Búsqueda",
+    "placeholder": "Buscar canales, series y películas…",
+    "clear": "Borrar búsqueda",
+    "hintTitle": "Buscar en cada instancia",
+    "hint": "Escribe al menos 2 caracteres para canales en directo, o 3 para películas y series. Los resultados llegan en vivo de cada instancia; aquí no se guarda nada.",
+    "live": "Canales en directo",
+    "series": "Series",
+    "movies": "Películas",
+    "share": "Compartir",
+    "showAll": "Ver todo ({{count}})",
+    "showLess": "Ver menos",
+    "seasons_one": "{{count}} temporada",
+    "seasons_other": "{{count}} temporadas",
+    "searchingVod": "Buscando películas y series…",
+    "instanceFailed": "No se pudo buscar en {{instance}}.",
+    "vodFailed": "Falló la búsqueda de películas y series."
   }
 }
