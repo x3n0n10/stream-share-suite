@@ -1,4 +1,4 @@
-import { Link, Navigate, NavLink, Outlet, useOutletContext, useParams } from "react-router-dom";
+import { Navigate, NavLink, Outlet, useOutletContext, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Shell from "../../components/Shell.jsx";
 import { SETTINGS_SECTIONS, isVisible } from "../../lib/nav.js";
@@ -50,7 +50,7 @@ function SectionList({ sections }) {
                 <NavLink
                   viewTransition
                   key={s.id}
-                  to={`/settings/${s.id}`}
+                  to={s.to ?? `/settings/${s.id}`}
                   className={({ isActive }) => `${row} ${isActive ? "lg:bg-accent-500/15 lg:text-accent-700 dark:lg:text-accent-300" : ""} ${idle}`}
                 >
                   {t(s.labelKey)}
@@ -61,10 +61,6 @@ function SectionList({ sections }) {
           )
         );
       })}
-      <Link viewTransition to="/setup" className={`${row} ${idle}`}>
-        {t("settings.runSetupAgain")}
-        <IconChevronDown className="h-4 w-4 -rotate-90 text-slate-400 lg:hidden" />
-      </Link>
       <button onClick={askSignOut} className={`${row} ${idle} w-full text-left lg:hidden`}>
         {t("nav.signOut")}
         <IconSignOut className="h-4 w-4 text-slate-400" />
@@ -80,7 +76,7 @@ export default function SettingsLayout() {
   const context = useOutletContext();
   const sections = useVisibleSections();
   const def = SETTINGS_SECTIONS.find((s) => s.id === section);
-  if (section && !sections.some((s) => s.id === section)) return <Navigate replace to="/settings" />;
+  if (section && !sections.some((s) => s.id === section && !s.to)) return <Navigate replace to="/settings" />;
 
   return (
     <PlanProvider pollIntervalMs={context?.pollIntervalMs}>

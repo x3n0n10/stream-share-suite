@@ -1147,7 +1147,7 @@
       "system": "System",
       "suite": "Suite"
     },
-    "runSetupAgain": "Einrichtung erneut ausführen",
+    "wizard": "Assistent",
     "appearance": {
       "theme": "Design",
       "light": "Hell",

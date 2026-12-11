@@ -26,7 +26,7 @@ test("navDirection", () => {
 
 test("model shape", () => {
   assert.deepEqual(DESTINATIONS.map((d) => d.to), ["/", "/activity", "/content", "/settings"]);
-  assert.deepEqual(SETTINGS_SECTIONS.map((s) => s.id), ["stack", "vpn", "appearance", "aliases", "general", "backup", "password", "api"]);
+  assert.deepEqual(SETTINGS_SECTIONS.map((s) => s.id), ["stack", "wizard", "vpn", "appearance", "aliases", "general", "backup", "password", "api"]);
 });
 
 test("redirectTarget ignores prototype keys", () => {

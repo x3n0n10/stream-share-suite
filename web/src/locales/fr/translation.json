@@ -1169,7 +1169,7 @@
       "system": "Système",
       "suite": "Suite"
     },
-    "runSetupAgain": "Relancer la configuration",
+    "wizard": "Assistant",
     "appearance": {
       "theme": "Thème",
       "light": "Clair",

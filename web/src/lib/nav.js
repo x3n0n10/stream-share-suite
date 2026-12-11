@@ -10,6 +10,8 @@ export const DESTINATIONS = [
 
 export const SETTINGS_SECTIONS = [
   { group: "system", id: "stack", labelKey: "settings.sections.stack" },
+  // Not a section page: links straight to the setup wizard.
+  { group: "system", id: "wizard", labelKey: "settings.wizard", to: "/setup" },
   { group: "system", id: "vpn", labelKey: "settings.sections.vpn", requiresVpn: true },
   { group: "suite", id: "appearance", labelKey: "settings.sections.appearance" },
   { group: "suite", id: "aliases", labelKey: "settings.sections.aliases", requiresInstances: true },

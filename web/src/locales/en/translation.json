@@ -1147,7 +1147,7 @@
       "system": "System",
       "suite": "Suite"
     },
-    "runSetupAgain": "Run setup again",
+    "wizard": "Wizard",
     "appearance": {
       "theme": "Theme",
       "light": "Light",
