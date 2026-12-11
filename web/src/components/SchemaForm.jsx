@@ -1,3 +1,4 @@
+import { orderOptions } from "../lib/selectOptions.js";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fieldText, groupText } from "../lib/schemaKeys.js";
@@ -302,7 +303,7 @@ function renderControl(field, value, onChange, extra, componentKey, draft) {
     return (
       <div className="flex flex-wrap gap-2">
         {extra}
-        {field.options.map((opt) => (
+        {orderOptions(field.options).map((opt) => (
           <button
             key={opt}
             type="button"

@@ -1,4 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { IconClose } from "./Icons.jsx";
 import { useDelayedUnmount } from "../lib/useDelayedUnmount.js";
 
 // Bottom sheet below lg, centred glass dialog from lg. Native <dialog> gives
@@ -8,6 +10,7 @@ export default function Sheet({ open, onClose, title, children }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
   const titleId = useId();
+  const { t } = useTranslation();
 
   // Safety net: Sheet unmounted while open. close() must run while the node is still connected.
   useLayoutEffect(() => {
@@ -47,11 +50,21 @@ export default function Sheet({ open, onClose, title, children }) {
       {/* Inner wrapper owns the padding, so a click whose target is the dialog itself is a backdrop click. */}
       <div className="p-5">
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--smuted)]/40 lg:hidden" aria-hidden="true" />
-        {title && (
-          <h3 id={titleId} className="mb-3 text-sm font-semibold">
-            {title}
-          </h3>
-        )}
+        <div className="mb-3 flex items-start justify-between gap-3">
+          {title && (
+            <h3 id={titleId} className="min-w-0 py-1.5 text-sm font-semibold">
+              {title}
+            </h3>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t("common.close")}
+            className="-mr-2 -mt-1 ml-auto shrink-0 rounded-lg p-2 text-[var(--smuted)] hover:bg-black/5 hover:text-[var(--sfg)] dark:hover:bg-white/10"
+          >
+            <IconClose className="h-4 w-4" />
+          </button>
+        </div>
         {children}
       </div>
     </dialog>

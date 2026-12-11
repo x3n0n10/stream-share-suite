@@ -131,7 +131,7 @@ export default function Shell({ title, back, actions, children }) {
         {/* Top bar */}
         <header
           style={{ viewTransitionName: "topbar" }}
-          className="glass-strong sticky top-0 z-20 mx-3 mt-0 box-content flex h-14 items-center justify-between gap-3 rounded-b-2xl px-4 pt-[env(safe-area-inset-top)] lg:mx-4 lg:mt-3 lg:h-auto lg:rounded-2xl lg:py-2"
+          className="glass-strong sticky top-0 z-20 mx-3 mt-0 box-content flex h-14 items-center justify-between gap-3 rounded-b-2xl px-4 pt-[env(safe-area-inset-top)] lg:mx-4 lg:mt-3 lg:rounded-2xl"
         >
           <div className="flex min-w-0 items-center gap-2">
             {back ? (
@@ -139,7 +139,7 @@ export default function Shell({ title, back, actions, children }) {
                 <IconChevronDown className="h-5 w-5 rotate-90" />
               </Link>
             ) : null}
-            <LogoMark className="h-7 w-7 shrink-0" />
+            <LogoMark className="h-7 w-7 shrink-0 lg:hidden" />
             <h1 title={title} className="truncate text-lg font-semibold text-slate-900 dark:text-white">
               {isHome && !desktop ? siteTitle : title}
             </h1>

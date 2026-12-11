@@ -63,7 +63,7 @@ function ViewerChips({ viewers, className = "", truncate = false }) {
 function StreamTitle({ s, showEpg, wrap = false }) {
   return (
     <>
-      <p className={`${wrap ? "line-clamp-2 break-words" : "truncate"} font-medium text-slate-800 dark:text-slate-100`}>
+      <p className={`${wrap ? "break-words" : "truncate"} font-medium text-slate-800 dark:text-slate-100`}>
         {s.stream_title || s.stream_id}
         {showEpg && !wrap && s.epg_channel_id && (
           <span className="ml-1.5 text-xs font-normal text-slate-400 dark:text-slate-500">{s.epg_channel_id}</span>
@@ -132,9 +132,9 @@ function NowPlayingTable({ streams }) {
           {streams.map((s, idx) => (
             <tr key={rowKey(s, idx)}>
               <td className={`max-w-[16rem] px-4 py-2.5${viaBar(s)}`}>
-                <StreamTitle s={s} showEpg />
+                <StreamTitle s={s} showEpg wrap />
                 <FailoverNote s={s} />
-                <TechSummary tech={s.tech} className="truncate" />
+                <TechSummary tech={s.tech} className="break-words" />
               </td>
               <td className="px-4 py-2.5 text-slate-500 dark:text-slate-400">{s.instanceName}</td>
               <td className="px-4 py-2.5">
