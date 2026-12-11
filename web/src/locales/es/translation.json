@@ -1261,6 +1261,9 @@
     "activeShares_other": "{{count}} activos"
   },
   "contentSearch": {
+    "allInstancesLong": "Todas las instancias",
+    "instanceFilter": "Filtrar por instancia",
+    "allInstances": "Todas",
     "tab": "Búsqueda",
     "placeholder": "Buscar canales, series y películas…",
     "clear": "Borrar búsqueda",

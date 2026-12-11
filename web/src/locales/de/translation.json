@@ -1239,6 +1239,9 @@
     "activeShares_other": "{{count}} aktiv"
   },
   "contentSearch": {
+    "allInstancesLong": "Alle Instanzen",
+    "instanceFilter": "Nach Instanz filtern",
+    "allInstances": "Alle",
     "tab": "Suche",
     "placeholder": "Sender, Serien und Filme suchen…",
     "clear": "Suche löschen",

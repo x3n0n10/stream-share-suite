@@ -1239,6 +1239,9 @@
     "activeShares_other": "{{count}} active"
   },
   "contentSearch": {
+    "allInstancesLong": "All instances",
+    "instanceFilter": "Filter by instance",
+    "allInstances": "All",
     "tab": "Search",
     "placeholder": "Search channels, series and movies…",
     "clear": "Clear search",

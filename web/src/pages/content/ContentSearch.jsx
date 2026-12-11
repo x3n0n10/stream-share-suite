@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Button, Card, EmptyState, ErrorNote, FIELD } from "../../components/common.jsx";
+import { Select, Button, Card, EmptyState, ErrorNote, FIELD } from "../../components/common.jsx";
 import { IconClose, IconSearch } from "../../components/Icons.jsx";
 import LogoLoader from "../../components/LogoLoader.jsx";
 import { api } from "../../lib/api.js";
@@ -10,6 +10,7 @@ import { errorText } from "../../lib/serverText.js";
 import { useConfig } from "../../lib/ConfigContext.jsx";
 import { createSequence, groupVod, metaLine, present, shouldSearch, sortLive } from "../../lib/contentSearch.js";
 import { useLatestSearch } from "../../lib/useLatestSearch.js";
+import Segmented from "../../components/Segmented.jsx";
 import VodActions, { resultKey, useVodActions } from "./VodActions.jsx";
 import NewShareDialog from "./NewShareDialog.jsx";
 import SeriesSheet from "./SeriesSheet.jsx";
@@ -131,14 +132,29 @@ export default function ContentSearch() {
     vod.run(value);
   }
 
+  function setInstanceFilter(id) {
+    setParams((p) => {
+      const next = new URLSearchParams(p);
+      if (id) next.set("instance", id);
+      else next.delete("instance");
+      return next;
+    }, { replace: true });
+  }
+
   const text = q.trim();
   // live.q lags q until the debounced search starts, so a stale result set never counts as done.
   const livePending = shouldSearch(q, LIVE.min) && (live.q !== text || live.pending > 0);
   const vodData = vod.results?.q === text ? vod.results : null;
   const vodPending = shouldSearch(q, VOD.min) && !vod.error && (vod.loading || !vodData);
   const vodResults = vodData?.results;
-  const { movies, series } = useMemo(() => groupVod(vodResults || []), [vodResults]);
-  const liveRows = useMemo(() => (live.q === text ? sortLive(live.rows) : []), [live.rows, live.q, text]);
+  // One instance filter for all three groups; "" means every instance.
+  // A stale ?instance= (instance removed, or only one left) must not hide everything.
+  const wanted = params.get("instance") || "";
+  const instanceFilter = instances.length > 1 && instances.some((i) => String(i.id) === wanted) ? wanted : "";
+  const inFilter = useCallback((r) => !instanceFilter || String(r.instance_id) === instanceFilter, [instanceFilter]);
+  const { movies, series } = useMemo(() => groupVod((vodResults || []).filter(inFilter)), [vodResults, inFilter]);
+  const liveRows = useMemo(() => (live.q === text ? sortLive(live.rows.filter(inFilter)) : []), [live.rows, live.q, text, inFilter]);
+  const instanceOptions = useMemo(() => instances.map((i) => ({ id: String(i.id), label: i.name })), [instances]);
   const notes = [...live.failed, ...(vodData?.errors || []).map((e) => ({ name: e.instanceName, detail: e.error }))];
   const empty = shouldSearch(q, LIVE.min) && !livePending && !vodPending && !liveRows.length && !series.length && !movies.length;
 
@@ -173,6 +189,27 @@ export default function ContentSearch() {
           </button>
         )}
       </form>
+
+      {instances.length > 1 && (
+        <div className="mt-3 max-w-xl">
+          {/* Chips stay readable up to 4 instances; beyond that a dropdown scales better. */}
+          {instances.length <= 4 ? (
+            <Segmented
+              value={instanceFilter}
+              onChange={setInstanceFilter}
+              options={[{ id: "", label: t("contentSearch.allInstances") }, ...instanceOptions]}
+            />
+          ) : (
+            <Select
+              value={instanceFilter}
+              onChange={setInstanceFilter}
+              ariaLabel={t("contentSearch.instanceFilter")}
+              className="w-full !text-base sm:w-auto sm:!text-sm"
+              options={[{ value: "", label: t("contentSearch.allInstancesLong") }, ...instanceOptions.map((o) => ({ value: o.id, label: o.label }))]}
+            />
+          )}
+        </div>
+      )}
 
       {notes.length > 0 && (
         <div className="mt-3 space-y-0.5 text-xs text-slate-400">

@@ -1239,6 +1239,9 @@
     "activeShares_other": "{{count}} actief"
   },
   "contentSearch": {
+    "allInstancesLong": "Alle instanties",
+    "instanceFilter": "Filter op instantie",
+    "allInstances": "Alle",
     "tab": "Zoeken",
     "placeholder": "Zoek zenders, series en films…",
     "clear": "Zoekopdracht wissen",
