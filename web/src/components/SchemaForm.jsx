@@ -1,7 +1,7 @@
-import { orderOptions } from "../lib/selectOptions.js";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fieldText, groupText } from "../lib/schemaKeys.js";
+import { orderOptions } from "../lib/selectOptions.js";
 import { Button, ErrorNote, FIELD } from "./common.jsx";
 import ErrorSlateEditor from "./ErrorSlateEditor.jsx";
 import ProviderCombobox from "./ProviderCombobox.jsx";
