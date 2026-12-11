@@ -17,7 +17,7 @@ import { usePolling } from "../lib/usePolling.js";
 import { streamTypeText } from "../lib/format.js";
 import { isAliasableId } from "../lib/aliasing.js";
 import { sortNowPlaying } from "../lib/nowPlaying.js";
-import {failoverNote } from "../lib/failover.js";
+import { FailoverNote, viaBar } from "../components/StreamBits.jsx";
 
 // stream-share instances running the IP-alias feature return viewers as
 // {id, display_name} objects instead of plain username/IP strings — support
@@ -76,11 +76,6 @@ function StreamTitle({ s, showEpg, wrap = false }) {
   );
 }
 
-function FailoverNote({ s, truncate = false }) {
-  const { t } = useTranslation();
-  return s.via ? <p className={`${truncate ? "truncate" : ""} text-xs text-amber-600 dark:text-amber-400`}>{failoverNote(s, true, t)}</p> : null;
-}
-
 function ViewerCount({ count }) {
   return (
     <span className="flex items-center gap-1 font-medium">
@@ -90,7 +85,6 @@ function ViewerCount({ count }) {
   );
 }
 
-const viaBar = (s) => (s.via ? " shadow-[inset_3px_0_0_theme(colors.amber.500)]" : "");
 const rowKey = (s, idx) => `${s.instanceId}-${s.stream_id}-${idx}`;
 
 function NowPlayingList({ streams }) {

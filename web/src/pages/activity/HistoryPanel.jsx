@@ -10,10 +10,12 @@ import { usePolling } from "../../lib/usePolling.js";
 import { streamTypeText } from "../../lib/format.js";
 import { useFormat } from "../../lib/useFormat.js";
 import { isAliasableId } from "../../lib/aliasing.js";
-import { failoverNote } from "../../lib/failover.js";
+import { useDesktop } from "../../lib/useDesktop.js";
+import { FailoverNote, viaBar } from "../../components/StreamBits.jsx";
 
 export default function HistoryPanel({ pollIntervalMs }) {
   const { t } = useTranslation();
+  const desktop = useDesktop();
   const { formatDuration, formatRelativeTime, formatDateTime } = useFormat();
   const [hours, setHours] = useState(24);
   const [search, setSearch] = useState("");
@@ -82,6 +84,33 @@ export default function HistoryPanel({ pollIntervalMs }) {
           <Skeleton className="h-96" />
         ) : filtered.length === 0 ? (
           <EmptyState title={t("history.empty")} subtitle={t("history.emptyHint")} />
+        ) : !desktop ? (
+          <Card className="overflow-hidden">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+              {filtered.map((e, idx) => (
+                <li
+                  key={`${e.instance_id}-${idx}-${e.start_time}`}
+                  className={`flex min-w-0 flex-col gap-1 px-4 py-3${viaBar(e)}`}
+                >
+                  <p className="line-clamp-2 break-words text-sm font-medium text-slate-800 dark:text-slate-100">{e.stream_title}</p>
+                  <FailoverNote s={e} asOverview={false} className="break-words" />
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="min-w-0 break-words font-medium text-slate-700 dark:text-slate-200">{e.display_name || e.username}</span>
+                    {e.display_name && e.display_name !== e.username && <span className="break-all">{e.username}</span>}
+                    {isAliasableId(e.username, e.display_name) && (
+                      <AliasLink ip={e.username} className="inline-flex items-center hover:text-accent-600 dark:hover:text-accent-400">
+                        <IconTag className="h-3 w-3" />
+                      </AliasLink>
+                    )}
+                    <span className="break-words">{[e.instance_name, streamTypeText(t, e.stream_type)].filter(Boolean).join(" · ")}</span>
+                  </div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400" title={relativeTime ? formatDateTime(e.start_time) : undefined}>
+                    {relativeTime ? formatRelativeTime(e.start_time, { withTime: true }) : formatDateTime(e.start_time)} · {formatDuration(e.duration_sec)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Card>
         ) : (
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
@@ -100,7 +129,7 @@ export default function HistoryPanel({ pollIntervalMs }) {
                   {filtered.map((e, idx) => (
                     <tr key={`${e.instance_id}-${idx}-${e.start_time}`}>
                       <td
-                        className={`px-4 py-2.5 text-slate-500 dark:text-slate-400${e.via ? " shadow-[inset_3px_0_0_theme(colors.amber.500)]" : ""}`}
+                        className={`px-4 py-2.5 text-slate-500 dark:text-slate-400${viaBar(e)}`}
                       >
                         {e.instance_name}
                       </td>
@@ -133,9 +162,7 @@ export default function HistoryPanel({ pollIntervalMs }) {
                       </td>
                       <td className="max-w-[16rem] px-4 py-2.5">
                         <p className="truncate">{e.stream_title}</p>
-                        {e.via && (
-                          <p className="text-xs text-amber-600 dark:text-amber-400">{failoverNote(e, false, t)}</p>
-                        )}
+                        <FailoverNote s={e} asOverview={false} />
                       </td>
                       <td className="px-4 py-2.5 text-slate-500 dark:text-slate-400">
                         {formatDuration(e.duration_sec)}

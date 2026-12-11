@@ -11,7 +11,7 @@ export const FIELD =
   "focus:ring-accent-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white";
 
 export function Toolbar({ children }) {
-  return <div className="mb-4 flex flex-wrap items-center justify-end gap-2">{children}</div>;
+  return <div className="mb-4 flex flex-wrap items-center justify-center gap-2 lg:justify-end">{children}</div>;
 }
 
 export function RefreshButton({ onClick }) {
