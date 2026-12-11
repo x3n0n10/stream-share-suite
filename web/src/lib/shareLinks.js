@@ -61,7 +61,7 @@ export function failedPoll(instanceId, error, lastGood) {
   };
 }
 
-const pad = (n) => String(n).padStart(2, "0");
+export const pad = (n) => String(n).padStart(2, "0");
 
 // The value format of <input type="datetime-local">, in local time.
 export function toDatetimeLocal(date) {

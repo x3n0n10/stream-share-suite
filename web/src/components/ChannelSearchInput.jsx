@@ -29,6 +29,7 @@ async function searchHealthCheckChannels(instanceKey, query) {
 //                     health-check channel search
 //   pickValue(m)   -> the text a pick puts in the field (default "<id>.ts")
 //   onPick(m)      -> called after a pick, so the caller can keep the id
+//   readOnly       -> show the value locked (no typing, no suggestions)
 export default function ChannelSearchInput({
   instanceKey,
   value,
@@ -38,6 +39,7 @@ export default function ChannelSearchInput({
   search,
   pickValue,
   onPick,
+  readOnly,
 }) {
   const { t } = useTranslation();
   const [pickedCaption, setPickedCaption] = useState("");
@@ -70,8 +72,9 @@ export default function ChannelSearchInput({
     <div className="flex flex-col gap-1.5">
       <div className="relative">
         <input
-          className={FIELD}
+          className={readOnly ? `${FIELD} opacity-70` : FIELD}
           type="text"
+          readOnly={readOnly}
           value={value ?? ""}
           onChange={(e) => handleChange(e.target.value)}
           // preventDefault on the suggestion button's mousedown (below) stops

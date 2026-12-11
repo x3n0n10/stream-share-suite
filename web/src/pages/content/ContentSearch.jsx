@@ -5,12 +5,14 @@ import { Button, Card, EmptyState, ErrorNote, FIELD } from "../../components/com
 import { IconClose, IconSearch } from "../../components/Icons.jsx";
 import LogoLoader from "../../components/LogoLoader.jsx";
 import { api } from "../../lib/api.js";
+import { streamTypeText } from "../../lib/format.js";
 import { errorText } from "../../lib/serverText.js";
 import { useConfig } from "../../lib/ConfigContext.jsx";
 import { createSequence, groupVod, shouldSearch, sortLive } from "../../lib/contentSearch.js";
 import { useLatestSearch } from "../../lib/useLatestSearch.js";
 import VodActions, { resultKey, useVodActions } from "./VodActions.jsx";
 import NewShareDialog from "./NewShareDialog.jsx";
+import SeriesSheet from "./SeriesSheet.jsx";
 
 const LIVE = { delay: 250, min: 2 };
 const VOD = { delay: 600, min: 3 };
@@ -56,15 +58,18 @@ const Row = ({ title, meta, instance, children, onClick }) => (
   </div>
 );
 
-export default function ContentSearch({ onShare, onOpenSeries }) {
+export default function ContentSearch() {
   const { t } = useTranslation();
-  const instances = useConfig()?.instances ?? NO_INSTANCES;
+  const config = useConfig();
+  const instances = useMemo(() => config?.instances ?? NO_INSTANCES, [config?.instances]);
   const [params, setParams] = useSearchParams();
   const q = params.get("q") || "";
   const inputRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const [shareFor, setShareFor] = useState(null);
+  const [shareFor, setShareFor] = useState(null); // { instance, channel }
+  const [openSeries, setOpenSeries] = useState(null); // kept after closing so the sheet animates out with its content
+  const [seriesOpen, setSeriesOpen] = useState(false);
   const { rowState, download, copyUrl } = useVodActions();
 
   const focusSearch = location.state?.focusSearch; // set by the Ctrl/Cmd+K shortcut in Shell
@@ -97,13 +102,13 @@ export default function ContentSearch({ onShare, onOpenSeries }) {
             merge((s) => ({
               rows: [...s.rows, ...(results || []).map((r) => ({ ...r, instance_id: inst.id, instance_name: inst.name, instance: inst }))],
             })),
-          () => merge((s) => ({ failed: [...s.failed, inst.name] })),
+          (err) => merge((s) => ({ failed: [...s.failed, { name: inst.name, detail: errorText(err, t) }] })),
         );
       }
     };
     if (now) go();
     else liveTimer.current = setTimeout(go, LIVE.delay);
-  }, [instances, liveSeq]);
+  }, [instances, liveSeq, t]);
   useEffect(() => () => { liveSeq.next(); clearTimeout(liveTimer.current); }, [liveSeq]);
 
   // Run what ?q= already holds (reload, Back); live re-runs when the instance list arrives.
@@ -132,10 +137,8 @@ export default function ContentSearch({ onShare, onOpenSeries }) {
   const vodResults = vodData?.results;
   const { movies, series } = useMemo(() => groupVod(vodResults || []), [vodResults]);
   const liveRows = useMemo(() => sortLive(live.rows), [live.rows]);
-  const notes = [...live.failed, ...(vodData?.errors || []).map((e) => e.instanceName)];
+  const notes = [...live.failed, ...(vodData?.errors || []).map((e) => ({ name: e.instanceName, detail: e.error }))];
   const empty = shouldSearch(q, LIVE.min) && !livePending && !vodPending && !liveRows.length && !series.length && !movies.length;
-
-  const share = (inst, channel) => (onShare ? onShare(inst, channel) : setShareFor(inst));
 
   return (
     <>
@@ -171,12 +174,12 @@ export default function ContentSearch({ onShare, onOpenSeries }) {
 
       {notes.length > 0 && (
         <div className="mt-3 space-y-0.5 text-xs text-slate-400">
-          {notes.map((name, i) => (
-            <p key={i}>{t("contentSearch.instanceFailed", { instance: name })}</p>
+          {notes.map((n, i) => (
+            <p key={i}>{t("contentSearch.instanceFailed", { instance: n.name })}{n.detail && ` ${n.detail}`}</p>
           ))}
         </div>
       )}
-      {vod.error && <div className="mt-3"><ErrorNote message={t("contentSearch.vodFailed")} /></div>}
+      {vod.error && <div className="mt-3"><ErrorNote message={`${t("contentSearch.vodFailed")} ${errorText(vod.error, t)}`} /></div>}
 
       {!shouldSearch(q, LIVE.min) ? (
         <div className="mt-6">
@@ -187,7 +190,7 @@ export default function ContentSearch({ onShare, onOpenSeries }) {
           <Group title={t("contentSearch.live")} rows={liveRows}>
             {(r) => (
               <Row key={`${r.instance_id}::${r.streamId}`} title={r.name} meta={r.num ? `#${r.num}` : ""} instance={r.instance_name}>
-                <Button tone="ghost" onClick={() => share(r.instance, r)}>{t("contentSearch.share")}</Button>
+                <Button tone="ghost" onClick={() => setShareFor({ instance: r.instance, channel: { streamId: r.streamId, name: r.name } })}>{t("contentSearch.share")}</Button>
               </Row>
             )}
           </Group>
@@ -198,7 +201,7 @@ export default function ContentSearch({ onShare, onOpenSeries }) {
                 title={s.seriesTitle}
                 meta={`${t("contentSearch.seasons", { count: s.seasons.length })} · ${t("vod.episodeCount", { count: s.episodeCount })}`}
                 instance={s.instance_name}
-                onClick={onOpenSeries ? () => onOpenSeries(s) : undefined}
+                onClick={() => { setOpenSeries(s); setSeriesOpen(true); }}
               />
             )}
           </Group>
@@ -209,7 +212,7 @@ export default function ContentSearch({ onShare, onOpenSeries }) {
                 <Row
                   key={resultKey(m)}
                   title={m.Title}
-                  meta={[m.Year, m.Category].filter(Boolean).join(" · ")}
+                  meta={[streamTypeText(t, m.StreamType), m.Category, m.Year, m.Rating && `★ ${m.Rating}`, m.Duration].filter(Boolean).join(" · ")}
                   instance={m.instance_name}
                 >
                   <VodActions result={m} state={state} onDownload={download} onCopy={copyUrl} />
@@ -232,7 +235,8 @@ export default function ContentSearch({ onShare, onOpenSeries }) {
         </>
       )}
 
-      {shareFor && <NewShareDialog open instance={shareFor} onClose={() => setShareFor(null)} />}
+      {shareFor && <NewShareDialog open instance={shareFor.instance} channel={shareFor.channel} onClose={() => setShareFor(null)} />}
+      {openSeries && <SeriesSheet series={openSeries} open={seriesOpen} onClose={() => setSeriesOpen(false)} />}
     </>
   );
 }

@@ -634,7 +634,6 @@
     "history": "History",
     "leaderboard": "Leaderboard",
     "instances": "Instances",
-    "vod": "VOD search",
     "shares": "Share links",
     "vpn": "VPN",
     "settings": "Settings",
@@ -1255,6 +1254,8 @@
     "seasons_other": "{{count}} seasons",
     "searchingVod": "Searching movies & series…",
     "instanceFailed": "{{instance}} could not be searched.",
-    "vodFailed": "Movie and series search failed."
+    "vodFailed": "Movie and series search failed.",
+    "specials": "Specials",
+    "season": "Season {{count}}"
   }
 }

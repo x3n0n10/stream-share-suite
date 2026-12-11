@@ -634,7 +634,6 @@
     "history": "Geschiedenis",
     "leaderboard": "Ranglijst",
     "instances": "Instances",
-    "vod": "VOD zoeken",
     "shares": "Deellinks",
     "vpn": "VPN",
     "settings": "Instellingen",
@@ -1255,6 +1254,8 @@
     "seasons_other": "{{count}} seizoenen",
     "searchingVod": "Films en series zoeken…",
     "instanceFailed": "{{instance}} kon niet worden doorzocht.",
-    "vodFailed": "Zoeken naar films en series mislukt."
+    "vodFailed": "Zoeken naar films en series mislukt.",
+    "specials": "Specials",
+    "season": "Seizoen {{count}}"
   }
 }

@@ -634,7 +634,6 @@
     "history": "Verlauf",
     "leaderboard": "Bestenliste",
     "instances": "Instanzen",
-    "vod": "VOD-Suche",
     "shares": "Freigabelinks",
     "vpn": "VPN",
     "settings": "Einstellungen",
@@ -1255,6 +1254,8 @@
     "seasons_other": "{{count}} Staffeln",
     "searchingVod": "Filme und Serien werden gesucht…",
     "instanceFailed": "{{instance}} konnte nicht durchsucht werden.",
-    "vodFailed": "Suche nach Filmen und Serien fehlgeschlagen."
+    "vodFailed": "Suche nach Filmen und Serien fehlgeschlagen.",
+    "specials": "Specials",
+    "season": "Staffel {{count}}"
   }
 }

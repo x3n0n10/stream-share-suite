@@ -640,7 +640,6 @@
     "history": "Historique",
     "leaderboard": "Classement",
     "instances": "Instances",
-    "vod": "Recherche VOD",
     "shares": "Liens de partage",
     "vpn": "VPN",
     "settings": "Paramètres",
@@ -1277,6 +1276,9 @@
     "seasons_other": "{{count}} saisons",
     "searchingVod": "Recherche de films et séries…",
     "instanceFailed": "{{instance}} n'a pas pu être interrogée.",
-    "vodFailed": "La recherche de films et séries a échoué."
+    "vodFailed": "La recherche de films et séries a échoué.",
+    "specials": "Spéciaux",
+    "season": "Saison {{count}}",
+    "seasons_many": "{{count}} saisons"
   }
 }

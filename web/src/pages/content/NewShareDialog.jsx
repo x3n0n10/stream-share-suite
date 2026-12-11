@@ -44,7 +44,7 @@ function AddressRow({ label, hint, url, path }) {
 
 // Creates a share link on one instance. Two views: the form, then — once the
 // instance has created the link — its addresses.
-export default function NewShareDialog({ open, instance, onClose, onCreated }) {
+export default function NewShareDialog({ open, instance, channel, onClose, onCreated }) {
   const { t } = useTranslation();
   const [channelText, setChannelText] = useState("");
   const [picked, setPicked] = useState(null); // { streamId, name }
@@ -59,15 +59,15 @@ export default function NewShareDialog({ open, instance, onClose, onCreated }) {
   useEffect(() => {
     if (!open) return;
     const w = defaultWindow(Date.now());
-    setChannelText("");
-    setPicked(null);
+    setChannelText(channel?.name ?? "");
+    setPicked(channel ?? null);
     setGuest("");
     setFrom(toDatetimeLocal(w.startsAt));
     setUntil(toDatetimeLocal(w.endsAt));
     setSaving(false);
     setError(null);
     setCreated(null);
-  }, [open]);
+  }, [open, channel]);
 
   const startsAt = new Date(from);
   const endsAt = new Date(until);
@@ -141,7 +141,8 @@ export default function NewShareDialog({ open, instance, onClose, onCreated }) {
                 pickValue={(match) => match.name}
                 onPick={(match) => setPicked({ streamId: match.id, name: match.name })}
                 placeholder={t("shareLinks.dialog.channelPlaceholder")}
-                autoFocus
+                autoFocus={!channel}
+                readOnly={!!channel}
               />
             </div>
             <div>
@@ -155,14 +156,14 @@ export default function NewShareDialog({ open, instance, onClose, onCreated }) {
                 onChange={(e) => setGuest(e.target.value)}
               />
             </div>
-            <div className="flex gap-3">
-              <div className="flex-1">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="min-w-0 flex-1">
                 <label className={LABEL}>{t("shareLinks.dialog.from")}</label>
-                <input className={FIELD} type="datetime-local" value={from} onChange={(e) => setFrom(e.target.value)} />
+                <input className={`${FIELD} min-w-0`} type="datetime-local" value={from} onChange={(e) => setFrom(e.target.value)} />
               </div>
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <label className={LABEL}>{t("shareLinks.dialog.until")}</label>
-                <input className={FIELD} type="datetime-local" value={until} onChange={(e) => setUntil(e.target.value)} />
+                <input className={`${FIELD} min-w-0`} type="datetime-local" value={until} onChange={(e) => setUntil(e.target.value)} />
               </div>
             </div>
             <p className="text-xs text-slate-400 dark:text-slate-500">
