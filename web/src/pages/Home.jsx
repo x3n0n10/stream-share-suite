@@ -10,7 +10,7 @@ import { useUpdates } from "../lib/updates.jsx";
 import { useGluetun, ReconnectDialog, vpnStatusLabel } from "../lib/useGluetun.jsx";
 import { countActive } from "../lib/shareLinks.js";
 import { errorText } from "../lib/serverText.js";
-import { Card, Badge, StatusDot, Button, EmptyState, RefreshError, ErrorNote, Skeleton, TechSummary, RefreshButton, PollStatus } from "../components/common.jsx";
+import { Card, Badge, StatusDot, Button, EmptyState, RefreshError, ErrorNote, Skeleton, TechSummary, RefreshButton } from "../components/common.jsx";
 import { IconUsers, IconTag } from "../components/Icons.jsx";
 import { api } from "../lib/api.js";
 import { usePolling } from "../lib/usePolling.js";
@@ -157,7 +157,7 @@ export default function Home({ pollIntervalMs }) {
   const { t } = useTranslation();
   const config = useConfig();
   const { available } = useUpdates();
-  const { data, error, loading, updatedAt, refresh } = usePolling(() => api.overview(), pollIntervalMs);
+  const { data, error, loading, refresh } = usePolling(() => api.overview(), pollIntervalMs);
   const desktop = useDesktop();
   const [instancesOpen, setInstancesOpen] = useState(false);
 
@@ -172,10 +172,11 @@ export default function Home({ pollIntervalMs }) {
 
   return (
     <Shell title={t("nav.home")} actions={<RefreshButton onClick={refresh} />}>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <PollStatus updatedAt={updatedAt} />
-        {error && <RefreshError error={error} />}
-      </div>
+      {error && (
+        <div className="mb-4">
+          <RefreshError error={error} />
+        </div>
+      )}
 
       {loading && !data ? (
         <PageSkeleton />
