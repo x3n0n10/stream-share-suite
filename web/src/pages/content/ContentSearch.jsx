@@ -8,7 +8,7 @@ import { api } from "../../lib/api.js";
 import { streamTypeText } from "../../lib/format.js";
 import { errorText } from "../../lib/serverText.js";
 import { useConfig } from "../../lib/ConfigContext.jsx";
-import { createSequence, groupVod, shouldSearch, sortLive } from "../../lib/contentSearch.js";
+import { createSequence, groupVod, metaLine, present, shouldSearch, sortLive } from "../../lib/contentSearch.js";
 import { useLatestSearch } from "../../lib/useLatestSearch.js";
 import VodActions, { resultKey, useVodActions } from "./VodActions.jsx";
 import NewShareDialog from "./NewShareDialog.jsx";
@@ -42,9 +42,10 @@ function Group({ title, rows, children }) {
   );
 }
 
-const Row = ({ title, meta, instance, children, onClick }) => (
+const Row = ({ title, meta, instance, children, onClick, stack }) => (
   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3">
-    <div className="min-w-0 flex-1">
+    {/* stack: wide action buttons go under the title on phones instead of squeezing it */}
+    <div className={`min-w-0 flex-1 ${stack ? "basis-full sm:basis-0" : ""}`}>
       {onClick ? (
         <button onClick={onClick} className="text-left text-sm font-medium text-slate-900 hover:underline dark:text-white">
           {title}
@@ -52,7 +53,7 @@ const Row = ({ title, meta, instance, children, onClick }) => (
       ) : (
         <p className="text-sm font-medium text-slate-900 dark:text-white">{title}</p>
       )}
-      <p className="text-xs text-slate-400">{[meta, instance].filter(Boolean).join(" · ")}</p>
+      <p className="text-xs text-slate-400">{metaLine([meta, instance])}</p>
     </div>
     {children}
   </div>
@@ -213,7 +214,8 @@ export default function ContentSearch() {
                 <Row
                   key={resultKey(m)}
                   title={m.Title}
-                  meta={[streamTypeText(t, m.StreamType), m.Category, m.Year, m.Rating && `★ ${m.Rating}`, m.Duration].filter(Boolean).join(" · ")}
+                  meta={metaLine([streamTypeText(t, m.StreamType), m.Category, m.Year, present(m.Rating) && `★ ${m.Rating}`, m.Duration])}
+                  stack
                   instance={m.instance_name}
                 >
                   <VodActions result={m} state={state} onDownload={download} onCopy={copyUrl} />

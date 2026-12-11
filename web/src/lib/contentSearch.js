@@ -44,3 +44,8 @@ export function createSequence() {
   let n = 0;
   return { next: () => ++n, isCurrent: (i) => i === n };
 }
+
+// Providers send missing fields as "<nil>"/"null"; treat those as absent.
+export const present = (v) => v != null && !/^(<nil>|null|undefined)?$/i.test(String(v).trim());
+
+export const metaLine = (parts) => parts.filter(present).join(" · ");

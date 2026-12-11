@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shouldSearch, groupVod, sortLive, createSequence } from "../src/lib/contentSearch.js";
+import { present, metaLine, shouldSearch, groupVod, sortLive, createSequence } from "../src/lib/contentSearch.js";
 
 test("shouldSearch uses trimmed length", () => {
   assert.equal(shouldSearch(" o ", 2), false);
@@ -56,4 +56,10 @@ test("createSequence marks only the latest as current", () => {
   const b = s.next();
   assert.equal(s.isCurrent(a), false);
   assert.equal(s.isCurrent(b), true);
+});
+
+test("metaLine drops provider placeholders", () => {
+  assert.equal(present("<nil>"), false); assert.equal(present(" null "), false); assert.equal(present(""), false);
+  assert.equal(present(0), true);
+  assert.equal(metaLine(["Movie", "<nil>", "2002", null, "V"]), "Movie · 2002 · V");
 });

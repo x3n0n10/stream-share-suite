@@ -4,6 +4,7 @@ import { ErrorNote } from "../../components/common.jsx";
 import Segmented from "../../components/Segmented.jsx";
 import Sheet from "../../components/Sheet.jsx";
 import { pad } from "../../lib/shareLinks.js";
+import { present } from "../../lib/contentSearch.js";
 import { errorText } from "../../lib/serverText.js";
 import VodActions, { resultKey, useVodActions } from "./VodActions.jsx";
 
@@ -31,12 +32,12 @@ function Body({ series }) {
           const state = rowState[resultKey(ep)] || {};
           return (
             <div key={resultKey(ep)} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5">
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 basis-full sm:basis-0">
                 <p className="text-sm font-medium">
                   {`E${pad(ep.Episode || 0)}`}
-                  {ep.EpisodeTitle ? ` · ${ep.EpisodeTitle}` : ""}
+                  {present(ep.EpisodeTitle) ? ` · ${ep.EpisodeTitle}` : ""}
                 </p>
-                {ep.Size && <p className="text-xs text-slate-400">{ep.Size}</p>}
+                {present(ep.Size) && <p className="text-xs text-slate-400">{ep.Size}</p>}
               </div>
               <VodActions result={ep} state={state} onDownload={download} onCopy={copyUrl} />
               {state.error && <div className="w-full"><ErrorNote message={errorText(state.error, t)} /></div>}
