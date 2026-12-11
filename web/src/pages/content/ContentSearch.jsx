@@ -83,6 +83,7 @@ export default function ContentSearch() {
   const vod = useLatestSearch(async (query) => ({ ...(await api.vodSearch(query)), q: query }), VOD);
 
   // Live search: one request per instance, merged in as each answers.
+  // shortcut: hand-rolled debounce + sequence, not useLatestSearch, because results merge per instance as each arrives.
   const [live, setLive] = useState(EMPTY_LIVE);
   const liveSeq = useRef(createSequence()).current;
   const liveTimer = useRef(null);
@@ -136,7 +137,7 @@ export default function ContentSearch() {
   const vodPending = shouldSearch(q, VOD.min) && !vod.error && (vod.loading || !vodData);
   const vodResults = vodData?.results;
   const { movies, series } = useMemo(() => groupVod(vodResults || []), [vodResults]);
-  const liveRows = useMemo(() => sortLive(live.rows), [live.rows]);
+  const liveRows = useMemo(() => (live.q === text ? sortLive(live.rows) : []), [live.rows, live.q, text]);
   const notes = [...live.failed, ...(vodData?.errors || []).map((e) => ({ name: e.instanceName, detail: e.error }))];
   const empty = shouldSearch(q, LIVE.min) && !livePending && !vodPending && !liveRows.length && !series.length && !movies.length;
 
@@ -187,14 +188,14 @@ export default function ContentSearch() {
         </div>
       ) : (
         <>
-          <Group title={t("contentSearch.live")} rows={liveRows}>
+          <Group key={`live${text}`} title={t("contentSearch.live")} rows={liveRows}>
             {(r) => (
               <Row key={`${r.instance_id}::${r.streamId}`} title={r.name} meta={r.num ? `#${r.num}` : ""} instance={r.instance_name}>
                 <Button tone="ghost" onClick={() => setShareFor({ instance: r.instance, channel: { streamId: r.streamId, name: r.name } })}>{t("contentSearch.share")}</Button>
               </Row>
             )}
           </Group>
-          <Group title={t("contentSearch.series")} rows={series}>
+          <Group key={`series${text}`} title={t("contentSearch.series")} rows={series}>
             {(s) => (
               <Row
                 key={s.key}
@@ -205,7 +206,7 @@ export default function ContentSearch() {
               />
             )}
           </Group>
-          <Group title={t("contentSearch.movies")} rows={movies}>
+          <Group key={`movies${text}`} title={t("contentSearch.movies")} rows={movies}>
             {(m) => {
               const state = rowState[resultKey(m)] || {};
               return (
