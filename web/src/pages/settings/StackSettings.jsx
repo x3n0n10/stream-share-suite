@@ -3,7 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import { Button, ErrorNote, Toolbar, RefreshButton } from "../../components/common.jsx";
 import Segmented from "../../components/Segmented.jsx";
 import { useTabParam } from "../../lib/useTabParam.js";
-import { useDesktop } from "../../lib/useDesktop.js";
 import { usePlan } from "./PlanContext.jsx";
 import { useTranslation } from "react-i18next";
 import { api } from "../../lib/api.js";
@@ -53,15 +52,12 @@ function ColumnResizer({ containerRef, onResize, onResizeEnd }) {
 export default function StackSettings() {
   const { t } = useTranslation();
   const { reachable, plan, hasJob, busy, refresh, refreshPlan, runJob, openPlan } = usePlan();
-  const desktop = useDesktop();
   const [components, setComponents] = useState([]);
   const [settings, setSettings] = useState(null);
   const [instances, setInstances] = useState([]);
   const [portBand, setPortBand] = useState(null);
   const [activeTab, setActiveTab] = useTabParam("instances", TABS.map((tab) => tab.id));
-  const [highlight, setHighlight] = useState(false);
   const [params, setParams] = useSearchParams();
-  const panelRef = useRef(null);
   const [leftWidth, setLeftWidth] = useState(() => Number(localStorage.getItem(SPLIT_STORAGE_KEY)) || null); // px; null = 1fr
   const splitRef = useRef(null);
 
@@ -83,23 +79,12 @@ export default function StackSettings() {
     reload(false);
   }, [reload]);
 
-  // ?plan=1 (the Home update card) opens the plan: the sheet on phone, the
-  // side panel on desktop (scrolled to and briefly highlighted).
+  // ?plan=1 (the Home update card) opens the plan sheet / dialog.
   useEffect(() => {
     if (!params.get("plan")) return;
-    if (!desktop) openPlan();
-    else {
-      panelRef.current?.scrollIntoView({ block: "center" });
-      setHighlight(true);
-    }
+    openPlan();
     setParams((prev) => { const p = new URLSearchParams(prev); p.delete("plan"); return p; }, { replace: true });
-  }, [params, setParams, desktop, openPlan]);
-
-  useEffect(() => {
-    if (!highlight) return;
-    const id = setTimeout(() => setHighlight(false), 2000);
-    return () => clearTimeout(id);
-  }, [highlight]);
+  }, [params, setParams, openPlan]);
 
   async function saveSettings(patch) {
     const next = await api.saveStackSettings(patch);
@@ -133,19 +118,17 @@ export default function StackSettings() {
     );
   }
 
-  const collapsed = !!plan && plan.summary.changes === 0 && plan.plans.length > 0 && !hasJob;
+  const changes = plan?.summary.changes ?? 0;
+  const collapsed = !!plan && changes === 0 && plan.plans.length > 0 && !hasJob;
   const tabOptions = TABS.map((tab) => ({ id: tab.id, label: t(`stack.tabs.${tab.id}`) }));
 
   return (
     <>
       <Toolbar>
         <Segmented value={activeTab} onChange={setActiveTab} options={tabOptions} className="mr-auto" />
-        <Button onClick={openPlan} className="lg:hidden">{t("stack.tabs.plan")}</Button>
+        <Button onClick={openPlan}>{t("stack.tabs.plan")}{changes > 0 && ` · ${changes}`}</Button>
         <RefreshButton onClick={() => reload()} />
       </Toolbar>
-      {collapsed && (
-        <p className="mb-4 hidden text-sm text-[var(--smuted)] lg:block">{t("stack.plan.allMatch")}</p>
-      )}
 
       <div
         ref={splitRef}
@@ -193,10 +176,7 @@ export default function StackSettings() {
               }}
             />
 
-            <div
-              ref={panelRef}
-              className={`hidden rounded-2xl transition-shadow lg:sticky lg:top-20 lg:block ${highlight ? "ring-2 ring-accent-500" : ""}`}
-            >
+            <div className="hidden lg:sticky lg:top-20 lg:block">
               <PlanPanel components={components} />
             </div>
           </>

@@ -969,7 +969,6 @@
       "bar_other": "{{count}} cambios listos",
       "bar_many": "{{count}} cambios listos",
       "review": "Revisar",
-      "allMatch": "Todo coincide",
       "done": "Hecho",
       "nothingToApply": "Nada que aplicar",
       "apply_one": "Aplicar {{count}} cambio",

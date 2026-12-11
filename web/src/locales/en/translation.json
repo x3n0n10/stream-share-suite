@@ -957,7 +957,6 @@
       "bar_one": "{{count}} change ready",
       "bar_other": "{{count}} changes ready",
       "review": "Review",
-      "allMatch": "Everything matches",
       "done": "Done",
       "nothingToApply": "Nothing to apply",
       "apply_one": "Apply {{count}} change",
