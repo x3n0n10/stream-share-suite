@@ -7,6 +7,7 @@ import VersionBlock from "./VersionBlock.jsx";
 import LogoMark from "./LogoMark.jsx";
 import LanguagePicker from "./LanguagePicker.jsx";
 import { IconOverview, IconActivity, IconContent, IconSettings, IconSun, IconMoon, IconSignOut, IconChevronDown } from "./Icons.jsx";
+import { useDesktop } from "../lib/useDesktop.js";
 import { useTheme } from "../lib/useTheme.js";
 import { useNavCaps } from "../lib/useNavCaps.js";
 import { useConfig } from "../lib/ConfigContext.jsx";
@@ -57,8 +58,8 @@ export default function Shell({ title, back, actions, children }) {
   const items = DESTINATIONS.filter((d) => isVisible(d, caps));
   const main = items.filter((d) => d.icon !== "settings");
   const settings = items.find((d) => d.icon === "settings");
+  const desktop = useDesktop();
   const isHome = useLocation().pathname === "/";
-  const heading = isHome ? siteTitle : title;
 
   // Ctrl/Cmd+K: jump to the VOD search and focus it (not while typing elsewhere).
   const navigate = useNavigate();
@@ -137,11 +138,10 @@ export default function Shell({ title, back, actions, children }) {
               <Link viewTransition to={back} aria-label={t("nav.back")} className={`${iconBtn} -ml-2 lg:hidden`}>
                 <IconChevronDown className="h-5 w-5 rotate-90" />
               </Link>
-            ) : (
-              isHome && <LogoMark className="h-7 w-7 shrink-0 lg:hidden" />
-            )}
-            <h1 title={heading} className="truncate text-lg font-semibold text-slate-900 dark:text-white">
-              {heading}
+            ) : null}
+            <LogoMark className="h-7 w-7 shrink-0" />
+            <h1 title={title} className="truncate text-lg font-semibold text-slate-900 dark:text-white">
+              {isHome && !desktop ? siteTitle : title}
             </h1>
           </div>
           <div className="hidden items-center justify-end gap-2 lg:flex">

@@ -60,14 +60,19 @@ function ViewerChips({ viewers, className = "", truncate = false }) {
 }
 
 // Per-stream pieces shared by the list (below lg) and the table (lg+).
-function StreamTitle({ s, showEpg }) {
+function StreamTitle({ s, showEpg, wrap = false }) {
   return (
-    <p className="truncate font-medium text-slate-800 dark:text-slate-100">
-      {s.stream_title || s.stream_id}
-      {showEpg && s.epg_channel_id && (
-        <span className="ml-1.5 text-xs font-normal text-slate-400 dark:text-slate-500">{s.epg_channel_id}</span>
+    <>
+      <p className={`${wrap ? "line-clamp-2 break-words" : "truncate"} font-medium text-slate-800 dark:text-slate-100`}>
+        {s.stream_title || s.stream_id}
+        {showEpg && !wrap && s.epg_channel_id && (
+          <span className="ml-1.5 text-xs font-normal text-slate-400 dark:text-slate-500">{s.epg_channel_id}</span>
+        )}
+      </p>
+      {showEpg && wrap && s.epg_channel_id && (
+        <p className="break-words text-xs text-slate-400 dark:text-slate-500">{s.epg_channel_id}</p>
       )}
-    </p>
+    </>
   );
 }
 
@@ -93,21 +98,21 @@ function NowPlayingList({ streams }) {
   return (
     <ul className="divide-y divide-slate-100 dark:divide-slate-800">
       {streams.map((s, idx) => (
-        <li key={rowKey(s, idx)} className={`min-w-0 px-4 py-2.5${viaBar(s)}`}>
+        <li key={rowKey(s, idx)} className={`flex min-w-0 flex-col gap-1 px-4 py-3${viaBar(s)}`}>
           <div className="flex items-baseline justify-between gap-3">
             <div className="min-w-0">
-              <StreamTitle s={s} showEpg />
+              <StreamTitle s={s} showEpg wrap />
             </div>
             <span className="shrink-0 text-sm text-slate-500 dark:text-slate-400">{s.duration}</span>
           </div>
-          <FailoverNote s={s} truncate />
-          <TechSummary tech={s.tech} className="truncate" />
-          <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-            <span className="min-w-0 max-w-full truncate">
+          <FailoverNote s={s} />
+          <TechSummary tech={s.tech} className="break-words" />
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <span className="min-w-0 max-w-full break-words">
               {[s.instanceName, streamTypeText(t, s.stream_type)].filter(Boolean).join(" · ")}
             </span>
             <ViewerCount count={s.viewer_count} />
-            <ViewerChips viewers={s.viewers} truncate />
+            <ViewerChips viewers={s.viewers} />
           </div>
         </li>
       ))}
