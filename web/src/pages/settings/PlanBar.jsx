@@ -46,7 +46,7 @@ export default function PlanBar() {
         </>
       )}
       <Sheet open={sheetOpen} onClose={closePlan} title={t("stack.plan.title")}>
-        <PlanPanel />
+        <PlanPanel inSheet />
         <DoneButton />
       </Sheet>
     </>

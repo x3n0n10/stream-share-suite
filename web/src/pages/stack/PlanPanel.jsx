@@ -177,11 +177,13 @@ function JobLog({ job }) {
 // The live diff between stored config and real Docker state, plus Apply and
 // the job log — this is what stays visible regardless of which other tab is
 // open, since editing any of them changes what this shows.
-export default function PlanPanel({ components = [] }) {
+// inSheet: the Sheet already shows the title, so drop the card chrome and title.
+export default function PlanPanel({ components = [], inSheet = false }) {
   const { t } = useTranslation();
   const { plan, planError, busy, runJob } = usePlan();
   const job = usePlanJob();
   const [orphanToConfirm, setOrphanToConfirm] = useState(null);
+  const Wrapper = inSheet ? "div" : Card;
 
   async function confirmRemoveOrphan() {
     const target = orphanToConfirm;
@@ -194,9 +196,9 @@ export default function PlanPanel({ components = [] }) {
       {planError && <ErrorNote message={errorText(planError, t)} />}
 
       {plan && (
-        <Card className="overflow-hidden">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t("stack.plan.title")}</h2>
+        <Wrapper className={inSheet ? "" : "overflow-hidden"}>
+          <div className={`flex flex-wrap items-baseline justify-between gap-3 border-b border-slate-200 py-4 dark:border-slate-800 ${inSheet ? "pt-0" : "px-5"}`}>
+            {!inSheet && <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t("stack.plan.title")}</h2>}
             <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
               <PlanSummary summary={plan.summary} />
             </p>
@@ -224,7 +226,7 @@ export default function PlanPanel({ components = [] }) {
                 : t("stack.plan.apply", { count: plan.summary.changes })}
             </Button>
           </div>
-        </Card>
+        </Wrapper>
       )}
 
       {job && <JobLog job={job} />}
