@@ -99,5 +99,6 @@ export function SettingsSection() {
   const { section } = useParams();
   const { pollIntervalMs, onConfigChanged } = useOutletContext();
   const Page = PAGES[section];
+  if (!Page) return <Navigate replace to="/settings" />;
   return <Page pollIntervalMs={pollIntervalMs} onConfigChanged={onConfigChanged} />;
 }
