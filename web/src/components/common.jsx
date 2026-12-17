@@ -1,3 +1,4 @@
+import Segmented from "./Segmented.jsx";
 import { useTranslation } from "react-i18next";
 import { IconAlert, IconRefresh } from "./Icons.jsx";
 import Sheet from "./Sheet.jsx";
@@ -153,23 +154,15 @@ export function Skeleton({ className = "" }) {
 export function OnOffToggle({ value, onChange, disabled }) {
   const { t } = useTranslation();
   return (
-    <div className="flex gap-2">
-      {[false, true].map((opt) => (
-        <button
-          key={String(opt)}
-          type="button"
-          disabled={disabled}
-          onClick={() => onChange(opt)}
-          className={`rounded-lg px-3 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-50 ${
-            !!value === opt
-              ? "bg-accent-600 text-white"
-              : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
-          }`}
-        >
-          {opt ? t("common.on") : t("common.off")}
-        </button>
-      ))}
-    </div>
+    <Segmented
+      value={value ? "on" : "off"}
+      onChange={(id) => onChange(id === "on")}
+      disabled={disabled}
+      options={[
+        { id: "off", label: t("common.off") },
+        { id: "on", label: t("common.on") },
+      ]}
+    />
   );
 }
 

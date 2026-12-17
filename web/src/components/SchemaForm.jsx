@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fieldText, groupText } from "../lib/schemaKeys.js";
 import { orderOptions } from "../lib/selectOptions.js";
-import { Button, ErrorNote, FIELD } from "./common.jsx";
+import { Button, ErrorNote, FIELD, OnOffToggle } from "./common.jsx";
 import ErrorSlateEditor from "./ErrorSlateEditor.jsx";
 import ProviderCombobox from "./ProviderCombobox.jsx";
 import ChannelSearchInput from "./ChannelSearchInput.jsx";
@@ -284,12 +284,7 @@ function renderControl(field, value, onChange, extra, componentKey, draft) {
 
   if (field.type === "checkbox") {
     return (
-      <input
-        type="checkbox"
-        checked={!!value}
-        onChange={(e) => onChange(field.key, e.target.checked)}
-        className="h-4 w-4 rounded border-slate-300 text-accent-600 focus:ring-accent-500"
-      />
+      <OnOffToggle value={value} onChange={(next) => onChange(field.key, next)} />
     );
   }
 

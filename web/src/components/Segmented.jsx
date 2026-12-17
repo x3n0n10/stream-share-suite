@@ -1,5 +1,5 @@
 // scroll: pills in a horizontally scrollable row (for many options) instead of the equal-width pill.
-export default function Segmented({ value, onChange, options, className = "", scroll = false }) {
+export default function Segmented({ value, onChange, options, className = "", scroll = false, disabled = false }) {
   const idx = Math.max(0, options.findIndex((o) => o.id === value)); // unknown value = first
   const active = options[idx]?.id;
   return (
@@ -7,7 +7,7 @@ export default function Segmented({ value, onChange, options, className = "", sc
       role="tablist"
       className={`glass relative rounded-full p-1 ${
         scroll ? "flex max-w-full overflow-x-auto" : "inline-grid auto-cols-[minmax(0,1fr)] grid-flow-col"
-      } ${className}`}
+      } ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className}`}
     >
       {!scroll && <span
         aria-hidden="true"
@@ -21,6 +21,7 @@ export default function Segmented({ value, onChange, options, className = "", sc
           type="button"
           role="tab"
           aria-selected={o.id === active}
+          disabled={disabled}
           onClick={() => onChange(o.id)}
           className={`relative z-10 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
             o.id === active ? (scroll ? "bg-accent-600 text-white" : "text-white") : "text-[var(--smuted)] hover:text-[var(--sfg)]"
