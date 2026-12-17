@@ -12,7 +12,6 @@ import {
   ConfirmDialog,
   RefreshButton,
   Toolbar,
-  PollStatus,
 } from "../../components/common.jsx";
 import { IconCheck, IconCopy, IconTrash } from "../../components/Icons.jsx";
 import { api } from "../../lib/api.js";
@@ -57,7 +56,7 @@ export default function SharedLinks({ pollIntervalMs }) {
   // a thrown error, so a slow answer for the instance just left cannot put its
   // error — or its "finished loading" — on the tab now showing.
   const lastGood = useRef(null);
-  const { data, updatedAt, refresh } = usePolling(
+  const { data, refresh } = usePolling(
     async () => {
       try {
         lastGood.current = await loadShares(instanceId);
@@ -224,7 +223,6 @@ export default function SharedLinks({ pollIntervalMs }) {
           </Card>
         )}
       </div>
-      <PollStatus updatedAt={updatedAt} className="mt-2" />
 
       {instance && (
         <NewShareDialog

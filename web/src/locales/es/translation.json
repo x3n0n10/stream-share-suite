@@ -3,7 +3,6 @@
     "save": "Guardar",
     "cancel": "Cancelar",
     "failedOn": "Error en {{list}}",
-    "updated": "Actualizado {{when}}",
     "loading": "Cargando…",
     "refresh": "Actualizar",
     "on": "Activado",
@@ -1102,7 +1101,7 @@
     "emptyHint": "Prueba con un rango de tiempo más amplio, o vuelve cuando alguien empiece a ver algo."
   },
   "leaderboard": {
-    "summed": " · sumado entre todas las instancias",
+    "summed": "Sumado entre todas las instancias",
     "topTitles": "Títulos más vistos",
     "topViewers": "Espectadores principales",
     "noData": "Aún no hay datos de reproducción",

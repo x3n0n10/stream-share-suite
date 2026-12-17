@@ -28,17 +28,6 @@ export function RefreshButton({ onClick }) {
   );
 }
 
-export function PollStatus({ updatedAt, children, className = "" }) {
-  const { t } = useTranslation();
-  const { formatRelativeTime } = useFormat();
-  return (
-    <p className={`text-xs text-[var(--smuted)] ${className}`}>
-      {updatedAt ? t("common.updated", { when: formatRelativeTime(updatedAt.toISOString()) }) : t("common.loading")}
-      {children}
-    </p>
-  );
-}
-
 export function Card({ children, className = "" }) {
   return (
     <div

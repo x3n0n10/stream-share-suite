@@ -3,7 +3,6 @@
     "save": "Speichern",
     "cancel": "Abbrechen",
     "failedOn": "Fehlgeschlagen bei {{list}}",
-    "updated": "Aktualisiert {{when}}",
     "loading": "Wird geladen…",
     "refresh": "Aktualisieren",
     "on": "An",
@@ -1083,7 +1082,7 @@
     "emptyHint": "Wähle einen größeren Zeitraum oder schau später wieder vorbei, wenn jemand zu schauen beginnt."
   },
   "leaderboard": {
-    "summed": " · über alle Instanzen summiert",
+    "summed": "Über alle Instanzen summiert",
     "topTitles": "Top-Titel",
     "topViewers": "Top-Zuschauer",
     "noData": "Noch keine Wiedergabedaten",

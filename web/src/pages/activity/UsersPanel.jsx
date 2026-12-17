@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus, Toolbar } from "../../components/common.jsx";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, Toolbar } from "../../components/common.jsx";
 import { api } from "../../lib/api.js";
 import { usePolling } from "../../lib/usePolling.js";
 import { streamTypeText } from "../../lib/format.js";
@@ -12,7 +12,7 @@ export default function UsersPanel({ pollIntervalMs }) {
   const desktop = useDesktop();
   const { formatDateTime } = useFormat();
   const [search, setSearch] = useState("");
-  const { data, error, loading, updatedAt, refresh } = usePolling(() => api.users(), pollIntervalMs, []);
+  const { data, error, loading, refresh } = usePolling(() => api.users(), pollIntervalMs, []);
 
   const users = data?.users || [];
   const filtered = useMemo(() => {
@@ -47,7 +47,6 @@ export default function UsersPanel({ pollIntervalMs }) {
           onChange={(e) => setSearch(e.target.value)}
           className="w-full max-w-xs rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm shadow-sm focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500 dark:border-slate-700 dark:bg-slate-900"
         />
-        <PollStatus updatedAt={updatedAt} />
       </div>
 
       {error && <RefreshError error={error} />}
