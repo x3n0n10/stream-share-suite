@@ -326,12 +326,22 @@ export const INSTANCE_SCHEMA = {
       default: "false",
       group: "Health check",
     },
+    // Only for the reader: the id below is what the instance probes, but the
+    // name is what a person recognises later.
+    {
+      key: "healthCheckChannelName",
+      envVar: null,
+      label: "Probe channel",
+      help: "A live channel from your provider that the instance requests periodically to tell whether the provider is blocking this exit IP. Type a channel name to search; picking one fills in its stream ID.",
+      type: "channelSearch",
+      group: "Health check",
+      dependsOn: { key: "healthCheckEnabled", equals: "true" },
+    },
     {
       key: "healthCheckStreamId",
       envVar: "HEALTHCHECK_STREAM_ID",
-      label: "Probe channel id",
-      help: "A live channel id from your provider (as it appears in a stream URL) that the instance requests periodically to tell whether the provider is blocking this exit IP. Type a channel name to search, or enter the id directly.",
-      type: "channelSearch",
+      label: "Probe stream ID",
+      help: "The probe channel's ID as it appears in a stream URL. Filled in when you pick a channel above, or enter it directly.",
       group: "Health check",
       required: true,
       dependsOn: { key: "healthCheckEnabled", equals: "true" },

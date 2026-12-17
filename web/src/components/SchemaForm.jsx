@@ -6,7 +6,7 @@ import { orderOptions } from "../lib/selectOptions.js";
 import { Button, ErrorNote, FIELD, OnOffToggle } from "./common.jsx";
 import ErrorSlateEditor from "./ErrorSlateEditor.jsx";
 import ProviderCombobox from "./ProviderCombobox.jsx";
-import ChannelSearchInput from "./ChannelSearchInput.jsx";
+import ProbeChannelField from "./ProbeChannelField.jsx";
 import DirectiveEnvEditor from "./DirectiveEnvEditor.jsx";
 import ListInput from "./ListInput.jsx";
 import FallbackPicker from "./FallbackPicker.jsx";
@@ -44,7 +44,8 @@ export default function SchemaForm({
 
   const groups = useMemo(() => groupFields(fields), [fields]);
 
-  const isVisible = (field) => allMet(field.dependsOn, draft);
+  // The probe stream ID is edited inside the probe channel field.
+  const isVisible = (field) => field.key !== "healthCheckStreamId" && allMet(field.dependsOn, draft);
 
   // A field with `requiredWhen` is only mandatory while that condition holds
   // (a Discord token only with Discord on), so the asterisk must follow it
@@ -295,11 +296,15 @@ function renderControl(field, value, onChange, extra, componentKey, draft) {
 
   if (field.type === "channelSearch") {
     return (
-      <ChannelSearchInput
+      // The only channelSearch field is the probe channel name.
+      <ProbeChannelField
         instanceKey={componentKey}
-        value={value}
-        onChange={(next) => onChange(field.key, next)}
-        placeholder="12345.ts"
+        channel={value ?? ""}
+        streamId={draft.healthCheckStreamId ?? ""}
+        onChange={({ channel, streamId }) => {
+          onChange(field.key, channel);
+          onChange("healthCheckStreamId", streamId);
+        }}
       />
     );
   }

@@ -491,9 +491,13 @@
             "false": "Aus"
           }
         },
+        "healthCheckChannelName": {
+          "label": "Prüfkanal",
+          "help": "Ein Live-Kanal deines Anbieters, den die Instanz regelmäßig abruft, um festzustellen, ob der Anbieter diese Exit-IP blockiert. Gib einen Kanalnamen zum Suchen ein; die Auswahl trägt die Stream-ID ein."
+        },
         "healthCheckStreamId": {
-          "label": "Prüfkanal-ID",
-          "help": "Eine Live-Kanal-ID deines Anbieters (wie in einer Stream-URL), die die Instanz regelmäßig abruft, um festzustellen, ob der Anbieter diese Exit-IP blockiert. Gib einen Kanalnamen zum Suchen ein oder direkt die ID."
+          "label": "Stream-ID des Prüfkanals",
+          "help": "Die ID des Prüfkanals wie in einer Stream-URL. Wird beim Auswählen eines Kanals oben eingetragen, oder gib sie direkt ein."
         },
         "healthCheckBlockedCodes": {
           "label": "Statuscodes, die eine Sperre anzeigen",
@@ -1295,5 +1299,20 @@
     "vodFailed": "Suche nach Filmen und Serien fehlgeschlagen.",
     "specials": "Specials",
     "season": "Staffel {{count}}"
+  },
+  "healthNudge": {
+    "title": "Health-Check einrichten",
+    "body": "Dein Stack läuft. Lass den VPN-Watchdog den Tunnel neu verbinden, wenn ein Anbieter deine Exit-IP blockiert.",
+    "action": "Einrichten",
+    "dismiss": "Nicht jetzt",
+    "intro": "Optional. Lässt den VPN-Watchdog den Tunnel neu verbinden, wenn ein Anbieter die aktuelle Exit-IP blockiert — wähle, welche Instanzen berücksichtigt werden.",
+    "probeTitle": "Prüfkanal pro Instanz",
+    "probeHelp": "Damit der Health-Check funktioniert, musst du für jede Instanz einen Prüfkanal angeben. Dieser Kanal wird synthetisch „angesehen“, um zu prüfen, ob er erreichbar ist. Gib einen Kanalnamen zum Suchen ein und wähle ein Ergebnis, oder gib direkt eine Stream-ID ein, falls du sie schon kennst.",
+    "checkTimes": "Prüfzeiten (lokal) — meist reichen zweimal täglich. Wähle Zeiten, die normalerweise außerhalb deiner eigenen Sehzeiten liegen, damit der Health-Check dich beim Schauen nicht stört.",
+    "checkTimesLabel": "Prüfzeiten",
+    "channel": "{{name}} — Kanal"
+  },
+  "probeChannel": {
+    "streamId": "Stream-ID"
   }
 }
