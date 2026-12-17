@@ -845,7 +845,8 @@
       "caddyHelp": "This is what Caddy is for. It redirects the URL you enter above to the right instance and port. Beware: you're still responsible for pointing that URL's DNS at this host; you will most likely need your own DNS server for this (like AdGuard Home or Pi-hole).",
       "caddyPublish": "Publish instances through Caddy",
       "title": "Reach it from outside",
-      "use": "Make instances reachable from outside my network"
+      "use": "Make instances reachable from outside my network",
+      "privateNetwork": "Using Tailscale, ZeroTier or another private network to reach home? Then you can skip this: your devices already reach the instances at their local address."
     },
     "instances": {
       "accessModes": {

@@ -855,7 +855,8 @@
       "caddyHelp": "C'est à cela que sert Caddy. Il redirige l'URL saisie ci-dessus vers la bonne instance et le bon port. Attention : c'est à vous de faire pointer le DNS de cette URL vers cet hôte ; vous aurez très probablement besoin de votre propre serveur DNS pour cela (comme AdGuard Home ou Pi-hole).",
       "caddyPublish": "Publier les instances via Caddy",
       "title": "Accès depuis l'extérieur",
-      "use": "Rendre les instances accessibles hors de mon réseau"
+      "use": "Rendre les instances accessibles hors de mon réseau",
+      "privateNetwork": "Vous utilisez Tailscale, ZeroTier ou un autre réseau privé pour accéder à votre domicile ? Vous pouvez alors passer cette étape : vos appareils atteignent déjà les instances via leur adresse locale."
     },
     "instances": {
       "accessModes": {

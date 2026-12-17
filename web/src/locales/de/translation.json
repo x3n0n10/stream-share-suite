@@ -845,7 +845,8 @@
       "caddyHelp": "Dafür ist Caddy da. Er leitet die oben eingegebene URL an die richtige Instanz und den richtigen Port weiter. Achtung: Du musst weiterhin selbst den DNS dieser URL auf diesen Host zeigen lassen; dafür brauchst du höchstwahrscheinlich einen eigenen DNS-Server (wie AdGuard Home oder Pi-hole).",
       "caddyPublish": "Instanzen über Caddy veröffentlichen",
       "title": "Von außen erreichbar",
-      "use": "Instanzen außerhalb meines Netzwerks erreichbar machen"
+      "use": "Instanzen außerhalb meines Netzwerks erreichbar machen",
+      "privateNetwork": "Nutzt du Tailscale, ZeroTier oder ein anderes privates Netzwerk, um dein Zuhause zu erreichen? Dann kannst du das überspringen: Deine Geräte erreichen die Instanzen schon über ihre lokale Adresse."
     },
     "instances": {
       "accessModes": {

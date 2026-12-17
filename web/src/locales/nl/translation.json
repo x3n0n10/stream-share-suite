@@ -845,7 +845,8 @@
       "caddyHelp": "Hier is Caddy voor. Het stuurt de URL die je hierboven invoert door naar de juiste instance en poort. Let op: jij moet zelf de DNS van die URL naar deze host laten wijzen; hiervoor heb je hoogstwaarschijnlijk een eigen DNS-server nodig (zoals AdGuard Home of Pi-hole).",
       "caddyPublish": "Instances publiceren via Caddy",
       "title": "Bereikbaar van buitenaf",
-      "use": "Instanties bereikbaar maken buiten mijn netwerk"
+      "use": "Instanties bereikbaar maken buiten mijn netwerk",
+      "privateNetwork": "Gebruik je Tailscale, ZeroTier of een ander privénetwerk om thuis te bereiken? Dan kun je dit overslaan: je apparaten bereiken de instanties al via hun lokale adres."
     },
     "instances": {
       "accessModes": {

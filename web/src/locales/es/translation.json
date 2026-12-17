@@ -855,7 +855,8 @@
       "caddyHelp": "Para eso sirve Caddy. Redirige la URL que introduzcas arriba a la instancia y el puerto correctos. Ojo: sigues siendo tú quien debe apuntar el DNS de esa URL a este host; lo más probable es que necesites tu propio servidor DNS para ello (como AdGuard Home o Pi-hole).",
       "caddyPublish": "Publicar instancias mediante Caddy",
       "title": "Acceso desde fuera",
-      "use": "Hacer las instancias accesibles fuera de mi red"
+      "use": "Hacer las instancias accesibles fuera de mi red",
+      "privateNetwork": "¿Usas Tailscale, ZeroTier u otra red privada para llegar a casa? Entonces puedes saltarte esto: tus dispositivos ya llegan a las instancias por su dirección local."
     },
     "instances": {
       "accessModes": {

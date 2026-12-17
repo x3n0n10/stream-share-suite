@@ -118,6 +118,9 @@ export default function StepExternalAccess({ instances, onNext, onBack }) {
       <p className="mt-1.5 max-w-prose text-sm text-slate-500 dark:text-slate-400">
         {t("setup.access.intro")}
       </p>
+      <p className="mt-3 max-w-prose rounded-lg border border-accent-500/30 bg-accent-50/50 px-3 py-2 text-xs text-slate-600 dark:bg-accent-900/20 dark:text-slate-300">
+        {t("setup.access.privateNetwork")}
+      </p>
 
       <div className="mt-4 flex items-center justify-between gap-3">
         <span className="text-sm text-slate-700 dark:text-slate-300">{t("setup.access.use")}</span>
