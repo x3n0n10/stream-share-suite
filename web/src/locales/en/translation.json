@@ -292,6 +292,10 @@
           "label": "Docker networks to join",
           "help": "Names of existing Docker networks, e.g. vpnnet, ssbackend. The first one becomes the container's primary network. Defaults to the streamshare network the Suite's own compose file already declares — change this only to also join a stack of your own."
         },
+        "outboundSubnets": {
+          "label": "Extra outbound subnets",
+          "help": "Subnets the VPN firewall should let traffic reach outside the tunnel, e.g. your LAN as 192.168.1.0/24. Added to the Suite's own network, which is always allowed."
+        },
         "extraEnv": {
           "label": "Extra environment variables",
           "help": "One KEY=VALUE per line, passed straight to the container. For a provider whose fields aren't modeled above yet — not validated, and a named field above always wins if it sets the same key."

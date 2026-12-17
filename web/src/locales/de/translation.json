@@ -292,6 +292,10 @@
           "label": "Beizutretende Docker-Netzwerke",
           "help": "Namen vorhandener Docker-Netzwerke, z. B. vpnnet, ssbackend. Das erste wird zum primären Netzwerk des Containers. Standardmäßig das streamshare-Netzwerk, das die eigene Compose-Datei der Suite bereits deklariert — ändere das nur, um zusätzlich einem eigenen Stack beizutreten."
         },
+        "outboundSubnets": {
+          "label": "Zusätzliche ausgehende Subnetze",
+          "help": "Subnetze, die die VPN-Firewall außerhalb des Tunnels erreichen lässt, z. B. dein LAN als 192.168.1.0/24. Kommt zum eigenen Netzwerk der Suite hinzu, das immer erlaubt ist."
+        },
         "extraEnv": {
           "label": "Zusätzliche Umgebungsvariablen",
           "help": "Ein KEY=VALUE pro Zeile, direkt an den Container übergeben. Für einen Anbieter, dessen Felder oben noch nicht abgebildet sind — nicht validiert, und ein oben benanntes Feld gewinnt immer, wenn es denselben Schlüssel setzt."
