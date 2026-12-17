@@ -852,7 +852,7 @@
     "access": {
       "intro": "Entièrement facultatif. Permet d'atteindre les instances depuis l'extérieur de votre réseau local. La partie DNS/routage est de votre ressort — ceci indique simplement à chaque instance quelle est sa propre adresse joignable de l'extérieur.",
       "caddyTitle": "Atteindre ces URL depuis votre réseau local ?",
-      "caddyHelp": "C'est à cela que sert Caddy. Il redirige l'URL saisie ci-dessus vers la bonne instance et le bon port. Attention : c'est à vous de faire pointer le DNS de cette URL vers cet hôte ; vous aurez très probablement besoin de votre propre serveur DNS pour cela (comme AdGuard Home ou Pi-hole).",
+      "caddyHelp": "C'est à cela que sert Caddy. Il redirige l'URL saisie ci-dessus vers la bonne instance et le bon port. Attention : c'est à vous de faire pointer le DNS de cette URL vers cet hôte ; vous aurez très probablement besoin de votre propre serveur DNS pour cela (comme AdGuard Home ou Pi-hole). Vous n'avez besoin de Caddy que si vous voulez aussi utiliser ces adresses publiques sur votre propre réseau. Accéder aux instances chez vous par adresse IP ou nom d'hôte fonctionne sans Caddy.",
       "caddyPublish": "Publier les instances via Caddy",
       "title": "Accès depuis l'extérieur",
       "use": "Rendre les instances accessibles hors de mon réseau",

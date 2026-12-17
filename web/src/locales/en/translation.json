@@ -842,7 +842,7 @@
     "access": {
       "intro": "Completely optional. Allows you to reach the instances from outside your local network. You're responsible for the DNS/routing part — this just tells each instance what its own externally-reachable address is.",
       "caddyTitle": "Reach these URLs from your local network?",
-      "caddyHelp": "This is what Caddy is for. It redirects the URL you enter above to the right instance and port. Beware: you're still responsible for pointing that URL's DNS at this host; you will most likely need your own DNS server for this (like AdGuard Home or Pi-hole).",
+      "caddyHelp": "This is what Caddy is for. It redirects the URL you enter above to the right instance and port. Beware: you're still responsible for pointing that URL's DNS at this host; you will most likely need your own DNS server for this (like AdGuard Home or Pi-hole). You only need Caddy if you want to use those public addresses inside your own network too. Reaching the instances at home by IP address or hostname works without Caddy.",
       "caddyPublish": "Publish instances through Caddy",
       "title": "Reach it from outside",
       "use": "Make instances reachable from outside my network",

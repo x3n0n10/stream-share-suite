@@ -842,7 +842,7 @@
     "access": {
       "intro": "Helemaal optioneel. Laat je de instances van buiten je lokale netwerk bereiken. Jij bent verantwoordelijk voor het DNS-/routeringsgedeelte — dit vertelt elke instance alleen wat zijn eigen extern bereikbare adres is.",
       "caddyTitle": "Deze URL's vanaf je lokale netwerk bereiken?",
-      "caddyHelp": "Hier is Caddy voor. Het stuurt de URL die je hierboven invoert door naar de juiste instance en poort. Let op: jij moet zelf de DNS van die URL naar deze host laten wijzen; hiervoor heb je hoogstwaarschijnlijk een eigen DNS-server nodig (zoals AdGuard Home of Pi-hole).",
+      "caddyHelp": "Hier is Caddy voor. Het stuurt de URL die je hierboven invoert door naar de juiste instance en poort. Let op: jij moet zelf de DNS van die URL naar deze host laten wijzen; hiervoor heb je hoogstwaarschijnlijk een eigen DNS-server nodig (zoals AdGuard Home of Pi-hole). Je hebt Caddy alleen nodig als je die publieke adressen ook binnen je eigen netwerk wilt gebruiken. Thuis de instances bereiken via IP-adres of hostnaam werkt ook zonder Caddy.",
       "caddyPublish": "Instances publiceren via Caddy",
       "title": "Bereikbaar van buitenaf",
       "use": "Instanties bereikbaar maken buiten mijn netwerk",
