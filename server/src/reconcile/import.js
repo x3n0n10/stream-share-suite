@@ -28,6 +28,7 @@ import { SuiteError } from "../errors.js";
 // Env vars every renderer computes and sets itself rather than asking for —
 // importing one back in as extraEnv would just be feeding a value straight
 // back to the same place that already sets it on every apply.
+// (FIREWALL_OUTBOUND_SUBNETS is kept instead as the outboundSubnets field.)
 const GLUETUN_COMPUTED_VARS = new Set(["HTTP_CONTROL_SERVER_ADDRESS", "FIREWALL_OUTBOUND_SUBNETS"]);
 const INSTANCE_COMPUTED_VARS = new Set([
   "PORT",
@@ -124,6 +125,9 @@ async function importGluetun(inspect, { overwrite }) {
 
   const networks = networksOf(inspect);
   if (networks.length > 0) values.networks = networks.join(",");
+
+  // Kept as the Extra outbound subnets field; the renderer dedups the Suite's own subnet.
+  if (env.FIREWALL_OUTBOUND_SUBNETS) values.outboundSubnets = env.FIREWALL_OUTBOUND_SUBNETS;
 
   const extraEnv = foldExtraEnv(env, consumed, GLUETUN_COMPUTED_VARS);
   if (extraEnv) values.extraEnv = extraEnv;
