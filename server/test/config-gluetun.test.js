@@ -77,3 +77,10 @@ test("no fallback while the VPN is switched off, even with gluetun configured", 
 
   assert.equal(loadConfig().gluetun, null);
 });
+
+test("switching the VPN off hides gluetun even with an explicit gluetun.url", () => {
+  setSetting("gluetun.url", "http://my-adopted-gluetun:9000");
+  setSetting(VPN_ENABLED_SETTING, "false");
+
+  assert.equal(loadConfig().gluetun, null);
+});
