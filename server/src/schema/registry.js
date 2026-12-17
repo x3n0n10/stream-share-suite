@@ -30,6 +30,10 @@
 // provider's WireGuard setup: [{ key: "vpnType", equals: "wireguard" },
 // { key: "vpnServiceProvider", oneOf: ["mullvad"] }].
 //
+// disabledWhen (same shape) only greys a field out in the form: still shown,
+// value kept and saved. Rendering only, so validate/renderEnv ignore it.
+// disabledHint names the translated note shown (schemaForm.disabledHint.*).
+//
 // A condition can also be { any: [condition, ...] } — satisfied when at
 // least one of those conditions is, e.g. a field required when either of
 // two independent toggles is on.
@@ -209,6 +213,8 @@ export function toPublicFields(schema, values) {
       required: !!field.required,
       requiredWhen: field.requiredWhen || null,
       dependsOn: field.dependsOn || null,
+      disabledWhen: field.disabledWhen || null,
+      disabledHint: field.disabledHint || null,
     };
     if (field.type === "directiveEnv") {
       // dnsEnv packs several named secrets (one per {env.NAME} the sibling

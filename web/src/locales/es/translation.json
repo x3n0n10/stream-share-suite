@@ -362,6 +362,7 @@
         "nowPlaying": "Reproduciendo ahora",
         "healthCheck": "Comprobación de estado",
         "errorSlates": "Pantallas de error",
+        "passThrough": "Pass-through",
         "container": "Contenedor",
         "failover": "Conmutación por error"
       },
@@ -536,6 +537,14 @@
           "label": "Instancias de respaldo",
           "help": "Cuando un canal en vivo no puede iniciarse en esta instancia (su proveedor falla, o todas sus conexiones están en uso por otros espectadores), prueba estas instancias en orden. Cada una sirve el canal solo mientras tenga una conexión de proveedor libre propia."
         },
+        "passThrough": {
+          "label": "Pass-through (proxy simple)",
+          "help": "Cada conexión de espectador obtiene su propia conexión al proveedor, y los reproductores ven el límite real de conexiones del proveedor. Desactiva el catchup, las pantallas de error, la caché VOD, los fallbacks (en ambos sentidos), los detalles del stream, Discord y los límites de conexión en esta instancia.",
+          "options": {
+            "true": "Activado",
+            "false": "Desactivado"
+          }
+        },
         "extraEnv": {
           "label": "Variables de entorno adicionales",
           "help": "Un KEY=VALUE por línea, pasado tal cual al contenedor — para cualquier ajuste de stream-share no modelado arriba. Sin validar, y un campo de arriba siempre gana si define la misma clave."
@@ -665,7 +674,10 @@
     "createAccount": "Crear cuenta"
   },
   "schemaForm": {
-    "advanced": "Avanzado"
+    "advanced": "Avanzado",
+    "disabledHint": {
+      "passThrough": "No disponible en modo pass-through"
+    }
   },
   "subscription": {
     "title": "Suscripción",
@@ -747,7 +759,8 @@
     "noneYet": "Aún no hay instancia que añadir",
     "reason": {
       "notRunning": "aún no está en ejecución",
-      "needsNewer": "necesita una versión más reciente de StreamShare"
+      "needsNewer": "necesita una versión más reciente de StreamShare",
+      "passThrough": "Instancia pass-through: no puede actuar como fallback"
     },
     "note": {
       "liveChannel": "Mostrando en su lugar {{channel}} de {{via}}",
@@ -960,7 +973,8 @@
         "dropDatabase": "Eliminar también <code>{{database}}</code> y su rol. <warn>Esto borra su historial de reproducción de forma permanente.</warn> Déjalo sin marcar para conservar los datos.",
         "typeToConfirm": "Escribe <strong>{{name}}</strong> para confirmar",
         "confirmDrop": "Quitar y eliminar la base de datos"
-      }
+      },
+      "passThrough": "pass-through"
     },
     "plan": {
       "title": "Plan del stack",

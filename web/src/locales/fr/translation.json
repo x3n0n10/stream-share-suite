@@ -362,6 +362,7 @@
         "nowPlaying": "En cours de lecture",
         "healthCheck": "Vérification d'état",
         "errorSlates": "Écrans d'erreur",
+        "passThrough": "Pass-through",
         "container": "Conteneur",
         "failover": "Basculement"
       },
@@ -536,6 +537,14 @@
           "label": "Instances de secours",
           "help": "Lorsqu'une chaîne en direct ne peut pas démarrer sur cette instance (son fournisseur échoue, ou toutes ses connexions sont utilisées par d'autres spectateurs), essayez ces instances dans l'ordre. Chacune ne diffuse la chaîne que tant qu'elle a une connexion fournisseur libre qui lui est propre."
         },
+        "passThrough": {
+          "label": "Pass-through (simple proxy)",
+          "help": "Chaque connexion de spectateur obtient sa propre connexion au fournisseur, et les lecteurs voient la vraie limite de connexions du fournisseur. Désactive le catchup, les écrans d'erreur, le cache VOD, les fallbacks (dans les deux sens), les détails du flux, Discord et les limites de connexions sur cette instance.",
+          "options": {
+            "true": "Activé",
+            "false": "Désactivé"
+          }
+        },
         "extraEnv": {
           "label": "Variables d'environnement supplémentaires",
           "help": "Un KEY=VALUE par ligne, transmis tel quel au conteneur — pour tout paramètre de stream-share non modélisé ci-dessus. Non validé, et un champ ci-dessus l'emporte toujours s'il définit la même clé."
@@ -665,7 +674,10 @@
     "createAccount": "Créer le compte"
   },
   "schemaForm": {
-    "advanced": "Avancé"
+    "advanced": "Avancé",
+    "disabledHint": {
+      "passThrough": "Indisponible en mode pass-through"
+    }
   },
   "subscription": {
     "title": "Abonnement",
@@ -747,7 +759,8 @@
     "noneYet": "Aucune instance à ajouter pour l'instant",
     "reason": {
       "notRunning": "pas encore en cours",
-      "needsNewer": "nécessite une version plus récente de StreamShare"
+      "needsNewer": "nécessite une version plus récente de StreamShare",
+      "passThrough": "Instance pass-through : elle ne peut pas servir de fallback"
     },
     "note": {
       "liveChannel": "Affichage de {{channel}} de {{via}} à la place",
@@ -960,7 +973,8 @@
         "dropDatabase": "Supprimer aussi <code>{{database}}</code> et son rôle. <warn>Cela efface définitivement son historique de visionnage.</warn> Laissez décoché pour conserver les données.",
         "typeToConfirm": "Saisissez <strong>{{name}}</strong> pour confirmer",
         "confirmDrop": "Supprimer et effacer la base de données"
-      }
+      },
+      "passThrough": "pass-through"
     },
     "plan": {
       "title": "Plan de la stack",

@@ -12,14 +12,16 @@ export function moveItem(items, index, delta) {
 // support is the /failover-support answer; null while it is still loading.
 export function unsupportedReason(key, support) {
   if (!support || support.supported.includes(key)) return null;
+  if (support.passThrough?.includes(key)) return "passThrough";
   return support.unreachable.includes(key) ? "notRunning" : "needsNewer";
 }
 
 // Whether to keep rechecking support: while it loads, or while some other
 // instance cannot be picked. Also covers "needs a newer version", because an
-// image upgrade applied from this same page fires no focus event.
+// image upgrade applied from this same page fires no focus event. Pass-through
+// is a setting, not a state that clears by waiting, so it is not rechecked.
 export function needsRecheck(instances, selfKey, support) {
-  return instances.some((i) => i.key !== selfKey && (!support || unsupportedReason(i.key, support) !== null));
+  return instances.some((i) => i.key !== selfKey && (!support || ![null, "passThrough"].includes(unsupportedReason(i.key, support))));
 }
 
 // Every other instance not yet picked, each with the reason it cannot be

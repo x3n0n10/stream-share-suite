@@ -42,3 +42,13 @@ test("failoverNote: history, with channel", () =>
   assert.equal(failoverNote({ via: "Spare", via_channel: "Channel X" }, false, t), "Used Spare's Channel X"));
 test("failoverNote: history, old row without channel", () =>
   assert.equal(failoverNote({ via: "Spare", via_channel: "" }, false, t), "Used Spare's connection"));
+
+test("a pass-through instance is listed with its reason, and never rechecked", () => {
+  const instances = [{ key: "a" }, { key: "b" }, { key: "c" }];
+  const support = { supported: ["b"], unreachable: [], passThrough: ["c"] };
+  assert.deepEqual(
+    fallbackChoices(instances, "a", [], support).map((i) => [i.key, i.reason]),
+    [["b", null], ["c", "passThrough"]]
+  );
+  assert.equal(needsRecheck(instances, "a", support), false);
+});
