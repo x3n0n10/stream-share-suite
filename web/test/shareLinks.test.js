@@ -106,6 +106,9 @@ const weekday = (d) => formatWeekday(d, "en");
 test("formatWindow shows weekday and local times, naming the end day when it differs", () => {
   assert.equal(formatWindow(oct(31, 20), oct(31, 23), t, weekday), "Sat 20:00 to 23:00");
   assert.equal(formatWindow(oct(31, 22), nov1(1), t, weekday), "Sat 22:00 to Sun 01:00");
+  const date = (d) => `${d.getDate()}/${d.getMonth() + 1}`;
+  const week = new Date(oct(31, 20).getTime() + 7 * 24 * 60 * 60 * 1000);
+  assert.equal(formatWindow(oct(31, 20), week, t, weekday, date), "31/10 20:00 to 7/11 20:00");
 });
 
 test("failedPoll keeps the last good rows of the same instance and carries the error", () => {

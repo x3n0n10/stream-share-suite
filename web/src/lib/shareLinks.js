@@ -81,9 +81,12 @@ export function toDatetimeLocal(date) {
 
 // "Sat 20:00 to 23:00", or "Sat 22:00 to Sun 01:00" when the end is another
 // local day. `weekday` formats a Date as a short weekday name (useFormat().formatWeekday).
-export function formatWindow(startsAt, endsAt, t, weekday) {
+// From six days on a weekday is ambiguous ("Thu 15:00 to Thu 15:00" for a
+// week), so `date` (useFormat().formatDate) names the days instead.
+export function formatWindow(startsAt, endsAt, t, weekday, date) {
   const clock = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  const day = (d) => `${weekday(d)} ${clock(d)}`;
+  const long = date && endsAt - startsAt >= 6 * DAY_MS;
+  const day = (d) => `${long ? date(d) : weekday(d)} ${clock(d)}`;
   const sameDay = startsAt.toDateString() === endsAt.toDateString();
   return t("shareLinks.windowRange", { start: day(startsAt), end: sameDay ? clock(endsAt) : day(endsAt) });
 }

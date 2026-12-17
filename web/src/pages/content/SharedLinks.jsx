@@ -38,7 +38,7 @@ async function loadShares(instanceId) {
 
 export default function SharedLinks({ pollIntervalMs }) {
   const { t } = useTranslation();
-  const { formatWeekday } = useFormat();
+  const { formatWeekday, formatDate } = useFormat();
   const config = useConfig();
   const instances = config?.instances || [];
 
@@ -184,7 +184,7 @@ export default function SharedLinks({ pollIntervalMs }) {
                       </td>
                       <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{share.guest || "-"}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-slate-600 dark:text-slate-300">
-                        {formatWindow(new Date(share.startsAt), new Date(share.endsAt), t, formatWeekday)}
+                        {formatWindow(new Date(share.startsAt), new Date(share.endsAt), t, formatWeekday, formatDate)}
                       </td>
                       <td className="px-4 py-3">
                         <Badge tone={STATE_TONE[state]}>{t(`shareLinks.stateName.${state}`)}</Badge>
