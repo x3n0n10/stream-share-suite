@@ -299,7 +299,9 @@ function renderControl(field, value, onChange, extra, componentKey, draft) {
         instanceKey={componentKey}
         value={value}
         onChange={(next) => onChange(field.key, next)}
-        placeholder="12345.ts"
+        // The only channelSearch field is the probe channel name; a pick also fills its stream ID.
+        pickValue={(m) => m.name}
+        onPick={(m) => onChange("healthCheckStreamId", `${m.id}.ts`)}
       />
     );
   }

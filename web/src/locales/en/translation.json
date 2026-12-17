@@ -491,9 +491,13 @@
             "false": "Off"
           }
         },
+        "healthCheckChannelName": {
+          "label": "Probe channel",
+          "help": "A live channel from your provider that the instance requests periodically to tell whether the provider is blocking this exit IP. Type a channel name to search; picking one fills in its stream ID."
+        },
         "healthCheckStreamId": {
-          "label": "Probe channel id",
-          "help": "A live channel id from your provider (as it appears in a stream URL) that the instance requests periodically to tell whether the provider is blocking this exit IP. Type a channel name to search, or enter the id directly."
+          "label": "Probe stream ID",
+          "help": "The probe channel's ID as it appears in a stream URL. Filled in when you pick a channel above, or enter it directly."
         },
         "healthCheckBlockedCodes": {
           "label": "Status codes indicating a block",
@@ -1306,6 +1310,7 @@
     "probeHelp": "In order for the health check to work, you need to specify a channel to probe for each instance. This channel will be synthetically 'viewed' to see if it's accessible. Type a channel name to search and pick a result, or enter a stream ID directly if you already know it.",
     "streamId": "{{name}} — Stream ID",
     "checkTimes": "Check times (local) — usually twice a day should be enough. Pick times that are usually outside of your own viewing hours, so the health check doesn't interfere with you watching.",
-    "checkTimesLabel": "Check times"
+    "checkTimesLabel": "Check times",
+    "channel": "{{name}} — Channel"
   }
 }

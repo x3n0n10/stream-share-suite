@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { Card, Button, ErrorNote, OnOffToggle } from "./common.jsx";
+import { Card, Button, ErrorNote, FIELD, OnOffToggle } from "./common.jsx";
 import Sheet from "./Sheet.jsx";
 import ChannelSearchInput from "./ChannelSearchInput.jsx";
 import ListInput from "./ListInput.jsx";
@@ -85,18 +85,23 @@ function HealthSetupForm({ instances, onDone }) {
     setStreamIds((prev) => ({ ...prev, [key]: value }));
   }
 
+  const [channels, setChannels] = useState({});
+
   useEffect(() => {
     Promise.all(instances.map((i) => api.componentFields("instance", i.key))).then((results) => {
       const seededSelected = {};
       const seededStreamIds = {};
+      const seededChannels = {};
       results.forEach((res, idx) => {
         const byFieldKey = Object.fromEntries(res.fields.map((f) => [f.key, f]));
         const key = instances[idx].key;
         seededSelected[key] = byFieldKey.healthCheckEnabled?.value === "true";
         seededStreamIds[key] = byFieldKey.healthCheckStreamId?.value || "";
+        seededChannels[key] = byFieldKey.healthCheckChannelName?.value || "";
       });
       setSelected(seededSelected);
       setStreamIds(seededStreamIds);
+      setChannels(seededChannels);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -124,7 +129,7 @@ function HealthSetupForm({ instances, onDone }) {
         instances.map((i) =>
           api.updateStackInstance(i.key, {
             healthCheckEnabled: selected[i.key] ? "true" : "false",
-            ...(selected[i.key] ? { healthCheckStreamId: streamIds[i.key] } : {}),
+            ...(selected[i.key] ? { healthCheckStreamId: streamIds[i.key], healthCheckChannelName: channels[i.key] || "" } : {}),
           })
         )
       );
@@ -183,12 +188,22 @@ function HealthSetupForm({ instances, onDone }) {
               // SchemaForm.jsx's FieldInput).
               <div key={instance.key} className="flex flex-col gap-1.5">
                 <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                  {t("healthNudge.streamId", { name: instance.displayName })}
+                  {t("healthNudge.channel", { name: instance.displayName })}
                 </span>
                 <ChannelSearchInput
                   instanceKey={instance.key}
+                  value={channels[instance.key] || ""}
+                  onChange={(value) => setChannels((prev) => ({ ...prev, [instance.key]: value }))}
+                  pickValue={(m) => m.name}
+                  onPick={(m) => setStreamId(instance.key, `${m.id}.ts`)}
+                />
+                <span className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">
+                  {t("healthNudge.streamId", { name: instance.displayName })}
+                </span>
+                <input
+                  className={FIELD}
                   value={streamIds[instance.key] || ""}
-                  onChange={(value) => setStreamId(instance.key, value)}
+                  onChange={(e) => setStreamId(instance.key, e.target.value)}
                   placeholder="12345.ts"
                 />
               </div>

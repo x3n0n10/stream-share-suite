@@ -497,9 +497,13 @@
             "false": "Desactivado"
           }
         },
+        "healthCheckChannelName": {
+          "label": "Canal de prueba",
+          "help": "Un canal en vivo de tu proveedor que la instancia solicita periódicamente para saber si el proveedor bloquea esta IP de salida. Escribe un nombre de canal para buscar; al elegir uno se rellena su ID de stream."
+        },
         "healthCheckStreamId": {
-          "label": "ID del canal de prueba",
-          "help": "Un ID de canal en vivo de tu proveedor (tal como aparece en la URL de un stream) que la instancia solicita periódicamente para saber si el proveedor bloquea esta IP de salida. Escribe un nombre de canal para buscar, o introduce el ID directamente."
+          "label": "ID de stream del canal de prueba",
+          "help": "El ID del canal de prueba tal como aparece en la URL de un stream. Se rellena al elegir un canal arriba, o introdúcelo directamente."
         },
         "healthCheckBlockedCodes": {
           "label": "Códigos de estado que indican un bloqueo",
@@ -1329,6 +1333,7 @@
     "probeHelp": "Para que la comprobación de estado funcione, debes indicar un canal de prueba para cada instancia. Ese canal se «verá» de forma sintética para comprobar si es accesible. Escribe un nombre de canal para buscar y elegir un resultado, o introduce directamente un ID de stream si ya lo conoces.",
     "streamId": "{{name}} — ID de stream",
     "checkTimes": "Horas de comprobación (locales) — normalmente basta con dos veces al día. Elige horas que suelan quedar fuera de tus propias horas de visionado, para que la comprobación de estado no interfiera cuando estés viendo algo.",
-    "checkTimesLabel": "Horas de comprobación"
+    "checkTimesLabel": "Horas de comprobación",
+    "channel": "{{name}} — Canal"
   }
 }

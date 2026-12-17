@@ -497,9 +497,13 @@
             "false": "Désactivé"
           }
         },
+        "healthCheckChannelName": {
+          "label": "Chaîne de test",
+          "help": "Une chaîne en direct de votre fournisseur que l'instance demande périodiquement pour savoir si le fournisseur bloque cette IP de sortie. Saisissez un nom de chaîne pour chercher ; en choisir une remplit son ID de flux."
+        },
         "healthCheckStreamId": {
-          "label": "ID de la chaîne de test",
-          "help": "Un ID de chaîne en direct de votre fournisseur (tel qu'il apparaît dans une URL de flux) que l'instance demande périodiquement pour savoir si le fournisseur bloque cette IP de sortie. Saisissez un nom de chaîne pour chercher, ou entrez directement l'ID."
+          "label": "ID de flux de la chaîne de test",
+          "help": "L'ID de la chaîne de test tel qu'il apparaît dans une URL de flux. Rempli quand vous choisissez une chaîne ci-dessus, ou saisissez-le directement."
         },
         "healthCheckBlockedCodes": {
           "label": "Codes d'état indiquant un blocage",
@@ -1329,6 +1333,7 @@
     "probeHelp": "Pour que le contrôle de santé fonctionne, vous devez indiquer une chaîne de test pour chaque instance. Cette chaîne sera « regardée » de façon synthétique pour vérifier qu'elle est accessible. Saisissez un nom de chaîne pour chercher et choisir un résultat, ou entrez directement un ID de flux si vous le connaissez déjà.",
     "streamId": "{{name}} — ID du flux",
     "checkTimes": "Heures de vérification (locales) — deux fois par jour suffisent en général. Choisissez des heures qui tombent habituellement en dehors de vos propres heures de visionnage, pour que le contrôle de santé ne gêne pas votre lecture.",
-    "checkTimesLabel": "Heures de vérification"
+    "checkTimesLabel": "Heures de vérification",
+    "channel": "{{name}} — Chaîne"
   }
 }
