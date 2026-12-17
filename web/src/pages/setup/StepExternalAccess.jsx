@@ -9,6 +9,7 @@ import { errorText } from "../../lib/serverText.js";
 export default function StepExternalAccess({ instances, onNext, onBack }) {
   const { t } = useTranslation();
   const [byKey, setByKey] = useState(null); // null until seeded
+  const [wanted, setWanted] = useState(false); // the yes/no question
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
 
@@ -22,19 +23,19 @@ export default function StepExternalAccess({ instances, onNext, onBack }) {
         const byFieldKey = Object.fromEntries(res.fields.map((f) => [f.key, f]));
         seeded[instances[idx].key] = {
           publicBaseUrl: byFieldKey.publicBaseUrl?.value || "",
-          discordEnabled: byFieldKey.discordEnabled?.value === "true",
-          discordBotToken: "",
-          discordBotTokenSet: !!byFieldKey.discordBotToken?.valueSet,
-          discordAdminRoleId: byFieldKey.discordAdminRoleId?.value || "",
         };
       });
       setByKey(seeded);
+      setWanted((w) => w || Object.values(seeded).some((v) => v.publicBaseUrl));
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    api.stackSettings().then((s) => setCaddyEnabled(s.caddyEnabled));
+    api.stackSettings().then((s) => {
+      setCaddyEnabled(s.caddyEnabled);
+      if (s.caddyEnabled) setWanted(true);
+    });
   }, []);
 
   useEffect(() => {
@@ -56,27 +57,24 @@ export default function StepExternalAccess({ instances, onNext, onBack }) {
     setCaddyDraft((prev) => ({ ...prev, ...fields }));
   }
 
-  const caddyValid = !caddyEnabled || !caddyDraft || caddyDraft.tlsMode !== "acme" || caddyDraft.acmeEmail.trim();
+  const caddyValid = !wanted || !caddyEnabled || !caddyDraft || caddyDraft.tlsMode !== "acme" || caddyDraft.acmeEmail.trim();
 
   async function saveAccessAndContinue() {
     setSaving(true);
     setError(null);
     try {
-      const targets = instances.map((i) => ({ name: i.displayName }));
-      const tasks = instances.map((i) => {
-        const values = byKey[i.key];
-        const p = {
-          publicBaseUrl: values.publicBaseUrl,
-          discordEnabled: values.discordEnabled ? "true" : "false",
-        };
-        if (values.discordEnabled) {
-          // Blank means "leave the stored token alone" — same write-only
-          // convention every secret field in this app already follows.
-          if (values.discordBotToken.trim()) p.discordBotToken = values.discordBotToken;
-          if (values.discordAdminRoleId) p.discordAdminRoleId = values.discordAdminRoleId;
+      // "No" leaves the stored URLs alone and only switches Caddy publishing off.
+      if (!wanted) {
+        try {
+          if (caddyEnabled) await api.saveStackSettings({ caddyEnabled: false });
+          onNext();
+        } catch (err) {
+          setError(errorText(err, t));
         }
-        return api.updateStackInstance(i.key, p);
-      });
+        return;
+      }
+      const targets = instances.map((i) => ({ name: i.displayName }));
+      const tasks = instances.map((i) => api.updateStackInstance(i.key, { publicBaseUrl: byKey[i.key].publicBaseUrl }));
       if (caddyEnabled) {
         targets.push({ name: "Caddy" });
         const p = { tlsMode: caddyDraft.tlsMode };
@@ -89,7 +87,7 @@ export default function StepExternalAccess({ instances, onNext, onBack }) {
         setError(failureMessage);
         return;
       }
-      onNext("vpn");
+      onNext();
     } finally {
       setSaving(false);
     }
@@ -108,7 +106,7 @@ export default function StepExternalAccess({ instances, onNext, onBack }) {
   if (byKey === null || caddyEnabled === null) {
     return (
       <Card className="p-6">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t("setup.steps.access")}</h2>
+        <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t("setup.access.title")}</h2>
         <p className="mt-5 text-sm text-slate-400">{t("common.loading")}</p>
       </Card>
     );
@@ -116,12 +114,19 @@ export default function StepExternalAccess({ instances, onNext, onBack }) {
 
   return (
     <Card className="p-6">
-      <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t("setup.steps.access")}</h2>
+      <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t("setup.access.title")}</h2>
       <p className="mt-1.5 max-w-prose text-sm text-slate-500 dark:text-slate-400">
         {t("setup.access.intro")}
       </p>
 
-      <div className="mt-5 flex flex-col gap-6">
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <span className="text-sm text-slate-700 dark:text-slate-300">{t("setup.access.use")}</span>
+        <OnOffToggle value={wanted} onChange={setWanted} />
+      </div>
+
+      {wanted && (
+      <div className="wizard-rise">
+      <div className="mt-5 flex flex-col gap-6 border-t border-slate-200 pt-5 dark:border-slate-800">
         {instances.map((instance) => {
           const values = byKey[instance.key];
           return (
@@ -135,62 +140,11 @@ export default function StepExternalAccess({ instances, onNext, onBack }) {
                 <input
                   className={FIELD}
                   value={values.publicBaseUrl}
-                  onChange={(e) => {
-                    const publicBaseUrl = e.target.value;
-                    patch(
-                      instance.key,
-                      publicBaseUrl.trim()
-                        ? { publicBaseUrl }
-                        : { publicBaseUrl, discordEnabled: false, discordBotToken: "", discordAdminRoleId: "" }
-                    );
-                  }}
+                  onChange={(e) => patch(instance.key, { publicBaseUrl: e.target.value })}
                   placeholder="https://tv.example.com/provider-1"
                 />
               </label>
 
-              <div className="mt-3 flex items-center justify-between gap-3">
-                <span className="text-sm text-slate-700 dark:text-slate-300">
-                  {t("setup.access.discordEnable")}
-                  {!values.publicBaseUrl.trim() && (
-                    <span className="ml-1 text-xs text-slate-400">{t("setup.access.discordNeedsUrl")}</span>
-                  )}
-                </span>
-                <OnOffToggle
-                  value={values.discordEnabled}
-                  disabled={!values.publicBaseUrl.trim()}
-                  onChange={(discordEnabled) => patch(instance.key, { discordEnabled })}
-                />
-              </div>
-
-              {values.discordEnabled && (
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{fieldText(t, "instance", "discordBotToken", "label")}</span>
-                    <input
-                      className={FIELD}
-                      type="password"
-                      value={values.discordBotToken}
-                      placeholder={values.discordBotTokenSet ? t("common.unchanged") : ""}
-                      onChange={(e) => patch(instance.key, { discordBotToken: e.target.value })}
-                    />
-                    <span className="text-[11px] text-slate-400 dark:text-slate-500">
-                      {values.discordBotTokenSet
-                        ? t("setup.access.tokenSet")
-                        : t("setup.access.tokenRequired")}
-                    </span>
-                  </label>
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                      {t("setup.access.adminRole")}
-                    </span>
-                    <input
-                      className={FIELD}
-                      value={values.discordAdminRoleId}
-                      onChange={(e) => patch(instance.key, { discordAdminRoleId: e.target.value })}
-                    />
-                  </label>
-                </div>
-              )}
             </div>
           );
         })}
@@ -256,6 +210,8 @@ export default function StepExternalAccess({ instances, onNext, onBack }) {
           </div>
         )}
       </div>
+      </div>
+      )}
 
       <div className="mt-6 flex items-center gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
         {onBack && (

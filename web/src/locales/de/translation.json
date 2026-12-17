@@ -788,9 +788,6 @@
       "instances": "Instanzen",
       "features": "Funktionen",
       "database": "Datenbank",
-      "access": "Externer Zugriff",
-      "vpn": "VPN",
-      "health": "Health-Check",
       "done": "Fertig"
     },
     "title": "Einrichtungsassistent",
@@ -799,12 +796,18 @@
         "instances": "Füge deine IPTV-Anbieter als Instanzen hinzu — jede bekommt einen eigenen Container, eine eigene Datenbank und einen eigenen API-Schlüssel, für dich eingerichtet.",
         "caching": "Aktiviere VOD-Caching und Catchup-Pufferung, pro Instanz.",
         "external": "Mache eine Instanz von außerhalb deines Netzwerks erreichbar, auf Wunsch mit automatisch erledigtem HTTPS.",
-        "vpn": "Leite alles über ein VPN, geteilt von allen Instanzen.",
-        "health": "Überwache den Zustand der Instanzen und lass das VPN sich selbst neu verbinden, wenn ein Anbieter es blockiert."
+        "vpn": "Leite alles über ein VPN, geteilt von allen Instanzen."
       },
       "title": "Willkommen",
       "intro": "In wenigen kurzen Schritten ist StreamShare Suite vollständig konfiguriert. Beantworte, was du weißt; alles, was du leer lässt, behält einen sinnvollen Standardwert, und alles hier lässt sich später in den Einstellungen oder auf der Stack-Seite wieder ändern. Keine Sorge, es wird nichts geändert oder erstellt, bis du am Ende der Einrichtung auf der Stack-Seite auf „Anwenden“ klickst.",
-      "start": "Los geht's!"
+      "start": "Los geht's!",
+      "needTitle": "Was brauchst du?",
+      "needIntro": "Die meisten Installationen brauchen das nicht. Hake etwas an, um den Schritt hinzuzufügen.",
+      "needPorts": "Ein eigener Portbereich",
+      "needPortsHelp": "Instanzen nutzen standardmäßig die Ports {{first}}–{{last}}.",
+      "portsBusy": "Einige Standardports sind auf diesem Host schon belegt ({{ports}}), deshalb haben wir das für dich angehakt.",
+      "needDb": "Meine eigene PostgreSQL-Datenbank",
+      "needDbHelp": "Sonst wird automatisch eine für dich angelegt."
     },
     "done": {
       "title": "Alles eingerichtet!",
@@ -832,27 +835,17 @@
       "catchup": "Live-Kanäle für Catchup puffern",
       "catchupHours": "Stunden Catchup, die behalten werden",
       "cachePath": "Speicherort temporärer Dateien auf diesem Host",
-      "cachePathPlaceholder": "Leer: der Datenordner der Suite"
-    },
-    "health": {
-      "intro": "Optional. Lässt den VPN-Watchdog den Tunnel neu verbinden, wenn ein Anbieter die aktuelle Exit-IP blockiert — wähle, welche Instanzen berücksichtigt werden.",
-      "probeTitle": "Prüfkanal pro Instanz",
-      "probeHelp": "Damit der Health-Check funktioniert, musst du für jede Instanz einen Prüfkanal angeben. Dieser Kanal wird synthetisch „angesehen“, um zu prüfen, ob er erreichbar ist. Gib einen Kanalnamen zum Suchen ein und wähle ein Ergebnis, oder gib direkt eine Stream-ID ein, falls du sie schon kennst.",
-      "streamId": "{{name}} — Stream-ID",
-      "checkTimes": "Prüfzeiten (lokal) — meist reichen zweimal täglich. Wähle Zeiten, die normalerweise außerhalb deiner eigenen Sehzeiten liegen, damit der Health-Check dich beim Schauen nicht stört.",
-      "checkTimesLabel": "Prüfzeiten",
-      "skip": "Überspringen"
+      "cachePathPlaceholder": "Leer: der Datenordner der Suite",
+      "title": "Caching",
+      "use": "Caching einrichten"
     },
     "access": {
       "intro": "Völlig optional. Ermöglicht dir, die Instanzen von außerhalb deines lokalen Netzwerks zu erreichen. Für den DNS-/Routing-Teil bist du selbst zuständig — das hier teilt jeder Instanz nur ihre eigene von außen erreichbare Adresse mit.",
-      "discordEnable": "Discord-Bot aktivieren",
-      "discordNeedsUrl": "(braucht zuerst eine öffentliche Basis-URL)",
-      "tokenSet": "Ein Token ist gesetzt. Leer lassen, um es zu behalten, oder ein neues eingeben, um es zu ersetzen.",
-      "tokenRequired": "Zum Aktivieren von Discord erforderlich.",
-      "adminRole": "Admin-Rollen-ID (optional)",
       "caddyTitle": "Diese URLs aus deinem lokalen Netzwerk erreichen?",
       "caddyHelp": "Dafür ist Caddy da. Er leitet die oben eingegebene URL an die richtige Instanz und den richtigen Port weiter. Achtung: Du musst weiterhin selbst den DNS dieser URL auf diesen Host zeigen lassen; dafür brauchst du höchstwahrscheinlich einen eigenen DNS-Server (wie AdGuard Home oder Pi-hole).",
-      "caddyPublish": "Instanzen über Caddy veröffentlichen"
+      "caddyPublish": "Instanzen über Caddy veröffentlichen",
+      "title": "Von außen erreichbar",
+      "use": "Instanzen außerhalb meines Netzwerks erreichbar machen"
     },
     "instances": {
       "accessModes": {
@@ -891,11 +884,25 @@
         "xtreamBaseUrl": "z. B. http://provider.example:8080",
         "m3uUrl": "z. B. http://provider.example/get.php?username=u&password=p&type=m3u_plus&output=m3u8"
       },
-      "signIn": "Wie sich Benutzer anmelden",
       "add": "Instanz hinzufügen",
       "addOne": "Füge mindestens eine Instanz hinzu, um fortzufahren",
       "continueWith_one": "Weiter mit {{count}} Instanz",
-      "continueWith_other": "Weiter mit {{count}} Instanzen"
+      "continueWith_other": "Weiter mit {{count}} Instanzen",
+      "sub": {
+        "name": {
+          "title": "Benenne deine Instanz",
+          "intro": "Eine Instanz pro IPTV-Anbieter. Wähle einen Namen, an dem du sie erkennst, meist den des Anbieters."
+        },
+        "provider": {
+          "title": "Dein Anbieter",
+          "intro": "Woher die Streams kommen. Die Angaben findest du in der Willkommensmail oder im Portal deines Anbieters."
+        },
+        "signIn": {
+          "title": "Wie sich Nutzer anmelden",
+          "intro": "Die Zugangsdaten, mit denen Apps sich mit dieser Instanz verbinden."
+        }
+      },
+      "moreOptions": "Weitere Optionen"
     },
     "close": "Schließen"
   },

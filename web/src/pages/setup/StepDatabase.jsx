@@ -20,7 +20,7 @@ export default function StepDatabase({ onNext, onBack }) {
     setError(null);
     try {
       await api.saveComponent("postgres", patch);
-      onNext("access");
+      onNext();
     } catch (err) {
       setError(errorText(err, t));
     } finally {

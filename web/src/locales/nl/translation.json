@@ -788,9 +788,6 @@
       "instances": "Instances",
       "features": "Functies",
       "database": "Database",
-      "access": "Externe toegang",
-      "vpn": "VPN",
-      "health": "Gezondheid",
       "done": "Klaar"
     },
     "title": "Installatiewizard",
@@ -799,12 +796,18 @@
         "instances": "Voeg je IPTV-provider(s) toe als instances — elke krijgt een eigen container, database en API-sleutel, voor je ingesteld.",
         "caching": "Zet VOD-caching en catchup-buffering aan, per instance.",
         "external": "Maak een instance van buiten je netwerk bereikbaar, met automatisch geregelde HTTPS als je dat wilt.",
-        "vpn": "Stuur alles via een VPN, gedeeld door elke instance.",
-        "health": "Houd de gezondheid van instances in de gaten en laat de VPN zichzelf opnieuw verbinden wanneer een provider hem blokkeert."
+        "vpn": "Stuur alles via een VPN, gedeeld door elke instance."
       },
       "title": "Welkom",
       "intro": "In een paar korte stappen is StreamShare Suite volledig geconfigureerd. Beantwoord wat je weet; alles wat je leeg laat krijgt een verstandige standaardwaarde, en alles hier kun je later nog wijzigen via Instellingen of de Stack-pagina. Geen zorgen, er wordt niets gewijzigd of aangemaakt totdat je aan het einde van de installatie op \"Toepassen\" klikt op de Stack-pagina.",
-      "start": "Aan de slag!"
+      "start": "Aan de slag!",
+      "needTitle": "Wat heb je nodig?",
+      "needIntro": "De meeste installaties hebben dit niet nodig. Vink iets aan om de stap toe te voegen.",
+      "needPorts": "Een eigen poortbereik",
+      "needPortsHelp": "Instanties gebruiken standaard poort {{first}}–{{last}}.",
+      "portsBusy": "Sommige standaardpoorten zijn al in gebruik op deze host ({{ports}}), dus we hebben dit alvast aangevinkt.",
+      "needDb": "Mijn eigen PostgreSQL-database",
+      "needDbHelp": "Anders wordt er automatisch een voor je aangemaakt."
     },
     "done": {
       "title": "Alles staat klaar!",
@@ -832,27 +835,17 @@
       "catchup": "Live-kanalen bufferen voor catchup",
       "catchupHours": "Uren catchup om te bewaren",
       "cachePath": "Locatie van tijdelijke bestanden op deze host",
-      "cachePathPlaceholder": "Leeg: de datamap van de Suite"
-    },
-    "health": {
-      "intro": "Optioneel. Laat de VPN-watchdog de tunnel opnieuw verbinden wanneer een provider het huidige uitgangs-IP blokkeert — kies welke instances meetellen.",
-      "probeTitle": "Testkanaal per instance",
-      "probeHelp": "Om de gezondheidscontrole te laten werken, moet je voor elke instance een testkanaal opgeven. Dit kanaal wordt synthetisch \"bekeken\" om te zien of het bereikbaar is. Typ een kanaalnaam om te zoeken en kies een resultaat, of voer direct een stream-ID in als je die al weet.",
-      "streamId": "{{name}} — Stream-ID",
-      "checkTimes": "Controletijden (lokaal) — meestal is twee keer per dag genoeg. Kies tijden die meestal buiten je eigen kijkuren vallen, zodat de gezondheidscontrole je kijken niet verstoort.",
-      "checkTimesLabel": "Controletijden",
-      "skip": "Overslaan"
+      "cachePathPlaceholder": "Leeg: de datamap van de Suite",
+      "title": "Caching",
+      "use": "Caching instellen"
     },
     "access": {
       "intro": "Helemaal optioneel. Laat je de instances van buiten je lokale netwerk bereiken. Jij bent verantwoordelijk voor het DNS-/routeringsgedeelte — dit vertelt elke instance alleen wat zijn eigen extern bereikbare adres is.",
-      "discordEnable": "Discord-bot inschakelen",
-      "discordNeedsUrl": "(heeft eerst een publieke basis-URL nodig)",
-      "tokenSet": "Er is een token ingesteld. Laat leeg om het te behouden, of typ een nieuw om het te vervangen.",
-      "tokenRequired": "Vereist om Discord in te schakelen.",
-      "adminRole": "Beheerdersrol-ID (optioneel)",
       "caddyTitle": "Deze URL's vanaf je lokale netwerk bereiken?",
       "caddyHelp": "Hier is Caddy voor. Het stuurt de URL die je hierboven invoert door naar de juiste instance en poort. Let op: jij moet zelf de DNS van die URL naar deze host laten wijzen; hiervoor heb je hoogstwaarschijnlijk een eigen DNS-server nodig (zoals AdGuard Home of Pi-hole).",
-      "caddyPublish": "Instances publiceren via Caddy"
+      "caddyPublish": "Instances publiceren via Caddy",
+      "title": "Bereikbaar van buitenaf",
+      "use": "Instanties bereikbaar maken buiten mijn netwerk"
     },
     "instances": {
       "accessModes": {
@@ -891,11 +884,25 @@
         "xtreamBaseUrl": "bijv. http://provider.example:8080",
         "m3uUrl": "bijv. http://provider.example/get.php?username=u&password=p&type=m3u_plus&output=m3u8"
       },
-      "signIn": "Hoe gebruikers inloggen",
       "add": "Instance toevoegen",
       "addOne": "Voeg minstens één instance toe om door te gaan",
       "continueWith_one": "Doorgaan met {{count}} instance",
-      "continueWith_other": "Doorgaan met {{count}} instances"
+      "continueWith_other": "Doorgaan met {{count}} instances",
+      "sub": {
+        "name": {
+          "title": "Geef je instantie een naam",
+          "intro": "Eén instantie per IPTV-provider. Kies een naam die je herkent, meestal die van de provider."
+        },
+        "provider": {
+          "title": "Je provider",
+          "intro": "Waar de streams vandaan komen. Deze gegevens staan in de welkomstmail of het portaal van je provider."
+        },
+        "signIn": {
+          "title": "Hoe gebruikers inloggen",
+          "intro": "De inloggegevens waarmee apps verbinding maken met deze instantie."
+        }
+      },
+      "moreOptions": "Meer opties"
     },
     "close": "Sluiten"
   },

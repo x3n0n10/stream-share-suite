@@ -6,6 +6,7 @@
 // binding host ports, so gluetun publishes on its behalf (see gluetun.js).
 // With it off the instance sits on an ordinary network and publishes its own.
 
+import { isManaged, belongsToAnotherSuite } from "../docker/labels.js";
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import path from "node:path";
@@ -42,6 +43,19 @@ const PORT_BAND_START_DEFAULT = 8080;
 export function portBand() {
   const first = getNumber(PORT_BAND_START_SETTING, PORT_BAND_START_DEFAULT);
   return { first, last: first + PORT_BAND_WIDTH - 1 };
+}
+
+// Ports in the band that a container not managed by this Suite already publishes.
+// shortcut: only sees Docker-published ports, not plain host processes; probe the host if that becomes a problem.
+export function busyBandPorts(containers, band) {
+  const busy = new Set();
+  for (const c of containers) {
+    if (isManaged(c.Labels) && !belongsToAnotherSuite(c.Labels)) continue;
+    for (const p of c.Ports || []) {
+      if (p.PublicPort >= band.first && p.PublicPort <= band.last) busy.add(p.PublicPort);
+    }
+  }
+  return [...busy].sort((a, b) => a - b);
 }
 
 const POSTGRES_NETWORKS_FIELD = POSTGRES_SCHEMA.fields.find((f) => f.key === "networks");
