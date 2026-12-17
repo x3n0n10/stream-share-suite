@@ -152,12 +152,38 @@ body { background: var(--ground) fixed; }
 
 @media (prefers-reduced-motion: no-preference) {
   .beams-glide { transition: transform 600ms cubic-bezier(0.6, 0, 0.2, 1); }
-  .beams-drift { will-change: transform; animation: beams-drift 14s ease-in-out infinite alternate; }
-  @keyframes beams-drift { to { transform: translate(-14px, 10px) rotate(-2deg); } }
+  /* Slow enough to read over; the cards are near-opaque so text contrast never changes. */
+  .beams-drift-wizard { will-change: transform; animation: beams-drift-wizard 24s ease-in-out infinite alternate; }
+  @keyframes beams-drift-wizard {
+    50% { transform: translate(-30px, 18px) rotate(-3deg) scale(1.04); }
+    to { transform: translate(20px, -14px) rotate(2deg) scale(1.02); }
+  }
   .logo-loader line { stroke-dasharray: 80; stroke-dashoffset: 80; animation: ld-draw 1.8s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
   .logo-loader line:nth-child(2) { animation-delay: 0.12s; }
   .logo-loader line:nth-child(3) { animation-delay: 0.24s; }
   .logo-loader polygon { transform-origin: 78px 50px; animation: ld-pop 1.8s cubic-bezier(0.3, 1.6, 0.5, 1) infinite; }
   @keyframes ld-draw { 0% { stroke-dashoffset: 80; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -80; } }
   @keyframes ld-pop { 0%, 40% { transform: scale(0); } 55%, 82% { transform: scale(1); } 100% { transform: scale(0); } }
+}
+
+/* Setup wizard motion. Only runs when the user hasn't asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .wizard-step { --dx: 28px; animation: wz-in 380ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .wizard-step-back { --dx: -28px; }
+  @keyframes wz-in { from { opacity: 0; transform: translateX(var(--dx)); } }
+
+  .wizard-rise { animation: wz-rise 520ms cubic-bezier(0.23, 1, 0.32, 1) var(--d, 0ms) both; }
+  @keyframes wz-rise { from { opacity: 0; transform: translateY(10px); } }
+
+  .wizard-logo { animation: wz-logo 700ms cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  @keyframes wz-logo { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } }
+
+  .wizard-check path { stroke-dasharray: 24; animation: wz-draw 320ms ease-out both; }
+  .wizard-done-badge { animation: wz-pop 520ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  .wizard-done-badge path { stroke-dasharray: 24; animation: wz-draw 420ms ease-out 260ms both; }
+  @keyframes wz-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+  @keyframes wz-pop { from { opacity: 0; transform: scale(0.4); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wizard-step { animation: vt-fade-in 150ms ease both; }
 }
