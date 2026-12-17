@@ -298,6 +298,10 @@
           "label": "Réseaux Docker à rejoindre",
           "help": "Noms de réseaux Docker existants, p. ex. vpnnet, ssbackend. Le premier devient le réseau principal du conteneur. Par défaut, le réseau streamshare que le fichier compose de la Suite déclare déjà — ne le modifiez que pour rejoindre en plus votre propre stack."
         },
+        "outboundSubnets": {
+          "label": "Sous-réseaux sortants supplémentaires",
+          "help": "Sous-réseaux que le pare-feu VPN laisse joindre hors du tunnel, par exemple votre réseau local en 192.168.1.0/24. S'ajoutent au réseau propre de la Suite, toujours autorisé."
+        },
         "extraEnv": {
           "label": "Variables d'environnement supplémentaires",
           "help": "Un KEY=VALUE par ligne, transmis tel quel au conteneur. Pour un fournisseur dont les champs ne sont pas encore modélisés ci-dessus — non validé, et un champ nommé ci-dessus l'emporte toujours s'il définit la même clé."

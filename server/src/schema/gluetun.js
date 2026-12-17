@@ -219,6 +219,16 @@ export const GLUETUN_SCHEMA = {
       default: "streamshare",
     },
     {
+      key: "outboundSubnets",
+      envVar: null,
+      label: "Extra outbound subnets",
+      type: "list",
+      itemType: "text",
+      help: "Subnets the VPN firewall should let traffic reach outside the tunnel, e.g. your LAN as 192.168.1.0/24. Added to the Suite's own network, which is always allowed.",
+      group: "Advanced",
+      advanced: true,
+    },
+    {
       key: "extraEnv",
       envVar: null,
       label: "Extra environment variables",

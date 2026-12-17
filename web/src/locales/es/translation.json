@@ -298,6 +298,10 @@
           "label": "Redes Docker a las que unirse",
           "help": "Nombres de redes Docker existentes, p. ej. vpnnet, ssbackend. La primera pasa a ser la red principal del contenedor. Por defecto, la red streamshare que el compose de la propia Suite ya declara — cámbialo solo para unirte además a un stack propio."
         },
+        "outboundSubnets": {
+          "label": "Subredes salientes adicionales",
+          "help": "Subredes que el cortafuegos de la VPN permite alcanzar fuera del túnel, p. ej. tu red local como 192.168.1.0/24. Se suman a la red propia de la Suite, que siempre está permitida."
+        },
         "extraEnv": {
           "label": "Variables de entorno adicionales",
           "help": "Un KEY=VALUE por línea, pasado tal cual al contenedor. Para un proveedor cuyos campos aún no están modelados arriba — sin validar, y un campo con nombre arriba siempre gana si define la misma clave."
