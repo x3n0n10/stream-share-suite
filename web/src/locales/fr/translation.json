@@ -902,7 +902,7 @@
       "sub": {
         "name": {
           "title": "Nommez votre instance",
-          "intro": "Une instance par fournisseur IPTV. Choisissez un nom reconnaissable, souvent celui du fournisseur."
+          "intro": "Chaque instance correspond à un compte chez un fournisseur IPTV. Vous avez deux fournisseurs, ou deux comptes chez le même ? Ajoutez simplement une autre instance ensuite. Donnez à celle-ci un nom facile à reconnaître, comme celui du fournisseur."
         },
         "provider": {
           "title": "Votre fournisseur",

@@ -902,7 +902,7 @@
       "sub": {
         "name": {
           "title": "Ponle nombre a tu instancia",
-          "intro": "Una instancia por proveedor IPTV. Elige un nombre que reconozcas, normalmente el del proveedor."
+          "intro": "Cada instancia corresponde a una cuenta con un proveedor IPTV. ¿Tienes dos proveedores, o dos cuentas con el mismo? Simplemente añade otra instancia después. Ponle a esta un nombre que reconozcas, como el del proveedor."
         },
         "provider": {
           "title": "Tu proveedor",

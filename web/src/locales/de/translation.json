@@ -891,7 +891,7 @@
       "sub": {
         "name": {
           "title": "Benenne deine Instanz",
-          "intro": "Eine Instanz pro IPTV-Anbieter. Wähle einen Namen, an dem du sie erkennst, meist den des Anbieters."
+          "intro": "Jede Instanz steht für ein Konto bei einem IPTV-Anbieter. Du hast zwei Anbieter oder zwei Konten beim selben? Dann fügst du danach einfach eine weitere Instanz hinzu. Gib dieser einen Namen, an dem du sie erkennst, zum Beispiel den des Anbieters."
         },
         "provider": {
           "title": "Dein Anbieter",

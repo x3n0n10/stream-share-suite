@@ -891,7 +891,7 @@
       "sub": {
         "name": {
           "title": "Geef je instantie een naam",
-          "intro": "Eén instantie per IPTV-provider. Kies een naam die je herkent, meestal die van de provider."
+          "intro": "Elke instantie staat voor één account bij één IPTV-provider. Heb je twee providers, of twee accounts bij dezelfde? Dan voeg je daarna gewoon nog een instantie toe. Geef deze een naam die je herkent, bijvoorbeeld die van de provider."
         },
         "provider": {
           "title": "Je provider",

@@ -891,7 +891,7 @@
       "sub": {
         "name": {
           "title": "Name your instance",
-          "intro": "One instance per IPTV provider. Pick a name you'll recognise it by, usually the provider's."
+          "intro": "Each instance stands for one account with one IPTV provider. Got two providers, or two accounts with the same one? You'll simply add another instance afterwards. Give this one a name you'll recognise, like the provider's."
         },
         "provider": {
           "title": "Your provider",

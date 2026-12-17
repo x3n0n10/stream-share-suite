@@ -28,7 +28,7 @@ function blankDraft() {
     xtreamPassword: "",
     m3uUrl: "",
     accessMode: "provider",
-    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+    timezone: BROWSER_TZ,
     authUser: "",
     authPassword: "",
     ldapServer: "",
@@ -46,7 +46,7 @@ function toPatch(draft) {
   const base = {
     displayName: draft.displayName,
     providerType: draft.providerType,
-    ...(draft.timezone.trim() ? { timezone: draft.timezone.trim() } : {}),
+    timezone: draft.timezone,
     ...(draft.providerType === "m3u"
       ? { m3uUrl: draft.m3uUrl }
       : {
@@ -74,6 +74,10 @@ function toPatch(draft) {
   // "provider"
   return { ...base, authMode: "basic", authUser: draft.xtreamUser, authPassword: draft.xtreamPassword };
 }
+
+// Every zone the browser knows, plus the one it is in (older browsers may lack the list).
+const BROWSER_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+const TIMEZONES = [...new Set([BROWSER_TZ, ...(Intl.supportedValuesOf?.("timeZone") ?? [])])].sort();
 
 const SUB_STEPS = ["name", "provider", "signIn"];
 
@@ -271,7 +275,13 @@ export default function StepInstances({ instances, setInstances, onNext, onBack,
                 )}
                 <div className="grid gap-3 sm:grid-cols-2">
                   <Field label={fieldText(t, "instance", "timezone", "label")} hint={fieldText(t, "instance", "timezone", "help")}>
-                    <input className={FIELD} value={draft.timezone} onChange={(e) => set("timezone", e.target.value)} />
+                    <select className={FIELD} value={draft.timezone} onChange={(e) => set("timezone", e.target.value)}>
+                      {TIMEZONES.map((tz) => (
+                        <option key={tz} value={tz}>
+                          {tz}
+                        </option>
+                      ))}
+                    </select>
                   </Field>
                 </div>
               </>
