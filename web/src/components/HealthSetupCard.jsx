@@ -6,6 +6,7 @@ import ListInput from "./ListInput.jsx";
 import { api } from "../lib/api.js";
 import { describeFailures } from "../lib/applyToAll.js";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { errorText } from "../lib/serverText.js";
 
 // Shown after an apply leaves the stack with no pending changes, while the VPN
@@ -50,6 +51,7 @@ export function useHealthNudge() {
 export default function HealthSetupCard() {
   const { t } = useTranslation();
   const { instances, dismiss } = useHealthNudge();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
   if (!instances) return null;
@@ -67,7 +69,16 @@ export default function HealthSetupCard() {
         </div>
       </Card>
       <Sheet open={open} onClose={() => setOpen(false)} title={t("healthNudge.title")}>
-        {open && <HealthSetupForm instances={instances} onDone={dismiss} />}
+        {open && (
+          <HealthSetupForm
+            instances={instances}
+            onDone={() => {
+              dismiss();
+              // Saved settings only take effect once applied: open the plan with its Apply button.
+              navigate("/settings/stack?plan=1", { viewTransition: true });
+            }}
+          />
+        )}
       </Sheet>
     </>
   );
