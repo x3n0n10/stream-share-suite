@@ -836,7 +836,11 @@
       "use": "Set up caching",
       "root": "Cache folder on the host",
       "rootPlaceholder": "e.g. /mnt/cache",
-      "rootHelp": "Each instance gets its own subfolder here, named after the instance. Caches can grow to tens of gigabytes, so pick a disk with room to spare. Leave blank to use the Suite's own data folder."
+      "rootHelp": "Each instance gets its own subfolder here, named after the instance. Caches can grow to tens of gigabytes, so pick a disk with room to spare. Leave blank to use the Suite's own data folder.",
+      "catalog": "Provider catalogue",
+      "catalogHelp": "Each instance keeps its provider's channel, movie and series list somewhere. Memory is fastest, but a very large catalogue can take over 700 MB of RAM. Disk needs only about 90 MB of RAM and stores the list in the cache folder instead, with slightly slower searches. Pick Disk if your Docker host is short on RAM.",
+      "memory": "Memory",
+      "disk": "Disk"
     },
     "access": {
       "intro": "Completely optional. Allows you to reach the instances from outside your local network. You're responsible for the DNS/routing part — this just tells each instance what its own externally-reachable address is.",

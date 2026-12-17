@@ -846,7 +846,11 @@
       "use": "Configurer la mise en cache",
       "root": "Dossier de cache sur l'hôte",
       "rootPlaceholder": "ex. /mnt/cache",
-      "rootHelp": "Chaque instance y reçoit son propre sous-dossier, à son nom. Les caches peuvent atteindre des dizaines de gigaoctets : choisissez un disque avec assez de place. Laissez vide pour utiliser le dossier de données de la Suite."
+      "rootHelp": "Chaque instance y reçoit son propre sous-dossier, à son nom. Les caches peuvent atteindre des dizaines de gigaoctets : choisissez un disque avec assez de place. Laissez vide pour utiliser le dossier de données de la Suite.",
+      "catalog": "Catalogue du fournisseur",
+      "catalogHelp": "Chaque instance conserve la liste des chaînes, films et séries de son fournisseur. La mémoire est la plus rapide, mais un très grand catalogue peut occuper plus de 700 Mo de RAM. Le disque n'utilise qu'environ 90 Mo de RAM et range la liste dans le dossier de cache, avec des recherches un peu plus lentes. Choisissez Disque si votre hôte Docker manque de RAM.",
+      "memory": "Mémoire",
+      "disk": "Disque"
     },
     "access": {
       "intro": "Entièrement facultatif. Permet d'atteindre les instances depuis l'extérieur de votre réseau local. La partie DNS/routage est de votre ressort — ceci indique simplement à chaque instance quelle est sa propre adresse joignable de l'extérieur.",

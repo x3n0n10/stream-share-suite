@@ -3,6 +3,7 @@ import { Card, Button, ErrorNote, FIELD, OnOffToggle } from "../../components/co
 import { api } from "../../lib/api.js";
 import { describeFailures } from "../../lib/applyToAll.js";
 import { useTranslation } from "react-i18next";
+import Segmented from "../../components/Segmented.jsx";
 import { errorText } from "../../lib/serverText.js";
 
 export default function StepFeatures({ instances, onNext, onBack }) {
@@ -22,6 +23,7 @@ export default function StepFeatures({ instances, onNext, onBack }) {
         seeded[instances[idx].key] = {
           vodCacheEnabled: values.vodCacheEnabled === "true",
           catchupEnabled: values.catchupEnabled === "true",
+          catalogStorage: values.catalogStorage || "memory",
         };
       });
       setByKey(seeded);
@@ -40,13 +42,17 @@ export default function StepFeatures({ instances, onNext, onBack }) {
     setByKey((prev) => ({ ...prev, [key]: { ...prev[key], ...fields } }));
   }
 
+  // A disk catalogue lives in the cache folder too, so the folder is needed then.
+  const anyDisk = byKey !== null && Object.values(byKey).some((v) => v.catalogStorage === "disk");
+  const needsRoot = wanted || anyDisk;
+
   async function submit() {
     setSaving(true);
     setError(null);
     try {
       // Instances already caching under the old folder stay there; moving them
       // is a deliberate choice made in Settings, never a side effect here.
-      if (wanted && root.trim() !== savedRoot) {
+      if (needsRoot && root.trim() !== savedRoot) {
         try {
           await api.saveStackSettings({ cacheRoot: root, keepExisting: true });
         } catch (err) {
@@ -61,6 +67,7 @@ export default function StepFeatures({ instances, onNext, onBack }) {
           return api.updateStackInstance(i.key, {
             vodCacheEnabled: values.vodCacheEnabled ? "true" : "false",
             catchupEnabled: values.catchupEnabled ? "true" : "false",
+            catalogStorage: values.catalogStorage,
           });
         })
       );
@@ -102,18 +109,7 @@ export default function StepFeatures({ instances, onNext, onBack }) {
 
       {wanted && (
       <div className="wizard-rise mt-5 border-t border-slate-200 pt-5 dark:border-slate-800">
-      <label className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{t("setup.features.root")}</span>
-        <input
-          className={FIELD}
-          value={root}
-          placeholder={t("setup.features.rootPlaceholder")}
-          onChange={(e) => setRoot(e.target.value)}
-        />
-        <span className="text-[11px] text-slate-400 dark:text-slate-500">{t("setup.features.rootHelp")}</span>
-      </label>
-
-      <div className="mt-5 flex flex-col gap-5">
+      <div className="flex flex-col gap-5">
         {instances.map((instance) => {
           const values = byKey[instance.key];
           return (
@@ -145,6 +141,41 @@ export default function StepFeatures({ instances, onNext, onBack }) {
           );
         })}
       </div>
+      </div>
+      )}
+
+      <div className="mt-5 border-t border-slate-200 pt-5 dark:border-slate-800">
+        <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{t("setup.features.catalog")}</h3>
+        <p className="mt-1 max-w-prose text-xs text-slate-500 dark:text-slate-400">{t("setup.features.catalogHelp")}</p>
+        <div className="mt-3 flex flex-col gap-2">
+          {instances.map((instance) => (
+            <div key={instance.key} className="flex items-center justify-between gap-3">
+              <span className="text-sm text-slate-700 dark:text-slate-300">{instance.displayName}</span>
+              <Segmented
+                value={byKey[instance.key].catalogStorage}
+                onChange={(catalogStorage) => patch(instance.key, { catalogStorage })}
+                options={[
+                  { id: "memory", label: t("setup.features.memory") },
+                  { id: "disk", label: t("setup.features.disk") },
+                ]}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {needsRoot && (
+      <div className="wizard-rise mt-5 border-t border-slate-200 pt-5 dark:border-slate-800">
+      <label className="flex flex-col gap-1.5">
+        <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{t("setup.features.root")}</span>
+        <input
+          className={FIELD}
+          value={root}
+          placeholder={t("setup.features.rootPlaceholder")}
+          onChange={(e) => setRoot(e.target.value)}
+        />
+        <span className="text-[11px] text-slate-400 dark:text-slate-500">{t("setup.features.rootHelp")}</span>
+      </label>
       </div>
       )}
 

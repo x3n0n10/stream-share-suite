@@ -836,7 +836,11 @@
       "use": "Caching einrichten",
       "root": "Cache-Ordner auf dem Host",
       "rootPlaceholder": "z. B. /mnt/cache",
-      "rootHelp": "Jede Instanz bekommt hier einen eigenen Unterordner mit ihrem Namen. Caches können Dutzende Gigabyte groß werden, wähle also ein Laufwerk mit genug Platz. Leer lassen, um den Datenordner der Suite zu verwenden."
+      "rootHelp": "Jede Instanz bekommt hier einen eigenen Unterordner mit ihrem Namen. Caches können Dutzende Gigabyte groß werden, wähle also ein Laufwerk mit genug Platz. Leer lassen, um den Datenordner der Suite zu verwenden.",
+      "catalog": "Anbieterkatalog",
+      "catalogHelp": "Jede Instanz speichert die Kanal-, Film- und Serienliste ihres Anbieters. Arbeitsspeicher ist am schnellsten, aber ein sehr großer Katalog kann über 700 MB RAM belegen. Festplatte braucht nur etwa 90 MB RAM und legt die Liste stattdessen im Cache-Ordner ab, mit etwas langsamerer Suche. Wähle Festplatte, wenn dein Docker-Host wenig RAM hat.",
+      "memory": "Arbeitsspeicher",
+      "disk": "Festplatte"
     },
     "access": {
       "intro": "Völlig optional. Ermöglicht dir, die Instanzen von außerhalb deines lokalen Netzwerks zu erreichen. Für den DNS-/Routing-Teil bist du selbst zuständig — das hier teilt jeder Instanz nur ihre eigene von außen erreichbare Adresse mit.",

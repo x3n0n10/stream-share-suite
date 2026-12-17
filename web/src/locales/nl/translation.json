@@ -836,7 +836,11 @@
       "use": "Caching instellen",
       "root": "Cachemap op de host",
       "rootPlaceholder": "bijv. /mnt/cache",
-      "rootHelp": "Elke instantie krijgt hier een eigen submap, vernoemd naar de instantie. Caches kunnen tientallen gigabytes groot worden, dus kies een schijf met genoeg ruimte. Laat leeg om de eigen datamap van de Suite te gebruiken."
+      "rootHelp": "Elke instantie krijgt hier een eigen submap, vernoemd naar de instantie. Caches kunnen tientallen gigabytes groot worden, dus kies een schijf met genoeg ruimte. Laat leeg om de eigen datamap van de Suite te gebruiken.",
+      "catalog": "Providercatalogus",
+      "catalogHelp": "Elke instance bewaart de lijst met kanalen, films en series van zijn provider. Geheugen is het snelst, maar een heel grote catalogus kan meer dan 700 MB RAM innemen. Schijf heeft maar zo'n 90 MB RAM nodig en bewaart de lijst in de cachemap, met iets tragere zoekopdrachten. Kies Schijf als je Docker-host weinig RAM heeft.",
+      "memory": "Geheugen",
+      "disk": "Schijf"
     },
     "access": {
       "intro": "Helemaal optioneel. Laat je de instances van buiten je lokale netwerk bereiken. Jij bent verantwoordelijk voor het DNS-/routeringsgedeelte — dit vertelt elke instance alleen wat zijn eigen extern bereikbare adres is.",

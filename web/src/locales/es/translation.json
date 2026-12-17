@@ -846,7 +846,11 @@
       "use": "Configurar la caché",
       "root": "Carpeta de caché en el host",
       "rootPlaceholder": "p. ej. /mnt/cache",
-      "rootHelp": "Cada instancia tiene aquí su propia subcarpeta, con su nombre. Las cachés pueden ocupar decenas de gigabytes, así que elige un disco con espacio de sobra. Déjalo vacío para usar la carpeta de datos de la Suite."
+      "rootHelp": "Cada instancia tiene aquí su propia subcarpeta, con su nombre. Las cachés pueden ocupar decenas de gigabytes, así que elige un disco con espacio de sobra. Déjalo vacío para usar la carpeta de datos de la Suite.",
+      "catalog": "Catálogo del proveedor",
+      "catalogHelp": "Cada instancia guarda la lista de canales, películas y series de su proveedor. La memoria es lo más rápido, pero un catálogo muy grande puede ocupar más de 700 MB de RAM. El disco solo necesita unos 90 MB de RAM y guarda la lista en la carpeta de caché, con búsquedas algo más lentas. Elige Disco si tu host de Docker tiene poca RAM.",
+      "memory": "Memoria",
+      "disk": "Disco"
     },
     "access": {
       "intro": "Totalmente opcional. Te permite acceder a las instancias desde fuera de tu red local. La parte de DNS/enrutamiento es cosa tuya — esto solo le dice a cada instancia cuál es su propia dirección accesible desde el exterior.",
