@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import AliasLink from "../../components/AliasLink.jsx";
 import Segmented from "../../components/Segmented.jsx";
 import HoursSelect from "../../components/HoursSelect.jsx";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus, Toolbar } from "../../components/common.jsx";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, Toolbar } from "../../components/common.jsx";
 import { IconTag } from "../../components/Icons.jsx";
 import { api } from "../../lib/api.js";
 import { usePolling } from "../../lib/usePolling.js";
@@ -27,7 +27,7 @@ export default function HistoryPanel({ pollIntervalMs }) {
     setRelativeTime(relative);
     localStorage.setItem("historyWhenFormat", relative ? "relative" : "date");
   };
-  const { data, error, loading, updatedAt, refresh } = usePolling(
+  const { data, error, loading, refresh } = usePolling(
     () => api.history(hours, 200),
     pollIntervalMs,
     [hours]
@@ -67,7 +67,6 @@ export default function HistoryPanel({ pollIntervalMs }) {
           onChange={(e) => setSearch(e.target.value)}
           className="w-full max-w-xs rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm shadow-sm focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500 dark:border-slate-700 dark:bg-slate-900"
         />
-        <PollStatus updatedAt={updatedAt} />
       </div>
 
       {error && <RefreshError error={error} />}

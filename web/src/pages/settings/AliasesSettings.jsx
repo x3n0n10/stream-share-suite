@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, Select, Button, RefreshButton, PollStatus } from "../../components/common.jsx";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, Select, Button, RefreshButton } from "../../components/common.jsx";
 import { IconTag, IconTrash, IconChevronDown } from "../../components/Icons.jsx";
 import { api } from "../../lib/api.js";
 import { usePolling } from "../../lib/usePolling.js";
@@ -57,7 +57,7 @@ export default function AliasesSettings({ pollIntervalMs }) {
   const multiInstance = instances.length > 1;
 
   const [search, setSearch] = useState("");
-  const { data, error, loading, updatedAt, refresh } = usePolling(() => api.aliases(), pollIntervalMs, []);
+  const { data, error, loading, refresh } = usePolling(() => api.aliases(), pollIntervalMs, []);
 
   // Supports the "add alias" shortcut linked from an unaliased viewer chip
   // on Overview (?ip=...) — read once at mount, same as any other deep link.
@@ -240,7 +240,6 @@ export default function AliasesSettings({ pollIntervalMs }) {
           onChange={(e) => setSearch(e.target.value)}
           className="w-full max-w-xs rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm shadow-sm focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500 dark:border-slate-700 dark:bg-slate-900"
         />
-        <PollStatus updatedAt={updatedAt} />
       </div>
 
       {error && (

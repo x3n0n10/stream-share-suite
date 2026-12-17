@@ -3,7 +3,6 @@
     "save": "Guardar",
     "cancel": "Cancelar",
     "failedOn": "Error en {{list}}",
-    "updated": "Actualizado {{when}}",
     "loading": "Cargando…",
     "refresh": "Actualizar",
     "on": "Activado",

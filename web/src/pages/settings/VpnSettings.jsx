@@ -11,7 +11,6 @@ import {
   Badge,
   ConfirmDialog,
   RefreshButton,
-  PollStatus,
   FIELD,
 } from "../../components/common.jsx";
 import { IconRefresh, IconShield, IconGlobe } from "../../components/Icons.jsx";
@@ -24,7 +23,7 @@ import { useJobPolling } from "../../lib/useJobPolling.js";
 export default function VpnSettings({ pollIntervalMs }) {
   const { t } = useTranslation();
   const [pending, setPending] = useState(null); // "start" | "stop" | null
-  const { data, error, loading, updatedAt, refresh, reconnecting, settling, reconnectError, reconnect } = useGluetun(pollIntervalMs);
+  const { data, error, loading, refresh, reconnecting, settling, reconnectError, reconnect } = useGluetun(pollIntervalMs);
   const [actionError, setActionError] = useState(null);
   const [confirmStop, setConfirmStop] = useState(false);
   const [confirmReconnect, setConfirmReconnect] = useState(false);
@@ -57,8 +56,7 @@ export default function VpnSettings({ pollIntervalMs }) {
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <PollStatus updatedAt={updatedAt} />
+      <div className="mb-4 flex flex-wrap items-center justify-end gap-2">
         {error && <RefreshError error={error} />}
         <RefreshButton onClick={refresh} />
       </div>
