@@ -1308,9 +1308,11 @@
     "intro": "Optional. Lets the VPN watchdog reconnect the tunnel when a provider blocks the current exit IP — pick which instances to take into account.",
     "probeTitle": "Probe channel per instance",
     "probeHelp": "In order for the health check to work, you need to specify a channel to probe for each instance. This channel will be synthetically 'viewed' to see if it's accessible. Type a channel name to search and pick a result, or enter a stream ID directly if you already know it.",
-    "streamId": "{{name}} — Stream ID",
     "checkTimes": "Check times (local) — usually twice a day should be enough. Pick times that are usually outside of your own viewing hours, so the health check doesn't interfere with you watching.",
     "checkTimesLabel": "Check times",
     "channel": "{{name}} — Channel"
+  },
+  "probeChannel": {
+    "streamId": "Stream ID"
   }
 }

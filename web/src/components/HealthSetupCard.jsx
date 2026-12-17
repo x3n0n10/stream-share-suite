@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { Card, Button, ErrorNote, FIELD, OnOffToggle } from "./common.jsx";
+import { Card, Button, ErrorNote, OnOffToggle } from "./common.jsx";
 import Sheet from "./Sheet.jsx";
-import ChannelSearchInput from "./ChannelSearchInput.jsx";
+import ProbeChannelField from "./ProbeChannelField.jsx";
 import ListInput from "./ListInput.jsx";
 import { api } from "../lib/api.js";
 import { describeFailures } from "../lib/applyToAll.js";
@@ -190,21 +190,14 @@ function HealthSetupForm({ instances, onDone }) {
                 <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
                   {t("healthNudge.channel", { name: instance.displayName })}
                 </span>
-                <ChannelSearchInput
+                <ProbeChannelField
                   instanceKey={instance.key}
-                  value={channels[instance.key] || ""}
-                  onChange={(value) => setChannels((prev) => ({ ...prev, [instance.key]: value }))}
-                  pickValue={(m) => m.name}
-                  onPick={(m) => setStreamId(instance.key, `${m.id}.ts`)}
-                />
-                <span className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">
-                  {t("healthNudge.streamId", { name: instance.displayName })}
-                </span>
-                <input
-                  className={FIELD}
-                  value={streamIds[instance.key] || ""}
-                  onChange={(e) => setStreamId(instance.key, e.target.value)}
-                  placeholder="12345.ts"
+                  channel={channels[instance.key] || ""}
+                  streamId={streamIds[instance.key] || ""}
+                  onChange={({ channel, streamId }) => {
+                    setChannels((prev) => ({ ...prev, [instance.key]: channel }));
+                    setStreamId(instance.key, streamId);
+                  }}
                 />
               </div>
             ))}

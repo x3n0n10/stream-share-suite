@@ -1331,9 +1331,11 @@
     "intro": "Opcional. Permite que el watchdog de VPN reconecte el túnel cuando un proveedor bloquea la IP de salida actual — elige qué instancias tener en cuenta.",
     "probeTitle": "Canal de prueba por instancia",
     "probeHelp": "Para que la comprobación de estado funcione, debes indicar un canal de prueba para cada instancia. Ese canal se «verá» de forma sintética para comprobar si es accesible. Escribe un nombre de canal para buscar y elegir un resultado, o introduce directamente un ID de stream si ya lo conoces.",
-    "streamId": "{{name}} — ID de stream",
     "checkTimes": "Horas de comprobación (locales) — normalmente basta con dos veces al día. Elige horas que suelan quedar fuera de tus propias horas de visionado, para que la comprobación de estado no interfiera cuando estés viendo algo.",
     "checkTimesLabel": "Horas de comprobación",
     "channel": "{{name}} — Canal"
+  },
+  "probeChannel": {
+    "streamId": "ID de stream"
   }
 }

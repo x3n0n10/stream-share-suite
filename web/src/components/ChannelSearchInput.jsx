@@ -40,6 +40,7 @@ export default function ChannelSearchInput({
   pickValue,
   onPick,
   readOnly,
+  hideCaption,
 }) {
   const { t } = useTranslation();
   const [pickedCaption, setPickedCaption] = useState("");
@@ -110,7 +111,7 @@ export default function ChannelSearchInput({
           </ul>
         )}
       </div>
-      {pickedCaption && (
+      {pickedCaption && !hideCaption && (
         <span className="text-xs text-slate-500 dark:text-slate-400">{t("channelSearch.selected", { caption: pickedCaption })}</span>
       )}
     </div>
