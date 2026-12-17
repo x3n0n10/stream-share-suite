@@ -13,6 +13,7 @@ import { useNavCaps } from "../lib/useNavCaps.js";
 import { useConfig } from "../lib/ConfigContext.jsx";
 import { useActiveStreams } from "../lib/ActiveStreamsContext.jsx";
 import { useUpdates } from "../lib/updates.jsx";
+import { useHealthNudge } from "./HealthSetupCard.jsx";
 
 const ICONS = { home: IconOverview, activity: IconActivity, content: IconContent, settings: IconSettings };
 
@@ -21,12 +22,20 @@ function DestIcon({ item }) {
   const { t } = useTranslation();
   const activeStreams = useActiveStreams();
   const { available } = useUpdates();
+  // The health check nudge takes the Home badge until it is set up or dismissed.
+  const healthNudge = useHealthNudge();
+  const nudge = item.badge === "activeStreams" && healthNudge.instances !== null;
   const Icon = ICONS[item.icon];
   const count = item.badge === "activeStreams" ? activeStreams : 0;
   return (
     <span className="relative shrink-0">
       <Icon className="h-5 w-5" />
-      {count > 0 && (
+      {nudge && (
+        <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold leading-none text-white">
+          !<span className="sr-only"> {t("healthNudge.title")}</span>
+        </span>
+      )}
+      {!nudge && count > 0 && (
         <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent-500 px-1 text-[10px] font-bold leading-none text-white">
           {count > 99 ? "99+" : count}
           <span className="sr-only"> {t("nav.activeStreams")}</span>

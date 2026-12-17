@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { Card, Button, ErrorNote, OnOffToggle } from "./common.jsx";
 import Sheet from "./Sheet.jsx";
 import ChannelSearchInput from "./ChannelSearchInput.jsx";
@@ -13,10 +13,12 @@ import { errorText } from "../lib/serverText.js";
 // be picked from a running instance, which is why this isn't a wizard step.
 const DISMISS_KEY = "healthNudgeDismissed";
 
-export default function HealthSetupCard() {
-  const { t } = useTranslation();
+const HealthNudgeContext = createContext({ instances: null, dismiss: () => {} });
+
+// Decides once, above the routes, whether the nudge shows: the Home card and
+// the sidebar "!" badge both read it, so dismissing hides both at once.
+export function HealthNudgeProvider({ children }) {
   const [instances, setInstances] = useState(null);
-  const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState(() => localStorage.getItem(DISMISS_KEY) === "1");
 
   useEffect(() => {
@@ -31,13 +33,26 @@ export default function HealthSetupCard() {
       .catch(() => {});
   }, [dismissed]);
 
-  function dismiss() {
-    localStorage.setItem(DISMISS_KEY, "1");
-    setDismissed(true);
-    setOpen(false);
-  }
+  const value = useMemo(() => ({
+    instances: dismissed ? null : instances,
+    dismiss: () => {
+      localStorage.setItem(DISMISS_KEY, "1");
+      setDismissed(true);
+    },
+  }), [dismissed, instances]);
+  return <HealthNudgeContext.Provider value={value}>{children}</HealthNudgeContext.Provider>;
+}
 
-  if (dismissed || !instances) return null;
+export function useHealthNudge() {
+  return useContext(HealthNudgeContext);
+}
+
+export default function HealthSetupCard() {
+  const { t } = useTranslation();
+  const { instances, dismiss } = useHealthNudge();
+  const [open, setOpen] = useState(false);
+
+  if (!instances) return null;
 
   return (
     <>

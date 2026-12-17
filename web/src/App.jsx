@@ -7,6 +7,7 @@ import { ConfigProvider } from "./lib/ConfigContext.jsx";
 import { UpdatesProvider } from "./lib/updates.jsx";
 import { ThemeContext, useThemeState } from "./lib/useTheme.js";
 import { ActiveStreamsProvider } from "./lib/ActiveStreamsContext.jsx";
+import { HealthNudgeProvider } from "./components/HealthSetupCard.jsx";
 
 // Four states, and they have to be distinguished: still checking, no admin
 // exists yet, signed out, signed in. Collapsing the first into the third
@@ -108,8 +109,10 @@ function AppInner() {
     <ConfigProvider config={config}>
       <ActiveStreamsProvider pollIntervalMs={pollIntervalMs}>
         <UpdatesProvider>
-          <Beams />
-          <Outlet context={outletContext} />
+          <HealthNudgeProvider>
+            <Beams />
+            <Outlet context={outletContext} />
+          </HealthNudgeProvider>
         </UpdatesProvider>
       </ActiveStreamsProvider>
     </ConfigProvider>
