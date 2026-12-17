@@ -131,7 +131,8 @@
     "port_range_too_small_one": "{{count}} instantie valt buiten het nieuwe bereik en daar zijn niet genoeg vrije plekken ({{free}} beschikbaar) — vergroot het bereik of verwijder eerst instanties.",
     "port_range_too_small_other": "{{count}} instanties vallen buiten het nieuwe bereik en daar zijn niet genoeg vrije plekken ({{free}} beschikbaar) — vergroot het bereik of verwijder eerst instanties.",
     "postgres_wait_timeout": "PostgreSQL op {{describe}} accepteerde binnen {{seconds}} s geen verbindingen: {{message}}",
-    "http_failed": "Verzoek naar {{path}} mislukt: HTTP {{status}}"
+    "http_failed": "Verzoek naar {{path}} mislukt: HTTP {{status}}",
+    "cache_root_invalid": "De cachemap moet een absoluut pad op de Docker-host zijn, zoals /mnt/cache."
   },
   "validation": {
     "required": "{{field}} is vereist.",
@@ -829,15 +830,14 @@
     },
     "features": {
       "intro": "Speciale functies van StreamShare. Hier stel je zaken in als caching en buffering. De map hieronder is waar een instance zijn tijdelijke bestanden bewaart: VOD-cache en catchup-buffers.",
-      "helper": "<i>Hulp</i>: je kunt hier een bovenliggende map op de Docker-host invoeren, die dan wordt gebruikt als bovenliggende map voor de instances hieronder. Alleen instances die nog geen bestandspad hebben ingesteld worden beïnvloed. Submappen worden automatisch toegevoegd.",
-      "pathNote": "Laat de paden hieronder leeg om elke cache in de eigen datamap van de Suite te houden. Caches kunnen tientallen gigabytes groeien, dus we raden een absoluut pad aan op een schijf bedoeld voor caching met zoveel vrije ruimte. Bestaat de map nog niet, dan maakt de Suite hem aan voor de PUID/PGID waaronder de Suite draait. Een bestaande map behoudt zijn eigenaar en moet dus beschrijfbaar zijn voor die gebruiker.",
       "vodCache": "VOD lokaal cachen",
       "catchup": "Live-kanalen bufferen voor catchup",
       "catchupHours": "Uren catchup om te bewaren",
-      "cachePath": "Locatie van tijdelijke bestanden op deze host",
-      "cachePathPlaceholder": "Leeg: de datamap van de Suite",
       "title": "Caching",
-      "use": "Caching instellen"
+      "use": "Caching instellen",
+      "root": "Cachemap op de host",
+      "rootPlaceholder": "bijv. /mnt/cache",
+      "rootHelp": "Elke instantie krijgt hier een eigen submap, vernoemd naar de instantie. Caches kunnen tientallen gigabytes groot worden, dus kies een schijf met genoeg ruimte. Laat leeg om de eigen datamap van de Suite te gebruiken."
     },
     "access": {
       "intro": "Helemaal optioneel. Laat je de instances van buiten je lokale netwerk bereiken. Jij bent verantwoordelijk voor het DNS-/routeringsgedeelte — dit vertelt elke instance alleen wat zijn eigen extern bereikbare adres is.",
@@ -971,7 +971,17 @@
         "typeToConfirm": "Typ <strong>{{name}}</strong> om te bevestigen",
         "confirmDrop": "Verwijderen en database wissen"
       },
-      "passThrough": "pass-through"
+      "passThrough": "pass-through",
+      "cacheRoot": {
+        "title": "Cachemap",
+        "description": "Map op de host waarin de caches van instanties staan, één submap per instantie. Een instantie met een eigen cachelocatie houdt die.",
+        "dialogTitle": "Cachemap wijzigen?",
+        "dialogBody": "Deze instanties gebruiken de huidige map: {{list}}. De Suite verplaatst of verwijdert nooit bestanden op de host.",
+        "switch": "Overzetten naar de nieuwe map",
+        "switchHelp": "Hun caches beginnen leeg in de nieuwe map. Verplaats de oude submappen zelf als je de cache wilt behouden.",
+        "keep": "Laten waar ze staan",
+        "keepHelp": "Elke instantie wordt vastgezet op haar huidige map als eigen cachelocatie. Alleen nieuwe instanties gebruiken de nieuwe map."
+      }
     },
     "plan": {
       "title": "Stackplan",

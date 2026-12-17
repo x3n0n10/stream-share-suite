@@ -14,7 +14,8 @@ import { INSTANCE_SCHEMA } from "../schema/instance.js";
 import { POSTGRES_SCHEMA } from "../schema/postgres.js";
 import { renderEnv } from "../schema/registry.js";
 import { getComponentValues, listComponents, saveComponentValues } from "../store/components.js";
-import { getNumber } from "../store/settings.js";
+import { getNumber, getSetting, setSetting } from "../store/settings.js";
+import { getDatabase } from "../store/db.js";
 import { componentDataDir, ensureDirectory, ownershipString } from "../store/paths.js";
 import { isVpnEnabled } from "./catalog.js";
 import { gluetunContainerName } from "./gluetun.js";
@@ -146,9 +147,54 @@ export function instanceUrl(key, values) {
 const cachingOn = (values) =>
   values.vodCacheEnabled === "true" || values.catchupEnabled === "true" || values.catalogStorage === "disk";
 
-// The operator's own cache path, trimmed, when caching is on and one was typed.
-export function customCachePath(values) {
-  return (cachingOn(values) && String(values.cachePath || "").trim()) || null;
+// Suite-wide host folder that instances without their own cachePath cache under,
+// each in a subfolder named after its key (fixed at creation, so renames never move it).
+export const CACHE_ROOT_SETTING = "cacheRoot";
+
+const normalizeRoot = (root) => String(root || "").trim().replace(/\/+$/, "");
+
+export function cacheRoot() {
+  return normalizeRoot(getSetting(CACHE_ROOT_SETTING, ""));
+}
+
+export function rootCachePath(root, key) {
+  return root ? `${root}/${key}` : null;
+}
+
+// The host cache path when caching is on: the instance's own override, else
+// its folder under the cache root, else null (the Suite's data folder).
+export function customCachePath(values, key) {
+  if (!cachingOn(values)) return null;
+  return String(values.cachePath || "").trim() || rootCachePath(cacheRoot(), key);
+}
+
+// Instances whose cache currently lives under the cache root.
+export function cacheRootUsers() {
+  return listComponents("instance")
+    .map((row) => ({ key: row.key, values: JSON.parse(row.config_json) }))
+    .filter(({ values }) => cachingOn(values) && !String(values.cachePath || "").trim());
+}
+
+// Changing the root never moves files. keepExisting pins each instance that used
+// the old root to its current full path, so only new instances use the new root.
+export function setCacheRoot(next, { keepExisting = false } = {}) {
+  const old = cacheRoot();
+  const root = normalizeRoot(next);
+  if (root === old) return;
+  const db = getDatabase();
+  db.exec("BEGIN");
+  try {
+    if (keepExisting && old) {
+      for (const { key, values } of cacheRootUsers()) {
+        saveComponentValues("instance", { ...values, cachePath: rootCachePath(old, key) }, key);
+      }
+    }
+    setSetting(CACHE_ROOT_SETTING, root);
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
 }
 
 const IMAGE_FIELD = INSTANCE_SCHEMA.fields.find((f) => f.key === "image");
@@ -172,7 +218,7 @@ export async function renderInstanceSpec(values, key) {
   // would be created as root and the instance (running as PUID:PGID) could not
   // write to it.
   const cacheDir = cachingOn(values)
-    ? customCachePath(values) || ensureDirectory(componentDataDir(name), "cache")
+    ? customCachePath(values, key) || ensureDirectory(componentDataDir(name), "cache")
     : null;
 
   const env = {
