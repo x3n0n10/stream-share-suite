@@ -1,5 +1,5 @@
 // scroll: pills in a horizontally scrollable row (for many options) instead of the equal-width pill.
-export default function Segmented({ value, onChange, options, className = "", scroll = false, disabled = false }) {
+export default function Segmented({ value, onChange, options, className = "", scroll = options.length > 4, disabled = false }) {
   const idx = Math.max(0, options.findIndex((o) => o.id === value)); // unknown value = first
   const active = options[idx]?.id;
   return (

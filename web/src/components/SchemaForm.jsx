@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
+import Segmented from "./Segmented.jsx";
 import { useTranslation } from "react-i18next";
 import { fieldText, groupText } from "../lib/schemaKeys.js";
 import { orderOptions } from "../lib/selectOptions.js";
@@ -305,22 +306,13 @@ function renderControl(field, value, onChange, extra, componentKey, draft) {
 
   if (field.type === "select") {
     return (
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {extra}
-        {orderOptions(field.options).map((opt) => (
-          <button
-            key={opt}
-            type="button"
-            onClick={() => onChange(field.key, opt)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-              value === opt
-                ? "bg-accent-600 text-white"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
-            }`}
-          >
-            {field.optionLabels?.[opt] || opt}
-          </button>
-        ))}
+        <Segmented
+          value={value}
+          onChange={(opt) => onChange(field.key, opt)}
+          options={orderOptions(field.options).map((opt) => ({ id: opt, label: field.optionLabels?.[opt] || opt }))}
+        />
       </div>
     );
   }
