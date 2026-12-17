@@ -78,8 +78,13 @@ export default function SchemaForm({
         const basic = visible.filter((f) => !f.advanced);
         const advanced = visible.filter((f) => f.advanced);
         if (visible.length === 0) return null;
+        // A named group of only advanced fields becomes one toggle itself, rather
+        // than a heading over a separate "Advanced" toggle.
+        const allAdvanced = !!groupName && basic.length === 0;
+        const shown = allAdvanced ? advanced : basic;
+        const hidden = allAdvanced ? [] : advanced;
         // A collapsible group starts open only when something in it was filled in before.
-        const collapsible = collapsedGroups?.includes(groupName);
+        const collapsible = allAdvanced || collapsedGroups?.includes(groupName);
         const Wrapper = collapsible ? "details" : "div";
         const heading = (
           <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -98,7 +103,7 @@ export default function SchemaForm({
                 {heading}
               </summary> : heading)}
             <div className="grid gap-3 sm:grid-cols-2">
-              {basic.map((field) => (
+              {shown.map((field) => (
                 <Fragment key={field.key}>
                   {beforeField?.[field.key]}
                   <FieldInput
@@ -118,13 +123,13 @@ export default function SchemaForm({
                 </Fragment>
               ))}
             </div>
-            {advanced.length > 0 && (
+            {hidden.length > 0 && (
               <details className="group">
                 <summary className="cursor-pointer text-xs font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
                   {t("schemaForm.advanced")}
                 </summary>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  {advanced.map((field) => (
+                  {hidden.map((field) => (
                     <FieldInput
                       key={field.key}
                       kind={kind}
