@@ -96,6 +96,7 @@ export default function StepVpn({ onNext, onBack }) {
                 kind="gluetun"
                 fields={fields}
                 onSave={saveGluetun}
+                collapsedGroups={["Server selection"]}
                 saving={saving}
                 error={error}
                 submitLabel={t("common.continue")}
