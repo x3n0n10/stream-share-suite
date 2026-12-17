@@ -83,7 +83,8 @@ export default function SchemaForm({
         const allAdvanced = !!groupName && basic.length === 0;
         const shown = allAdvanced ? advanced : basic;
         const hidden = allAdvanced ? [] : advanced;
-        // A collapsible group starts open only when something in it was filled in before.
+        // An all-advanced group always starts closed; a group the caller asked to
+        // collapse starts open only when something in it was filled in before.
         const collapsible = allAdvanced || collapsedGroups?.includes(groupName);
         const Wrapper = collapsible ? "details" : "div";
         const heading = (
@@ -96,7 +97,7 @@ export default function SchemaForm({
           <Wrapper
             key={groupName || "_"}
             className={`flex flex-col gap-3 ${collapsible ? "group" : ""}`}
-            open={collapsible ? groupFieldList.some(hasStoredValue) : undefined}
+            open={collapsible ? !allAdvanced && groupFieldList.some(hasStoredValue) : undefined}
           >
             {groupName && (collapsible ? <summary className="flex cursor-pointer list-none items-center gap-1.5 text-slate-500 dark:text-slate-400">
                 <span className="text-[10px] transition-transform group-open:rotate-90">▶</span>
