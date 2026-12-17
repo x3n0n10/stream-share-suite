@@ -13,6 +13,7 @@ import {
   RefreshButton,
   PollStatus,
   FIELD,
+  OnOffToggle,
 } from "../../components/common.jsx";
 import { IconRefresh, IconShield, IconGlobe } from "../../components/Icons.jsx";
 import { api } from "../../lib/api.js";
@@ -280,15 +281,9 @@ function WatchdogCard() {
             {t("vpn.watchdog.description")}
           </p>
         </div>
-        <label className="flex shrink-0 items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-          <input
-            type="checkbox"
-            checked={draft.enabled}
-            onChange={(e) => setDraft({ ...draft, enabled: e.target.checked })}
-            className="h-4 w-4 rounded border-slate-300 text-accent-600 focus:ring-accent-500"
-          />
-          {draft.enabled ? t("common.on") : t("common.off")}
-        </label>
+        <div className="shrink-0">
+          <OnOffToggle value={draft.enabled} onChange={(enabled) => setDraft({ ...draft, enabled })} />
+        </div>
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import Segmented from "../../components/Segmented.jsx";
 import { Link } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 import {
@@ -118,22 +119,14 @@ export default function SharedLinks({ pollIntervalMs }) {
       </p>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-2">
-          {instances.length > 1 &&
-            instances.map((i) => (
-              <button
-                key={i.id}
-                type="button"
-                onClick={() => setSelectedId(i.id)}
-                className={`rounded-full px-3 py-1 text-sm font-medium ${
-                  i.id === instanceId
-                    ? "bg-accent-600 text-white"
-                    : "border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-                }`}
-              >
-                {i.name}
-              </button>
-            ))}
+        <div>
+          {instances.length > 1 && (
+            <Segmented
+              value={instanceId}
+              onChange={setSelectedId}
+              options={instances.map((i) => ({ id: i.id, label: i.name }))}
+            />
+          )}
         </div>
         {!unsupported && instance && <Button onClick={() => setDialogOpen(true)}>{t("shareLinks.newLink")}</Button>}
       </div>

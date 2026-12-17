@@ -133,7 +133,8 @@
     "port_range_too_small_many": "{{count}} instances sont en dehors de la nouvelle plage et il n'y a pas assez d'emplacements libres ({{free}} disponibles) — élargissez la plage ou supprimez d'abord des instances.",
     "port_range_too_small_other": "{{count}} instances sont en dehors de la nouvelle plage et il n'y a pas assez d'emplacements libres ({{free}} disponibles) — élargissez la plage ou supprimez d'abord des instances.",
     "postgres_wait_timeout": "PostgreSQL à {{describe}} n'a pas accepté de connexions en {{seconds}} s : {{message}}",
-    "http_failed": "La requête vers {{path}} a échoué : HTTP {{status}}"
+    "http_failed": "La requête vers {{path}} a échoué : HTTP {{status}}",
+    "cache_root_invalid": "Le dossier de cache doit être un chemin absolu sur l'hôte Docker, comme /mnt/cache."
   },
   "validation": {
     "required": "{{field}} est requis.",
@@ -838,16 +839,18 @@
       "gluetunHelp": "Le tunnel par lequel passera le trafic de chaque instance."
     },
     "features": {
-      "intro": "Fonctions spéciales proposées par StreamShare. Vous pouvez ici régler des éléments comme le cache et la mise en tampon. Le dossier ci-dessous est l'endroit où une instance conserve ses fichiers temporaires : cache VOD et tampons catchup.",
-      "helper": "<i>Astuce</i> : vous pouvez saisir ici un dossier parent sur l'hôte Docker, qui servira de dossier parent pour les instances ci-dessous. Seules les instances qui n'ont pas encore de chemin de fichiers défini sont concernées. Les sous-dossiers seront ajoutés automatiquement.",
-      "pathNote": "Laissez les chemins ci-dessous vides pour garder chaque cache dans le dossier de données de la Suite. Les caches peuvent atteindre des dizaines de gigaoctets ; nous recommandons donc un chemin absolu sur un disque prévu pour le cache, avec autant d'espace libre. Si le dossier n'existe pas encore, la Suite le crée pour le PUID/PGID sous lequel la Suite s'exécute. Un dossier existant garde son propriétaire ; il doit donc être accessible en écriture pour cet utilisateur.",
-      "vodCache": "Mettre la VOD en cache localement",
+      "intro": "Fonctions spéciales proposées par StreamShare, comme le cache et la mise en tampon. Le dossier ci-dessous est l'endroit où une instance conserve ses fichiers temporaires : films et séries en cache, et tampons des chaînes en direct.",
+      "vodCache": "Mettre les films et séries en cache localement (VOD)",
       "catchup": "Mettre en tampon les chaînes en direct pour le catchup",
-      "catchupHours": "Heures de catchup à conserver",
-      "cachePath": "Emplacement des fichiers temporaires sur cet hôte",
-      "cachePathPlaceholder": "Vide : le dossier de données de la Suite",
       "title": "Mise en cache",
-      "use": "Configurer la mise en cache"
+      "use": "Configurer la mise en cache",
+      "root": "Dossier de cache sur l'hôte",
+      "rootPlaceholder": "ex. /mnt/cache",
+      "rootHelp": "Chaque instance y reçoit son propre sous-dossier, à son nom. Les caches peuvent atteindre des dizaines de gigaoctets : choisissez un disque avec assez de place. Laissez vide pour utiliser le dossier de données de la Suite.",
+      "catalog": "Catalogue du fournisseur",
+      "catalogHelp": "Chaque instance conserve la liste des chaînes, films et séries de son fournisseur. La mémoire est la plus rapide, mais un très grand catalogue peut occuper plus de 700 Mo de RAM. Le disque n'utilise qu'environ 90 Mo de RAM et range la liste dans le dossier de cache, avec des recherches un peu plus lentes. Choisissez Disque si votre hôte Docker manque de RAM.",
+      "memory": "Mémoire",
+      "disk": "Disque"
     },
     "access": {
       "intro": "Entièrement facultatif. Permet d'atteindre les instances depuis l'extérieur de votre réseau local. La partie DNS/routage est de votre ressort — ceci indique simplement à chaque instance quelle est sa propre adresse joignable de l'extérieur.",
@@ -982,7 +985,17 @@
         "typeToConfirm": "Saisissez <strong>{{name}}</strong> pour confirmer",
         "confirmDrop": "Supprimer et effacer la base de données"
       },
-      "passThrough": "pass-through"
+      "passThrough": "pass-through",
+      "cacheRoot": {
+        "title": "Dossier de cache",
+        "description": "Dossier de l'hôte qui contient les caches des instances, un sous-dossier par instance. Une instance avec son propre emplacement de cache le conserve.",
+        "dialogTitle": "Changer le dossier de cache ?",
+        "dialogBody": "Ces instances utilisent le dossier actuel : {{list}}. La Suite ne déplace ni ne supprime jamais de fichiers sur l'hôte.",
+        "switch": "Les passer au nouveau dossier",
+        "switchHelp": "Leurs caches repartent à vide dans le nouveau dossier. Déplacez vous-même les anciens sous-dossiers pour garder le contenu.",
+        "keep": "Les laisser où elles sont",
+        "keepHelp": "Chacune est fixée à son dossier actuel comme emplacement propre. Seules les nouvelles instances utilisent le nouveau dossier."
+      }
     },
     "plan": {
       "title": "Plan de la stack",

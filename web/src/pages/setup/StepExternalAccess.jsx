@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Segmented from "../../components/Segmented.jsx";
 import { Card, Button, ErrorNote, FIELD, OnOffToggle } from "../../components/common.jsx";
 import { api } from "../../lib/api.js";
 import { describeFailures } from "../../lib/applyToAll.js";
@@ -179,22 +180,12 @@ export default function StepExternalAccess({ instances, onNext, onBack }) {
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="flex flex-col gap-1.5">
                   <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{fieldText(t, "caddy", "tlsMode", "label")}</span>
-                  <div className="flex flex-wrap gap-2">
-                    {["internal", "acme"].map((mode) => (
-                      <button
-                        key={mode}
-                        type="button"
-                        onClick={() => patchCaddy({ tlsMode: mode })}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-                          caddyDraft.tlsMode === mode
-                            ? "bg-accent-600 text-white"
-                            : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
-                        }`}
-                      >
-                        {fieldText(t, "caddy", "tlsMode", `options.${mode}`)}
-                      </button>
-                    ))}
-                  </div>
+                  <Segmented
+                    className="self-start"
+                    value={caddyDraft.tlsMode}
+                    onChange={(tlsMode) => patchCaddy({ tlsMode })}
+                    options={["internal", "acme"].map((mode) => ({ id: mode, label: fieldText(t, "caddy", "tlsMode", `options.${mode}`) }))}
+                  />
                 </label>
                 {caddyDraft.tlsMode === "acme" && (
                   <label className="flex flex-col gap-1.5">

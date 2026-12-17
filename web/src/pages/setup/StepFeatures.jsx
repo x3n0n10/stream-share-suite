@@ -2,16 +2,16 @@ import { useEffect, useState } from "react";
 import { Card, Button, ErrorNote, FIELD, OnOffToggle } from "../../components/common.jsx";
 import { api } from "../../lib/api.js";
 import { describeFailures } from "../../lib/applyToAll.js";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
+import Segmented from "../../components/Segmented.jsx";
+import { errorText } from "../../lib/serverText.js";
 
 export default function StepFeatures({ instances, onNext, onBack }) {
   const { t } = useTranslation();
   const [byKey, setByKey] = useState(null); // null until seeded
   const [wanted, setWanted] = useState(false); // the yes/no question; off by default
-  const [parentPath, setParentPath] = useState("");
-  // key -> the last value auto-suggested for it, so typing a new parent path
-  // knows whether to re-suggest (untouched) or leave a hand-edited path alone.
-  const [suggestedFor, setSuggestedFor] = useState({});
+  const [root, setRoot] = useState("");
+  const [savedRoot, setSavedRoot] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
 
@@ -23,13 +23,16 @@ export default function StepFeatures({ instances, onNext, onBack }) {
         seeded[instances[idx].key] = {
           vodCacheEnabled: values.vodCacheEnabled === "true",
           catchupEnabled: values.catchupEnabled === "true",
-          catchupDurationHours: values.catchupDurationHours || "4",
-          cachePath: values.cachePath || "",
+          catalogStorage: values.catalogStorage || "memory",
         };
       });
       setByKey(seeded);
       setWanted(Object.values(seeded).some((v) => v.vodCacheEnabled || v.catchupEnabled));
     });
+    api.stackSettings().then((st) => {
+      setRoot(st.cacheRoot || "");
+      setSavedRoot(st.cacheRoot || "");
+    }, () => {});
     // Runs once, when this step is first shown — the instance list doesn't
     // change while this step is on screen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -39,42 +42,32 @@ export default function StepFeatures({ instances, onNext, onBack }) {
     setByKey((prev) => ({ ...prev, [key]: { ...prev[key], ...fields } }));
   }
 
-  function updateParentPath(value) {
-    setParentPath(value);
-    const trimmedRoot = value.replace(/\/+$/, "");
-    const suggestions = Object.fromEntries(
-      instances.map((i) => [i.key, value ? `${trimmedRoot}/${i.key}` : ""])
-    );
-
-    setByKey((prev) => {
-      const next = { ...prev };
-      for (const instance of instances) {
-        const current = prev[instance.key];
-        // Only overwrite a path that's still blank or still exactly the
-        // previous suggestion — an existing or hand-typed path is left alone.
-        if (!current.cachePath || current.cachePath === suggestedFor[instance.key]) {
-          next[instance.key] = { ...current, cachePath: suggestions[instance.key] };
-        }
-      }
-      return next;
-    });
-    setSuggestedFor(suggestions);
-  }
+  // A disk catalogue lives in the cache folder too, so the folder is needed then.
+  const anyDisk = byKey !== null && Object.values(byKey).some((v) => v.catalogStorage === "disk");
+  const needsRoot = wanted || anyDisk;
 
   async function submit() {
     setSaving(true);
     setError(null);
     try {
+      // Instances already caching under the old folder stay there; moving them
+      // is a deliberate choice made in Settings, never a side effect here.
+      if (needsRoot && root.trim() !== savedRoot) {
+        try {
+          await api.saveStackSettings({ cacheRoot: root, keepExisting: true });
+        } catch (err) {
+          setError(errorText(err, t));
+          return;
+        }
+      }
       const results = await Promise.allSettled(
         instances.map((i) => {
           // Answering "no" switches caching off everywhere.
           const values = wanted ? byKey[i.key] : { ...byKey[i.key], vodCacheEnabled: false, catchupEnabled: false };
-          const cachingOn = values.vodCacheEnabled || values.catchupEnabled;
           return api.updateStackInstance(i.key, {
             vodCacheEnabled: values.vodCacheEnabled ? "true" : "false",
             catchupEnabled: values.catchupEnabled ? "true" : "false",
-            ...(values.catchupEnabled ? { catchupDurationHours: values.catchupDurationHours } : {}),
-            ...(cachingOn ? { cachePath: values.cachePath.trim() } : {}),
+            catalogStorage: values.catalogStorage,
           });
         })
       );
@@ -116,24 +109,9 @@ export default function StepFeatures({ instances, onNext, onBack }) {
 
       {wanted && (
       <div className="wizard-rise mt-5 border-t border-slate-200 pt-5 dark:border-slate-800">
-      <label className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-          <Trans i18nKey="setup.features.helper" components={{ i: <span className="italic" /> }} />
-        </span>
-        <input
-          className={FIELD}
-          value={parentPath}
-          onChange={(e) => updateParentPath(e.target.value)}
-        />
-        <span className="text-[11px] text-slate-400 dark:text-slate-500">
-          {t("setup.features.pathNote")}
-        </span>
-      </label>
-
-      <div className="mt-5 flex flex-col gap-5">
+      <div className="flex flex-col gap-5">
         {instances.map((instance) => {
           const values = byKey[instance.key];
-          const cachingOn = values.vodCacheEnabled || values.catchupEnabled;
           return (
             <div
               key={instance.key}
@@ -157,39 +135,47 @@ export default function StepFeatures({ instances, onNext, onBack }) {
                     onChange={(catchupEnabled) => patch(instance.key, { catchupEnabled })}
                   />
                 </div>
-                {values.catchupEnabled && (
-                  <label className="ml-6 flex flex-col gap-1.5">
-                    <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                      {t("setup.features.catchupHours")}
-                    </span>
-                    <input
-                      type="number"
-                      min="1"
-                      className={`${FIELD} w-32`}
-                      value={values.catchupDurationHours}
-                      onChange={(e) => patch(instance.key, { catchupDurationHours: e.target.value })}
-                    />
-                  </label>
-                )}
               </div>
 
-              {cachingOn && (
-                <label className="mt-3 flex flex-col gap-1.5">
-                  <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                    {t("setup.features.cachePath")}
-                  </span>
-                  <input
-                    className={FIELD}
-                    placeholder={t("setup.features.cachePathPlaceholder")}
-                    value={values.cachePath}
-                    onChange={(e) => patch(instance.key, { cachePath: e.target.value })}
-                  />
-                </label>
-              )}
             </div>
           );
         })}
       </div>
+      </div>
+      )}
+
+      <div className="mt-5 border-t border-slate-200 pt-5 dark:border-slate-800">
+        <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{t("setup.features.catalog")}</h3>
+        <p className="mt-1 max-w-prose text-xs text-slate-500 dark:text-slate-400">{t("setup.features.catalogHelp")}</p>
+        <div className="mt-3 flex flex-col gap-2">
+          {instances.map((instance) => (
+            <div key={instance.key} className="flex items-center justify-between gap-3">
+              <span className="text-sm text-slate-700 dark:text-slate-300">{instance.displayName}</span>
+              <Segmented
+                value={byKey[instance.key].catalogStorage}
+                onChange={(catalogStorage) => patch(instance.key, { catalogStorage })}
+                options={[
+                  { id: "memory", label: t("setup.features.memory") },
+                  { id: "disk", label: t("setup.features.disk") },
+                ]}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {needsRoot && (
+      <div className="wizard-rise mt-5 border-t border-slate-200 pt-5 dark:border-slate-800">
+      <label className="flex flex-col gap-1.5">
+        <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{t("setup.features.root")}</span>
+        <input
+          className={FIELD}
+          value={root}
+          placeholder={t("setup.features.rootPlaceholder")}
+          onChange={(e) => setRoot(e.target.value)}
+        />
+        <span className="text-[11px] text-slate-400 dark:text-slate-500">{t("setup.features.rootHelp")}</span>
+      </label>
       </div>
       )}
 
