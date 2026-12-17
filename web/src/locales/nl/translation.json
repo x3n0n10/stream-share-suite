@@ -1282,5 +1282,17 @@
     "vodFailed": "Zoeken naar films en series mislukt.",
     "specials": "Specials",
     "season": "Seizoen {{count}}"
+  },
+  "healthNudge": {
+    "title": "Stel de gezondheidscontrole in",
+    "body": "Je stack draait. Laat de VPN-watchdog de tunnel opnieuw verbinden wanneer een provider je uitgangs-IP blokkeert.",
+    "action": "Instellen",
+    "dismiss": "Niet nu",
+    "intro": "Optioneel. Laat de VPN-watchdog de tunnel opnieuw verbinden wanneer een provider het huidige uitgangs-IP blokkeert — kies welke instances meetellen.",
+    "probeTitle": "Testkanaal per instance",
+    "probeHelp": "Om de gezondheidscontrole te laten werken, moet je voor elke instance een testkanaal opgeven. Dit kanaal wordt synthetisch \"bekeken\" om te zien of het bereikbaar is. Typ een kanaalnaam om te zoeken en kies een resultaat, of voer direct een stream-ID in als je die al weet.",
+    "streamId": "{{name}} — Stream-ID",
+    "checkTimes": "Controletijden (lokaal) — meestal is twee keer per dag genoeg. Kies tijden die meestal buiten je eigen kijkuren vallen, zodat de gezondheidscontrole je kijken niet verstoort.",
+    "checkTimesLabel": "Controletijden"
   }
 }

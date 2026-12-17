@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Shell from "../components/Shell.jsx";
 import InstancesSheet from "./home/InstancesSheet.jsx";
+import HealthSetupCard from "../components/HealthSetupCard.jsx";
 import AliasLink from "../components/AliasLink.jsx";
 import { useDesktop } from "../lib/useDesktop.js";
 import { useConfig } from "../lib/ConfigContext.jsx";
@@ -182,6 +183,7 @@ export default function Home({ pollIntervalMs }) {
         <PageSkeleton />
       ) : (
         <div className="flex flex-col gap-6">
+          <HealthSetupCard />
           {available && (
             <Card className="flex items-center justify-between gap-3 p-4">
               <span className="text-sm font-medium">{t("versions.updateAvailable")}</span>

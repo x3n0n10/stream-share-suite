@@ -1305,5 +1305,17 @@
     "specials": "Spéciaux",
     "season": "Saison {{count}}",
     "seasons_many": "{{count}} saisons"
+  },
+  "healthNudge": {
+    "title": "Configurer le contrôle de santé",
+    "body": "Votre stack tourne. Laissez le watchdog VPN reconnecter le tunnel lorsqu'un fournisseur bloque votre IP de sortie.",
+    "action": "Configurer",
+    "dismiss": "Pas maintenant",
+    "intro": "Facultatif. Permet au watchdog VPN de reconnecter le tunnel lorsqu'un fournisseur bloque l'IP de sortie actuelle — choisissez les instances à prendre en compte.",
+    "probeTitle": "Chaîne de test par instance",
+    "probeHelp": "Pour que le contrôle de santé fonctionne, vous devez indiquer une chaîne de test pour chaque instance. Cette chaîne sera « regardée » de façon synthétique pour vérifier qu'elle est accessible. Saisissez un nom de chaîne pour chercher et choisir un résultat, ou entrez directement un ID de flux si vous le connaissez déjà.",
+    "streamId": "{{name}} — ID du flux",
+    "checkTimes": "Heures de vérification (locales) — deux fois par jour suffisent en général. Choisissez des heures qui tombent habituellement en dehors de vos propres heures de visionnage, pour que le contrôle de santé ne gêne pas votre lecture.",
+    "checkTimesLabel": "Heures de vérification"
   }
 }
