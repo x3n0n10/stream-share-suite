@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import HoursSelect from "../../components/HoursSelect.jsx";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus, Toolbar } from "../../components/common.jsx";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, Toolbar } from "../../components/common.jsx";
 import { api } from "../../lib/api.js";
 import { usePolling } from "../../lib/usePolling.js";
 import { streamTypeText } from "../../lib/format.js";
@@ -32,7 +32,7 @@ export default function LeaderboardPanel({ pollIntervalMs }) {
   const { t } = useTranslation();
   const { formatDuration, formatNumber } = useFormat();
   const [hours, setHours] = useState(24);
-  const { data, error, loading, updatedAt, refresh } = usePolling(
+  const { data, error, loading, refresh } = usePolling(
     () => api.leaderboard(hours),
     pollIntervalMs,
     [hours]
@@ -50,7 +50,7 @@ export default function LeaderboardPanel({ pollIntervalMs }) {
         <RefreshButton onClick={refresh} />
       </Toolbar>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <PollStatus updatedAt={updatedAt}>{t("leaderboard.summed")}</PollStatus>
+        <p className="text-xs text-[var(--smuted)]">{t("leaderboard.summed")}</p>
         {error && <RefreshError error={error} />}
       </div>
 

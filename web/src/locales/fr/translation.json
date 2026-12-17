@@ -1098,7 +1098,7 @@
     "emptyHint": "Essayez une plage de temps plus large, ou revenez quand quelqu'un commencera à regarder."
   },
   "leaderboard": {
-    "summed": " · cumulé sur toutes les instances",
+    "summed": "Cumulé sur toutes les instances",
     "topTitles": "Titres les plus regardés",
     "topViewers": "Spectateurs les plus assidus",
     "noData": "Pas encore de données de visionnage",

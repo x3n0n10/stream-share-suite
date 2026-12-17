@@ -1079,7 +1079,7 @@
     "emptyHint": "Probeer een ruimer tijdbereik, of kom terug zodra iemand begint te kijken."
   },
   "leaderboard": {
-    "summed": " · opgeteld over alle instances",
+    "summed": "Opgeteld over alle instances",
     "topTitles": "Toptitels",
     "topViewers": "Topkijkers",
     "noData": "Nog geen kijkgegevens",

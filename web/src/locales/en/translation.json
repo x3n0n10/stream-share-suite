@@ -1079,7 +1079,7 @@
     "emptyHint": "Try a wider time range, or check back once someone starts watching."
   },
   "leaderboard": {
-    "summed": " · summed across all instances",
+    "summed": "Summed across all instances",
     "topTitles": "Top titles",
     "topViewers": "Top viewers",
     "noData": "No watch data yet",
