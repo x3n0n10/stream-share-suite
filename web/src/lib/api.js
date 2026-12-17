@@ -157,8 +157,8 @@ export const api = {
   vodDownload: (instanceId, streamId, title, type) =>
     post(`/api/instances/${instanceId}/vod/download`, { streamId, title, type }),
   shares: (instanceId) => get(`/api/instances/${instanceId}/shares`),
-  createShare: (instanceId, { guest, streamId, startsAt, endsAt }) =>
-    post(`/api/instances/${instanceId}/shares`, { guest, streamId, startsAt, endsAt }),
+  createShare: (instanceId, { guest, kind, vodType, seriesId, streamId, startsAt, endsAt }) =>
+    post(`/api/instances/${instanceId}/shares`, { guest, kind, vodType, seriesId, streamId, startsAt, endsAt }),
   revokeShare: (instanceId, token) =>
     del(`/api/instances/${instanceId}/shares/${encodeURIComponent(token)}`),
   shareChannels: (instanceId, q) => get(`/api/instances/${instanceId}/shares/channels`, { q }),

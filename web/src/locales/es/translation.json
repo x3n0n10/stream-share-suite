@@ -1127,7 +1127,6 @@
     "emptyHint": "Los usuarios aparecen aquí en cuanto se conectan a una instancia de stream-share."
   },
   "vod": {
-    "copyUrl": "Copiar URL",
     "download": "Descargar",
     "noResults": "Sin resultados para «{{query}}»",
     "noResultsHint": "Prueba con otro título u otra ortografía.",
@@ -1245,14 +1244,13 @@
     }
   },
   "shareLinks": {
-    "vodHint": "¿Necesitas un enlace de película o episodio? Usa <link>Buscar VOD</link>.",
+    "vodHint": "Para compartir una película o un episodio, usa Compartir en la <link>búsqueda</link>.",
     "newLink": "+ Nuevo enlace",
     "noPublicUrl": "La Suite no conoce la dirección pública de esta instancia, así que no puede crear enlaces copiables. Define la URL base pública en la instancia (página Stack) para activar Copiar.",
     "unsupported": "Esta instancia no admite enlaces para compartir",
     "unsupportedHint": "Actualízala a una imagen más reciente y recarga.",
     "empty": "Aún no hay enlaces para compartir",
     "emptyHint": "Crea uno para que un invitado vea un canal durante un rato.",
-    "channel": "Canal",
     "for": "Para",
     "window": "Intervalo",
     "state": "Estado",
@@ -1272,7 +1270,7 @@
     "windowProblem": {
       "pick": "Elige una hora de inicio y una de fin.",
       "order": "El fin debe ser posterior al inicio.",
-      "tooLong": "Un enlace para compartir puede durar como máximo 24 horas.",
+      "tooLong": "Un enlace para compartir puede durar como máximo 30 días.",
       "over": "El intervalo ya ha terminado."
     },
     "dialog": {
@@ -1290,9 +1288,24 @@
       "guestPlaceholder": "p. ej. Tío Berto",
       "from": "Desde",
       "until": "Hasta",
-      "limits": "Máximo permitido: 24 horas. Hasta 3 dispositivos pueden usar un enlace a la vez.",
-      "create": "Crear enlace"
-    }
+      "limits": "Máximo permitido: 30 días. Hasta 3 dispositivos pueden usar un enlace a la vez.",
+      "create": "Crear enlace",
+      "directLink": "Enlace directo",
+      "directHint": "se reproduce en un navegador o reproductor",
+      "lasts": "Duración",
+      "quick": {
+        "hour": "1 hora",
+        "day": "1 día",
+        "week": "1 semana"
+      }
+    },
+    "item": "Título",
+    "type": {
+      "live": "En directo",
+      "movie": "Película",
+      "episode": "Episodio"
+    },
+    "vod": "Enlace directo"
   },
   "home": {
     "review": "Revisar",

@@ -1106,7 +1106,6 @@
     "emptyHint": "Gebruikers verschijnen hier zodra ze verbinding maken met een stream-share-instance."
   },
   "vod": {
-    "copyUrl": "URL kopiëren",
     "download": "Downloaden",
     "noResults": "Geen resultaten voor \"{{query}}\"",
     "noResultsHint": "Probeer een andere titel of spelling.",
@@ -1223,14 +1222,13 @@
     }
   },
   "shareLinks": {
-    "vodHint": "Een film- of afleveringslink nodig? Gebruik <link>VOD zoeken</link>.",
+    "vodHint": "Wil je een film of aflevering delen? Gebruik Delen bij het resultaat in <link>zoeken</link>.",
     "newLink": "+ Nieuwe link",
     "noPublicUrl": "De Suite kent het publieke adres van deze instance niet en kan dus geen kopieerbare links maken. Stel de publieke basis-URL in op de instance (Stack-pagina) om Kopiëren in te schakelen.",
     "unsupported": "Deze instance ondersteunt geen deellinks",
     "unsupportedHint": "Werk hem bij naar een nieuwere image en laad opnieuw.",
     "empty": "Nog geen deellinks",
     "emptyHint": "Maak er een voor een gast om een tijdje naar een kanaal te kijken.",
-    "channel": "Kanaal",
     "for": "Voor",
     "window": "Venster",
     "state": "Status",
@@ -1250,7 +1248,7 @@
     "windowProblem": {
       "pick": "Kies een begin- en eindtijd.",
       "order": "Het einde moet na het begin liggen.",
-      "tooLong": "Een deellink mag maximaal 24 uur duren.",
+      "tooLong": "Een deellink mag maximaal 30 dagen duren.",
       "over": "Het venster is al voorbij."
     },
     "dialog": {
@@ -1268,9 +1266,24 @@
       "guestPlaceholder": "bijv. Oom Bert",
       "from": "Van",
       "until": "Tot",
-      "limits": "Maximaal toegestaan: 24 uur. Maximaal 3 apparaten kunnen tegelijk één link gebruiken.",
-      "create": "Link aanmaken"
-    }
+      "limits": "Maximaal toegestaan: 30 dagen. Maximaal 3 apparaten kunnen tegelijk één link gebruiken.",
+      "create": "Link aanmaken",
+      "directLink": "Directe link",
+      "directHint": "speelt af in een browser of speler",
+      "lasts": "Duur",
+      "quick": {
+        "hour": "1 uur",
+        "day": "1 dag",
+        "week": "1 week"
+      }
+    },
+    "item": "Titel",
+    "type": {
+      "live": "Live",
+      "movie": "Film",
+      "episode": "Aflevering"
+    },
+    "vod": "Directe link"
   },
   "home": {
     "review": "Bekijken",

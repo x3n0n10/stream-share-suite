@@ -154,18 +154,20 @@ export async function createVODDownload(instance, { username, streamId, title, t
   });
 }
 
-// Live share links: a channel link that only works inside a time window.
+// Share links: a channel, movie or episode link that only works inside a time window.
 // `username` is the creator label; the instance lists every creator's links
 // when it is not given.
 export async function listShares(instance, { timeoutMs }) {
   return callInstance(instance, "/shares", { timeoutMs });
 }
 
-export async function createShare(instance, { username, guest, streamId, startsAt, endsAt }, { timeoutMs }) {
+// kind "vod" shares a movie (vodType "movie") or an episode (vodType "series",
+// naming its seriesId); the instance looks up the title itself.
+export async function createShare(instance, { username, guest, kind, vodType, seriesId, streamId, startsAt, endsAt }, { timeoutMs }) {
   return callInstance(instance, "/shares", {
     timeoutMs,
     method: "POST",
-    body: { username, guest, stream_id: streamId, starts_at: startsAt, ends_at: endsAt },
+    body: { username, guest, kind, vod_type: vodType, series_id: seriesId, stream_id: streamId, starts_at: startsAt, ends_at: endsAt },
   });
 }
 

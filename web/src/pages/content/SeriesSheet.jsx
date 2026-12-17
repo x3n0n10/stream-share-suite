@@ -11,9 +11,9 @@ import VodActions, { resultKey, useVodActions } from "./VodActions.jsx";
 const MAX_SEGMENTS = 4;
 
 // Keyed by series by the caller, so the season and per-episode state reset per series.
-function Body({ series }) {
+function Body({ series, onShare }) {
   const { t } = useTranslation();
-  const { rowState, download, copyUrl } = useVodActions();
+  const { rowState, download } = useVodActions();
   const [season, setSeason] = useState(series.seasons[0]?.season);
   const current = series.seasons.find((s) => s.season === season);
   const options = series.seasons.map((s) => ({
@@ -39,7 +39,7 @@ function Body({ series }) {
                 </p>
                 {present(ep.Size) && <p className="text-xs text-slate-400">{ep.Size}</p>}
               </div>
-              <VodActions result={ep} state={state} onDownload={download} onCopy={copyUrl} />
+              <VodActions result={ep} state={state} onDownload={download} onShare={onShare} />
               {state.error && <div className="w-full"><ErrorNote message={errorText(state.error, t)} /></div>}
             </div>
           );
@@ -49,10 +49,10 @@ function Body({ series }) {
   );
 }
 
-export default function SeriesSheet({ series, open, onClose }) {
+export default function SeriesSheet({ series, open, onClose, onShare }) {
   return (
     <Sheet open={open} onClose={onClose} title={series.seriesTitle}>
-      <Body key={series.key} series={series} />
+      <Body key={series.key} series={series} onShare={onShare} />
     </Sheet>
   );
 }

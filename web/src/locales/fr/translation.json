@@ -1127,7 +1127,6 @@
     "emptyHint": "Les utilisateurs apparaissent ici dès qu'ils se connectent à une instance stream-share."
   },
   "vod": {
-    "copyUrl": "Copier l'URL",
     "download": "Télécharger",
     "noResults": "Aucun résultat pour « {{query}} »",
     "noResultsHint": "Essayez un autre titre ou une autre orthographe.",
@@ -1245,14 +1244,13 @@
     }
   },
   "shareLinks": {
-    "vodHint": "Besoin d'un lien de film ou d'épisode ? Utilisez la <link>recherche VOD</link>.",
+    "vodHint": "Pour partager un film ou un épisode, utilisez Partager dans la <link>recherche</link>.",
     "newLink": "+ Nouveau lien",
     "noPublicUrl": "La Suite ne connaît pas l'adresse publique de cette instance et ne peut donc pas construire de liens copiables. Définissez l'URL de base publique sur l'instance (page Stack) pour activer Copier.",
     "unsupported": "Cette instance ne prend pas en charge les liens de partage",
     "unsupportedHint": "Mettez-la à jour avec une image plus récente et rechargez.",
     "empty": "Aucun lien de partage pour l'instant",
     "emptyHint": "Créez-en un pour qu'un invité regarde une chaîne pendant un moment.",
-    "channel": "Chaîne",
     "for": "Pour",
     "window": "Plage",
     "state": "État",
@@ -1272,7 +1270,7 @@
     "windowProblem": {
       "pick": "Choisissez une heure de début et une heure de fin.",
       "order": "La fin doit être après le début.",
-      "tooLong": "Un lien de partage ne peut pas durer plus de 24 heures.",
+      "tooLong": "Un lien de partage ne peut pas durer plus de 30 jours.",
       "over": "La plage est déjà passée."
     },
     "dialog": {
@@ -1290,9 +1288,24 @@
       "guestPlaceholder": "p. ex. Oncle Bert",
       "from": "De",
       "until": "Jusqu'à",
-      "limits": "Durée maximale autorisée : 24 heures. Jusqu'à 3 appareils peuvent utiliser un même lien en même temps.",
-      "create": "Créer le lien"
-    }
+      "limits": "Durée maximale autorisée : 30 jours. Jusqu'à 3 appareils peuvent utiliser un même lien en même temps.",
+      "create": "Créer le lien",
+      "directLink": "Lien direct",
+      "directHint": "se lit dans un navigateur ou un lecteur",
+      "lasts": "Durée",
+      "quick": {
+        "hour": "1 heure",
+        "day": "1 jour",
+        "week": "1 semaine"
+      }
+    },
+    "item": "Titre",
+    "type": {
+      "live": "Direct",
+      "movie": "Film",
+      "episode": "Épisode"
+    },
+    "vod": "Lien direct"
   },
   "home": {
     "review": "Examiner",

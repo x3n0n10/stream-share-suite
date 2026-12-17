@@ -107,6 +107,8 @@ test("list shapes shares and returns paths only for a hand-added instance", asyn
   assert.deepEqual(res.body.shares, [
     {
       token: "tok",
+      kind: "live",
+      vodType: "",
       streamId: "42",
       title: "Eurosport 1",
       createdBy: "discord-user",
@@ -189,6 +191,11 @@ test("create fills username from the actor setting and forwards times", async ()
   setSetting("general.vod_actor_username", "cinema");
   await client.post(`/api/instances/${instance.id}/shares`, payload);
   assert.equal(seen[1].body.username, "cinema");
+
+  await client.post(`/api/instances/${instance.id}/shares`, { ...payload, kind: "vod", vodType: "series", seriesId: "70" });
+  assert.equal(seen[2].body.kind, "vod");
+  assert.equal(seen[2].body.vod_type, "series");
+  assert.equal(seen[2].body.series_id, "70");
 });
 
 test("create rejects a missing streamId or endsAt with 400 and no instance call", async () => {

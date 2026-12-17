@@ -1106,7 +1106,6 @@
     "emptyHint": "Users show up here once they connect to a stream-share instance."
   },
   "vod": {
-    "copyUrl": "Copy URL",
     "download": "Download",
     "noResults": "No results for \"{{query}}\"",
     "noResultsHint": "Try a different title or spelling.",
@@ -1223,14 +1222,13 @@
     }
   },
   "shareLinks": {
-    "vodHint": "Need a movie or episode link? Use <link>VOD search</link>.",
+    "vodHint": "To share a movie or episode, use Share on it in <link>search</link>.",
     "newLink": "+ New link",
     "noPublicUrl": "The Suite does not know this instance's public address, so it cannot build copyable links. Set the public base URL on the instance (Stack page) to enable Copy.",
     "unsupported": "This instance does not support share links",
     "unsupportedHint": "Update it to a newer image and reload.",
     "empty": "No share links yet",
     "emptyHint": "Create one for a guest to watch a channel for a while.",
-    "channel": "Channel",
     "for": "For",
     "window": "Window",
     "state": "State",
@@ -1250,7 +1248,7 @@
     "windowProblem": {
       "pick": "Pick a start and an end time.",
       "order": "The end must be after the start.",
-      "tooLong": "A share link may last at most 24 hours.",
+      "tooLong": "A share link may last at most 30 days.",
       "over": "The window is already over."
     },
     "dialog": {
@@ -1268,9 +1266,24 @@
       "guestPlaceholder": "e.g. Uncle Bert",
       "from": "From",
       "until": "Until",
-      "limits": "Longest allowed: 24 hours. Up to 3 devices can use one link at once.",
-      "create": "Create link"
-    }
+      "limits": "Longest allowed: 30 days. Up to 3 devices can use one link at once.",
+      "create": "Create link",
+      "directLink": "Direct link",
+      "directHint": "plays in a browser or player",
+      "lasts": "Lasts",
+      "quick": {
+        "hour": "1 hour",
+        "day": "1 day",
+        "week": "1 week"
+      }
+    },
+    "item": "Title",
+    "type": {
+      "live": "Live",
+      "movie": "Movie",
+      "episode": "Episode"
+    },
+    "vod": "Direct link"
   },
   "home": {
     "review": "Review",

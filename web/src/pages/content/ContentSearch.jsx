@@ -11,7 +11,7 @@ import { useConfig } from "../../lib/ConfigContext.jsx";
 import { createSequence, groupVod, metaLine, present, shouldSearch, sortLive } from "../../lib/contentSearch.js";
 import { useLatestSearch } from "../../lib/useLatestSearch.js";
 import Segmented from "../../components/Segmented.jsx";
-import VodActions, { resultKey, useVodActions } from "./VodActions.jsx";
+import VodActions, { resultKey, useVodActions, vodPreset } from "./VodActions.jsx";
 import NewShareDialog from "./NewShareDialog.jsx";
 import SeriesSheet from "./SeriesSheet.jsx";
 
@@ -69,10 +69,16 @@ export default function ContentSearch() {
   const inputRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const [shareFor, setShareFor] = useState(null); // { instance, channel }
+  const [shareFor, setShareFor] = useState(null); // { instance, channel } or { instance, vod }
   const [openSeries, setOpenSeries] = useState(null); // kept after closing so the sheet animates out with its content
   const [seriesOpen, setSeriesOpen] = useState(false);
-  const { rowState, download, copyUrl } = useVodActions();
+  const { rowState, download } = useVodActions();
+  const shareVod = (r) => {
+    const instance = instances.find((i) => i.id === r.instance_id);
+    if (!instance) return;
+    setSeriesOpen(false); // one sheet at a time
+    setShareFor({ instance, vod: vodPreset(r) });
+  };
 
   const focusSearch = location.state?.focusSearch; // set by the Ctrl/Cmd+K shortcut in Shell
   useEffect(() => {
@@ -255,7 +261,7 @@ export default function ContentSearch() {
                   stack
                   instance={m.instance_name}
                 >
-                  <VodActions result={m} state={state} onDownload={download} onCopy={copyUrl} />
+                  <VodActions result={m} state={state} onDownload={download} onShare={shareVod} />
                   {state.error && <div className="w-full"><ErrorNote message={errorText(state.error, t)} /></div>}
                 </Row>
               );
@@ -275,8 +281,8 @@ export default function ContentSearch() {
         </>
       )}
 
-      {shareFor && <NewShareDialog open instance={shareFor.instance} channel={shareFor.channel} onClose={() => setShareFor(null)} />}
-      {openSeries && <SeriesSheet series={openSeries} open={seriesOpen} onClose={() => setSeriesOpen(false)} />}
+      {shareFor && <NewShareDialog open instance={shareFor.instance} channel={shareFor.channel} vod={shareFor.vod} onClose={() => setShareFor(null)} />}
+      {openSeries && <SeriesSheet series={openSeries} open={seriesOpen} onClose={() => setSeriesOpen(false)} onShare={shareVod} />}
     </>
   );
 }
