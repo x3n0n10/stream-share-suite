@@ -254,3 +254,22 @@ export function IconStack({ className }) {
     </svg>
   );
 }
+
+export function IconActivity({ className }) {
+  return (
+    <svg className={className} {...base}>
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+    </svg>
+  );
+}
+
+export function IconContent({ className }) {
+  return (
+    <svg className={className} {...base}>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+    </svg>
+  );
+}

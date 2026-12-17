@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fieldText, groupText } from "../lib/schemaKeys.js";
+import { orderOptions } from "../lib/selectOptions.js";
 import { Button, ErrorNote, FIELD } from "./common.jsx";
 import ErrorSlateEditor from "./ErrorSlateEditor.jsx";
 import ProviderCombobox from "./ProviderCombobox.jsx";
@@ -293,7 +294,7 @@ function renderControl(field, value, onChange, extra, componentKey, draft) {
     return (
       <div className="flex flex-wrap gap-2">
         {extra}
-        {field.options.map((opt) => (
+        {orderOptions(field.options).map((opt) => (
           <button
             key={opt}
             type="button"

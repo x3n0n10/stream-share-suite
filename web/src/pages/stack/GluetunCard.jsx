@@ -4,6 +4,7 @@ import { Card, Badge, Button, OnOffToggle } from "../../components/common.jsx";
 import { IconRefresh } from "../../components/Icons.jsx";
 import SchemaForm from "../../components/SchemaForm.jsx";
 import { api } from "../../lib/api.js";
+import OffCard from "./OffCard.jsx";
 import HistoryPanel from "./HistoryPanel.jsx";
 import { useTranslation } from "react-i18next";
 import { catalogText } from "../../lib/schemaKeys.js";
@@ -46,6 +47,10 @@ export default function GluetunCard({
     const result = await api.componentFields(component.kind);
     setFields(result.fields);
     await onSaved();
+  }
+
+  if (settings && !settings.vpnEnabled) {
+    return <OffCard label={catalogText(t, component, "label")} disabled={busy} onChange={(vpnEnabled) => onSaveSettings({ vpnEnabled })} />;
   }
 
   return (

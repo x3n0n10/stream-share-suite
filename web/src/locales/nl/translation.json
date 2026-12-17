@@ -634,17 +634,17 @@
     }
   },
   "nav": {
-    "overview": "Overzicht",
+    "main": "Hoofdmenu",
+    "home": "Home",
+    "activity": "Activiteit",
+    "content": "Inhoud",
+    "back": "Terug",
     "users": "Gebruikers",
     "history": "Geschiedenis",
     "leaderboard": "Ranglijst",
     "instances": "Instances",
-    "vod": "VOD zoeken",
     "shares": "Deellinks",
-    "aliases": "Aliassen",
     "vpn": "VPN",
-    "setup": "Installatiewizard",
-    "stack": "Stack",
     "settings": "Instellingen",
     "activeStreams": "actieve streams",
     "signOut": "Uitloggen",
@@ -896,7 +896,8 @@
       "addOne": "Voeg minstens één instance toe om door te gaan",
       "continueWith_one": "Doorgaan met {{count}} instance",
       "continueWith_other": "Doorgaan met {{count}} instances"
-    }
+    },
+    "close": "Sluiten"
   },
   "stack": {
     "tabs": {
@@ -905,7 +906,6 @@
       "import": "Importeren",
       "plan": "Plan"
     },
-    "pendingChanges": "Openstaande wijzigingen",
     "dockerUnreachable": "Kan de Docker-socketproxy niet bereiken. Stel DOCKER_PROXY_URL in, of controleer of de docker-socket-proxy-service draait en bereikbaar is.",
     "card": {
       "notInStack": "Niet in de stack",
@@ -967,6 +967,10 @@
     },
     "plan": {
       "title": "Stackplan",
+      "bar_one": "{{count}} wijziging klaar",
+      "bar_other": "{{count}} wijzigingen klaar",
+      "review": "Bekijken",
+      "done": "Klaar",
       "nothingToApply": "Niets toe te passen",
       "apply_one": "{{count}} wijziging toepassen",
       "apply_other": "{{count}} wijzigingen toepassen",
@@ -1013,10 +1017,10 @@
   "overview": {
     "nowPlaying": "Nu aan het afspelen",
     "nothingPlaying": "Er wordt niets afgespeeld",
-    "nothingPlayingHint": "Actieve streams van alle instances verschijnen hier.",
-    "streams": "Streams"
+    "nothingPlayingHint": "Actieve streams van alle instances verschijnen hier."
   },
   "instances": {
+    "streams": "Streams",
     "started": "Gestart",
     "database": "Database",
     "connected": "verbonden",
@@ -1074,20 +1078,12 @@
     "emptyHint": "Gebruikers verschijnen hier zodra ze verbinding maken met een stream-share-instance."
   },
   "vod": {
-    "shareLinksHint": "Een live-kanaallink voor een tijdvenster nodig? Gebruik <link>Deellinks</link>.",
-    "searchPlaceholder": "Zoek films en series in alle instances…",
-    "search": "Zoeken",
     "copyUrl": "URL kopiëren",
     "download": "Downloaden",
-    "initialTitle": "Zoek een film of serie",
-    "initialHint": "Resultaten worden live opgehaald uit elke instance met een Xtream-provider — hier wordt niets geïndexeerd of opgeslagen.",
-    "searching": "Zoeken…",
     "noResults": "Geen resultaten voor \"{{query}}\"",
     "noResultsHint": "Probeer een andere titel of spelling.",
     "episodeCount_one": "{{count}} aflevering",
-    "episodeCount_other": "{{count}} afleveringen",
-    "hideEpisodes": "Afleveringen verbergen",
-    "showEpisodes": "Afleveringen tonen"
+    "episodeCount_other": "{{count}} afleveringen"
   },
   "settings": {
     "generalSaved": "Algemene instellingen opgeslagen.",
@@ -1141,6 +1137,26 @@
       "revokeTitle": "Het API-token intrekken?",
       "replaceTitle": "Het API-token vervangen?",
       "confirmBody": "Alles wat nog het huidige token gebruikt, werkt direct niet meer."
+    },
+    "sections": {
+      "appearance": "Weergave",
+      "stack": "Stack",
+      "vpn": "VPN",
+      "aliases": "Aliassen",
+      "general": "Algemeen",
+      "backup": "Back-up",
+      "password": "Wachtwoord",
+      "api": "API-toegang"
+    },
+    "groups": {
+      "system": "Systeem",
+      "suite": "Suite"
+    },
+    "wizard": "Wizard",
+    "appearance": {
+      "theme": "Thema",
+      "light": "Licht",
+      "dark": "Donker"
     }
   },
   "vpn": {
@@ -1227,5 +1243,36 @@
       "limits": "Maximaal toegestaan: 24 uur. Maximaal 3 apparaten kunnen tegelijk één link gebruiken.",
       "create": "Link aanmaken"
     }
+  },
+  "home": {
+    "review": "Bekijken",
+    "online": "{{online}}/{{total}} online",
+    "vpnSettings": "VPN-instellingen",
+    "sharedLinks": "Gedeelde links",
+    "activeShares_one": "{{count}} actief",
+    "activeShares_other": "{{count}} actief"
+  },
+  "contentSearch": {
+    "allInstancesLong": "Alle instanties",
+    "instanceFilter": "Filter op instantie",
+    "allInstances": "Alle",
+    "tab": "Zoeken",
+    "placeholder": "Zoek zenders, series en films…",
+    "clear": "Zoekopdracht wissen",
+    "hintTitle": "Zoek in elke instantie",
+    "hint": "Typ minstens 2 tekens voor live zenders, of 3 voor films en series. Resultaten komen live van elke instantie — hier wordt niets opgeslagen.",
+    "live": "Live zenders",
+    "series": "Series",
+    "movies": "Films",
+    "share": "Delen",
+    "showAll": "Alles tonen ({{count}})",
+    "showLess": "Minder tonen",
+    "seasons_one": "{{count}} seizoen",
+    "seasons_other": "{{count}} seizoenen",
+    "searchingVod": "Films en series zoeken…",
+    "instanceFailed": "{{instance}} kon niet worden doorzocht.",
+    "vodFailed": "Zoeken naar films en series mislukt.",
+    "specials": "Specials",
+    "season": "Seizoen {{count}}"
   }
 }

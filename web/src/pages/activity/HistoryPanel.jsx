@@ -1,19 +1,21 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import Layout from "../components/Layout.jsx";
-import HoursSelect from "../components/HoursSelect.jsx";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus } from "../components/common.jsx";
-import { IconTag } from "../components/Icons.jsx";
-import { api } from "../lib/api.js";
-import { usePolling } from "../lib/usePolling.js";
-import { streamTypeText } from "../lib/format.js";
-import { useFormat } from "../lib/useFormat.js";
-import { isAliasableId } from "../lib/aliasing.js";
-import { failoverNote } from "../lib/failover.js";
+import AliasLink from "../../components/AliasLink.jsx";
+import Segmented from "../../components/Segmented.jsx";
+import HoursSelect from "../../components/HoursSelect.jsx";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus, Toolbar } from "../../components/common.jsx";
+import { IconTag } from "../../components/Icons.jsx";
+import { api } from "../../lib/api.js";
+import { usePolling } from "../../lib/usePolling.js";
+import { streamTypeText } from "../../lib/format.js";
+import { useFormat } from "../../lib/useFormat.js";
+import { isAliasableId } from "../../lib/aliasing.js";
+import { useDesktop } from "../../lib/useDesktop.js";
+import { FailoverNote, viaBar } from "../../components/StreamBits.jsx";
 
-export default function History({ pollIntervalMs }) {
+export default function HistoryPanel({ pollIntervalMs }) {
   const { t } = useTranslation();
+  const desktop = useDesktop();
   const { formatDuration, formatRelativeTime, formatDateTime } = useFormat();
   const [hours, setHours] = useState(24);
   const [search, setSearch] = useState("");
@@ -47,37 +49,16 @@ export default function History({ pollIntervalMs }) {
   }, [feed, search]);
 
   return (
-    <Layout
-      title={t("nav.history")}
-      headerExtra={
-        <>
-          <HoursSelect hours={hours} onChange={setHours} />
-          <div className="flex items-center rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-medium dark:border-slate-700 dark:bg-slate-900">
-            <button
-              onClick={() => toggleWhenFormat(false)}
-              className={`rounded-md px-2 py-1 transition-colors ${
-                !relativeTime
-                  ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                  : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
-              }`}
-            >
-              {t("history.date")}
-            </button>
-            <button
-              onClick={() => toggleWhenFormat(true)}
-              className={`rounded-md px-2 py-1 transition-colors ${
-                relativeTime
-                  ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                  : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
-              }`}
-            >
-              {t("history.relative")}
-            </button>
-          </div>
-          <RefreshButton onClick={refresh} />
-        </>
-      }
-    >
+    <>
+      <Toolbar>
+        <HoursSelect hours={hours} onChange={setHours} />
+        <Segmented
+          value={relativeTime ? "relative" : "date"}
+          onChange={(id) => toggleWhenFormat(id === "relative")}
+          options={[{ id: "date", label: t("history.date") }, { id: "relative", label: t("history.relative") }]}
+        />
+        <RefreshButton onClick={refresh} />
+      </Toolbar>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <input
           type="search"
@@ -103,6 +84,33 @@ export default function History({ pollIntervalMs }) {
           <Skeleton className="h-96" />
         ) : filtered.length === 0 ? (
           <EmptyState title={t("history.empty")} subtitle={t("history.emptyHint")} />
+        ) : !desktop ? (
+          <Card className="overflow-hidden">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+              {filtered.map((e, idx) => (
+                <li
+                  key={`${e.instance_id}-${idx}-${e.start_time}`}
+                  className={`flex min-w-0 flex-col gap-1 px-4 py-3${viaBar(e)}`}
+                >
+                  <p className="line-clamp-2 break-words text-sm font-medium text-slate-800 dark:text-slate-100">{e.stream_title}</p>
+                  <FailoverNote s={e} asOverview={false} className="break-words" />
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="min-w-0 break-words font-medium text-slate-700 dark:text-slate-200">{e.display_name || e.username}</span>
+                    {e.display_name && e.display_name !== e.username && <span className="break-all">{e.username}</span>}
+                    {isAliasableId(e.username, e.display_name) && (
+                      <AliasLink ip={e.username} className="inline-flex items-center hover:text-accent-600 dark:hover:text-accent-400">
+                        <IconTag className="h-3 w-3" />
+                      </AliasLink>
+                    )}
+                    <span className="break-words">{[e.instance_name, streamTypeText(t, e.stream_type)].filter(Boolean).join(" · ")}</span>
+                  </div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400" title={relativeTime ? formatDateTime(e.start_time) : undefined}>
+                    {relativeTime ? formatRelativeTime(e.start_time, { withTime: true }) : formatDateTime(e.start_time)} · {formatDuration(e.duration_sec)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Card>
         ) : (
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
@@ -121,7 +129,7 @@ export default function History({ pollIntervalMs }) {
                   {filtered.map((e, idx) => (
                     <tr key={`${e.instance_id}-${idx}-${e.start_time}`}>
                       <td
-                        className={`px-4 py-2.5 text-slate-500 dark:text-slate-400${e.via ? " shadow-[inset_3px_0_0_theme(colors.amber.500)]" : ""}`}
+                        className={`px-4 py-2.5 text-slate-500 dark:text-slate-400${viaBar(e)}`}
                       >
                         {e.instance_name}
                       </td>
@@ -144,20 +152,17 @@ export default function History({ pollIntervalMs }) {
                           </span>
                         )}
                         {isAliasableId(e.username, e.display_name) && (
-                          <Link
-                            to={`/aliases?ip=${encodeURIComponent(e.username)}`}
-                            title={t("common.addAliasFor", { ip: e.username })}
+                          <AliasLink
+                            ip={e.username}
                             className="ml-1.5 inline-flex items-center align-middle text-slate-400 hover:text-accent-600 dark:text-slate-500 dark:hover:text-accent-400"
                           >
                             <IconTag className="h-3 w-3" />
-                          </Link>
+                          </AliasLink>
                         )}
                       </td>
                       <td className="max-w-[16rem] px-4 py-2.5">
                         <p className="truncate">{e.stream_title}</p>
-                        {e.via && (
-                          <p className="text-xs text-amber-600 dark:text-amber-400">{failoverNote(e, false, t)}</p>
-                        )}
+                        <FailoverNote s={e} asOverview={false} />
                       </td>
                       <td className="px-4 py-2.5 text-slate-500 dark:text-slate-400">
                         {formatDuration(e.duration_sec)}
@@ -170,6 +175,6 @@ export default function History({ pollIntervalMs }) {
           </Card>
         )}
       </div>
-    </Layout>
+    </>
   );
 }

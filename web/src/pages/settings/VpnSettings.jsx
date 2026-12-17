@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { serverText, jobLine, errorText } from "../lib/serverText.js";
-import Layout from "../components/Layout.jsx";
+import { serverText, jobLine, errorText } from "../../lib/serverText.js";
 import {
   Card,
   StatusDot,
@@ -14,44 +13,18 @@ import {
   RefreshButton,
   PollStatus,
   FIELD,
-} from "../components/common.jsx";
-import { IconRefresh, IconShield, IconGlobe } from "../components/Icons.jsx";
-import { api } from "../lib/api.js";
-import { usePolling } from "../lib/usePolling.js";
-import ListInput from "../components/ListInput.jsx";
-import { parseItems } from "../lib/listItems.js";
-import { useJobPolling } from "../lib/useJobPolling.js";
+} from "../../components/common.jsx";
+import { IconRefresh, IconShield, IconGlobe } from "../../components/Icons.jsx";
+import { api } from "../../lib/api.js";
+import { useGluetun, ReconnectDialog, pick, vpnStatusLabel } from "../../lib/useGluetun.jsx";
+import ListInput from "../../components/ListInput.jsx";
+import { parseItems } from "../../lib/listItems.js";
+import { useJobPolling } from "../../lib/useJobPolling.js";
 
-// gluetun's public IP response field names have varied across versions —
-// read defensively and fall back to showing the raw JSON so nothing is lost.
-function pick(obj, keys) {
-  for (const k of keys) {
-    if (obj?.[k]) return obj[k];
-  }
-  return null;
-}
-
-// Reconnect's own wait can still hand back a not-quite-ready IP (gluetun
-// reporting "running" a beat before its public IP actually re-resolves) —
-// checked the same way the display does, so "settling" only clears once
-// there's really something to show.
-function hasUsableIp(ip) {
-  return Boolean(pick(ip, ["public_ip", "ip"]));
-}
-
-const SETTLE_TIMEOUT_MS = 20000;
-
-export default function Vpn({ pollIntervalMs }) {
+export default function VpnSettings({ pollIntervalMs }) {
   const { t } = useTranslation();
-  const [pending, setPending] = useState(null); // "start" | "stop" | "reconnect" | null
-  const [settling, setSettling] = useState(false); // reconnect finished; still fast-polling for a real IP
-  const settleDeadlineRef = useRef(0);
-  const fastPoll = pending === "reconnect" || settling;
-  const { data, error, loading, updatedAt, refresh } = usePolling(
-    () => api.gluetunStatus(),
-    fastPoll ? 1000 : pollIntervalMs,
-    []
-  );
+  const [pending, setPending] = useState(null); // "start" | "stop" | null
+  const { data, error, loading, updatedAt, refresh, reconnecting, settling, reconnectError, reconnect } = useGluetun(pollIntervalMs);
   const [actionError, setActionError] = useState(null);
   const [confirmStop, setConfirmStop] = useState(false);
   const [confirmReconnect, setConfirmReconnect] = useState(false);
@@ -60,17 +33,7 @@ export default function Vpn({ pollIntervalMs }) {
   const vpnStatus = data?.vpn?.status || null;
   const running = vpnStatus === "running";
   const stopped = vpnStatus === "stopped";
-  const anyPending = pending !== null;
-
-  // Once settling, keep re-checking each freshly-polled result: stop as soon
-  // as a real IP shows up, or after SETTLE_TIMEOUT_MS if it never does (at
-  // which point publicIpError is shown instead — see the Exit IP card).
-  useEffect(() => {
-    if (!settling) return;
-    if (hasUsableIp(data?.publicIp) || Date.now() >= settleDeadlineRef.current) {
-      setSettling(false);
-    }
-  }, [settling, data]);
+  const anyPending = pending !== null || reconnecting;
 
   async function runAction(action) {
     setActionError(null);
@@ -86,22 +49,6 @@ export default function Vpn({ pollIntervalMs }) {
     }
   }
 
-  async function reconnect() {
-    setActionError(null);
-    setPending("reconnect");
-    try {
-      await api.gluetunReconnect();
-    } catch (err) {
-      setActionError(err);
-    } finally {
-      await refresh();
-      setPending(null);
-      setConfirmReconnect(false);
-      settleDeadlineRef.current = Date.now() + SETTLE_TIMEOUT_MS;
-      setSettling(true);
-    }
-  }
-
   const ip = data?.publicIp;
   const ipAddress = pick(ip, ["public_ip", "ip"]);
   const country = pick(ip, ["country"]);
@@ -109,15 +56,11 @@ export default function Vpn({ pollIntervalMs }) {
   const region = pick(ip, ["region"]);
 
   return (
-    <Layout
-      title={t("nav.vpn")}
-      headerExtra={
-        <RefreshButton onClick={refresh} />
-      }
-    >
+    <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <PollStatus updatedAt={updatedAt} />
         {error && <RefreshError error={error} />}
+        <RefreshButton onClick={refresh} />
       </div>
 
       {loading && !data ? (
@@ -140,9 +83,9 @@ export default function Vpn({ pollIntervalMs }) {
               <div className="mt-2 flex items-center gap-2">
                 <IconShield className="h-6 w-6 text-slate-400" />
                 <p className="text-xl font-semibold text-slate-900 dark:text-white">
-                  {running ? t("vpn.status.connected") : stopped ? t("vpn.status.disconnected") : vpnStatus || t("vpn.status.unknown")}
+                  {vpnStatusLabel(vpnStatus, t)}
                 </p>
-                {pending === "reconnect" && (
+                {reconnecting && (
                   <span className="animate-fade-scale-in rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-900/40 dark:text-amber-400">
                     {t("vpn.reconnecting")}
                   </span>
@@ -175,7 +118,7 @@ export default function Vpn({ pollIntervalMs }) {
                 <Button
                   tone="ghost"
                   disabled={anyPending}
-                  loading={pending === "reconnect"}
+                  loading={reconnecting}
                   onClick={() => setConfirmReconnect(true)}
                 >
                   <IconRefresh className="h-3.5 w-3.5" />
@@ -185,7 +128,7 @@ export default function Vpn({ pollIntervalMs }) {
               <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">
                 {t("vpn.reconnectNote")}
               </p>
-              {actionError && <div className="mt-2"><ErrorNote message={errorText(actionError, t)} /></div>}
+              {(actionError || reconnectError) && <div className="mt-2"><ErrorNote message={errorText(actionError || reconnectError, t)} /></div>}
             </Card>
 
             <Card className="p-4 sm:p-5">
@@ -246,19 +189,15 @@ export default function Vpn({ pollIntervalMs }) {
         onCancel={() => setConfirmStop(false)}
       />
 
-      <ConfirmDialog
+      <ReconnectDialog
         open={confirmReconnect}
-        title={t("vpn.reconnectTitle")}
-        body={t("vpn.reconnectBody")}
-        confirmLabel={t("vpn.reconnect")}
-        tone="rose"
         onConfirm={() => {
           setConfirmReconnect(false);
           reconnect();
         }}
         onCancel={() => setConfirmReconnect(false)}
       />
-    </Layout>
+    </>
   );
 }
 

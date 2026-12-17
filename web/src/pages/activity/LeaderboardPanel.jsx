@@ -1,23 +1,25 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import Layout from "../components/Layout.jsx";
-import HoursSelect from "../components/HoursSelect.jsx";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus } from "../components/common.jsx";
-import { api } from "../lib/api.js";
-import { usePolling } from "../lib/usePolling.js";
-import { streamTypeText } from "../lib/format.js";
-import { useFormat } from "../lib/useFormat.js";
+import HoursSelect from "../../components/HoursSelect.jsx";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus, Toolbar } from "../../components/common.jsx";
+import { api } from "../../lib/api.js";
+import { usePolling } from "../../lib/usePolling.js";
+import { streamTypeText } from "../../lib/format.js";
+import { useFormat } from "../../lib/useFormat.js";
 
-function BarRow({ primary, secondary, meta, value, max }) {
+function BarRow({ rank, primary, secondary, meta, value, max }) {
   const pct = max > 0 ? Math.max(4, Math.round((value / max) * 100)) : 0;
   return (
     <div className="py-2.5">
       <div className="mb-1 flex items-baseline justify-between gap-2">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-100">{primary}</p>
-          {secondary && <p className="truncate text-xs text-slate-400">{secondary}</p>}
+        <div className="flex min-w-0 gap-2">
+          <span className="w-5 shrink-0 text-sm tabular-nums text-slate-400">{rank}</span>
+          <div className="min-w-0">
+            <p className="break-words text-sm font-medium text-slate-800 dark:text-slate-100 lg:truncate">{primary}</p>
+            {secondary && <p className="break-words text-xs text-slate-400 lg:truncate">{secondary}</p>}
+          </div>
         </div>
-        <div className="shrink-0 text-right text-xs text-slate-500 dark:text-slate-400">{meta}</div>
+        <div className="max-w-[45%] shrink-0 text-right text-xs text-slate-500 dark:text-slate-400">{meta}</div>
       </div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
         <div className="h-full rounded-full bg-accent-500" style={{ width: `${pct}%` }} />
@@ -26,7 +28,7 @@ function BarRow({ primary, secondary, meta, value, max }) {
   );
 }
 
-export default function Leaderboard({ pollIntervalMs }) {
+export default function LeaderboardPanel({ pollIntervalMs }) {
   const { t } = useTranslation();
   const { formatDuration, formatNumber } = useFormat();
   const [hours, setHours] = useState(24);
@@ -42,15 +44,11 @@ export default function Leaderboard({ pollIntervalMs }) {
   const maxUserSeconds = Math.max(1, ...users.map((u) => u.watch_seconds));
 
   return (
-    <Layout
-      title={t("nav.leaderboard")}
-      headerExtra={
-        <>
-          <HoursSelect hours={hours} onChange={setHours} />
-          <RefreshButton onClick={refresh} />
-        </>
-      }
-    >
+    <>
+      <Toolbar>
+        <HoursSelect hours={hours} onChange={setHours} />
+        <RefreshButton onClick={refresh} />
+      </Toolbar>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <PollStatus updatedAt={updatedAt}>{t("leaderboard.summed")}</PollStatus>
         {error && <RefreshError error={error} />}
@@ -71,6 +69,7 @@ export default function Leaderboard({ pollIntervalMs }) {
               <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {titles.map((title, idx) => (
                   <BarRow
+                    rank={idx + 1}
                     key={`${title.stream_type}-${title.stream_title}-${idx}`}
                     primary={title.stream_title}
                     secondary={`${streamTypeText(t, title.stream_type)} · ${title.instances.join(", ")}`}
@@ -91,6 +90,7 @@ export default function Leaderboard({ pollIntervalMs }) {
               <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {users.map((u, idx) => (
                   <BarRow
+                    rank={idx + 1}
                     key={`${u.username}-${idx}`}
                     primary={u.username}
                     secondary={u.instances.join(", ")}
@@ -112,6 +112,6 @@ export default function Leaderboard({ pollIntervalMs }) {
           ))}
         </div>
       )}
-    </Layout>
+    </>
   );
 }

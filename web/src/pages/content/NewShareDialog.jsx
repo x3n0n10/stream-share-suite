@@ -6,7 +6,7 @@ import { IconCheck, IconCopy } from "../../components/Icons.jsx";
 import { api } from "../../lib/api.js";
 import { copyToClipboard } from "../../lib/clipboard.js";
 import { defaultWindow, toDatetimeLocal, validateWindow } from "../../lib/shareLinks.js";
-import { useDelayedUnmount } from "../../lib/useDelayedUnmount.js";
+import Sheet from "../../components/Sheet.jsx";
 import { errorText } from "../../lib/serverText.js";
 
 const LABEL = "mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400";
@@ -44,9 +44,8 @@ function AddressRow({ label, hint, url, path }) {
 
 // Creates a share link on one instance. Two views: the form, then — once the
 // instance has created the link — its addresses.
-export default function NewShareDialog({ open, instance, onClose, onCreated }) {
+export default function NewShareDialog({ open, instance, channel, onClose, onCreated }) {
   const { t } = useTranslation();
-  const mounted = useDelayedUnmount(open, 150);
   const [channelText, setChannelText] = useState("");
   const [picked, setPicked] = useState(null); // { streamId, name }
   const [guest, setGuest] = useState("");
@@ -60,17 +59,15 @@ export default function NewShareDialog({ open, instance, onClose, onCreated }) {
   useEffect(() => {
     if (!open) return;
     const w = defaultWindow(Date.now());
-    setChannelText("");
-    setPicked(null);
+    setChannelText(channel?.name ?? "");
+    setPicked(channel ?? null);
     setGuest("");
     setFrom(toDatetimeLocal(w.startsAt));
     setUntil(toDatetimeLocal(w.endsAt));
     setSaving(false);
     setError(null);
     setCreated(null);
-  }, [open]);
-
-  if (!mounted) return null;
+  }, [open, channel]);
 
   const startsAt = new Date(from);
   const endsAt = new Date(until);
@@ -109,22 +106,9 @@ export default function NewShareDialog({ open, instance, onClose, onCreated }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
-      <div
-        className={`absolute inset-0 bg-black/50 transition-opacity duration-150 ease-out ${
-          open ? "opacity-100" : "opacity-0"
-        }`}
-        onClick={finish}
-        aria-hidden="true"
-      />
-      <div
-        className={`relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl transition-[opacity,transform] duration-150 ease-out-smooth motion-reduce:transform-none dark:border-slate-800 dark:bg-slate-900 ${
-          open ? "scale-100 opacity-100" : "scale-95 opacity-0"
-        }`}
-      >
+    <Sheet open={open} onClose={finish} title={created ? t("shareLinks.dialog.created") : t("shareLinks.dialog.newTitle", { instance: instance.name })}>
         {created ? (
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{t("shareLinks.dialog.created")}</h3>
             <p className="text-sm text-slate-500 dark:text-slate-400">
               {t("shareLinks.dialog.createdBody", { title: created.title, instance: instance.name })}
             </p>
@@ -144,9 +128,6 @@ export default function NewShareDialog({ open, instance, onClose, onCreated }) {
           </div>
         ) : (
           <form onSubmit={submit} className="space-y-4">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-              {t("shareLinks.dialog.newTitle", { instance: instance.name })}
-            </h3>
             <div>
               <label className={LABEL}>{t("shareLinks.dialog.channel")}</label>
               <ChannelSearchInput
@@ -160,7 +141,8 @@ export default function NewShareDialog({ open, instance, onClose, onCreated }) {
                 pickValue={(match) => match.name}
                 onPick={(match) => setPicked({ streamId: match.id, name: match.name })}
                 placeholder={t("shareLinks.dialog.channelPlaceholder")}
-                autoFocus
+                autoFocus={!channel}
+                readOnly={!!channel}
               />
             </div>
             <div>
@@ -174,14 +156,14 @@ export default function NewShareDialog({ open, instance, onClose, onCreated }) {
                 onChange={(e) => setGuest(e.target.value)}
               />
             </div>
-            <div className="flex gap-3">
-              <div className="flex-1">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="min-w-0 flex-1">
                 <label className={LABEL}>{t("shareLinks.dialog.from")}</label>
-                <input className={FIELD} type="datetime-local" value={from} onChange={(e) => setFrom(e.target.value)} />
+                <input className={`${FIELD} min-w-0`} type="datetime-local" value={from} onChange={(e) => setFrom(e.target.value)} />
               </div>
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <label className={LABEL}>{t("shareLinks.dialog.until")}</label>
-                <input className={FIELD} type="datetime-local" value={until} onChange={(e) => setUntil(e.target.value)} />
+                <input className={`${FIELD} min-w-0`} type="datetime-local" value={until} onChange={(e) => setUntil(e.target.value)} />
               </div>
             </div>
             <p className="text-xs text-slate-400 dark:text-slate-500">
@@ -199,7 +181,6 @@ export default function NewShareDialog({ open, instance, onClose, onCreated }) {
             </div>
           </form>
         )}
-      </div>
-    </div>
+    </Sheet>
   );
 }

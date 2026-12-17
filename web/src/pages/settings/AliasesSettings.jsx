@@ -1,13 +1,12 @@
 import { Fragment, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import Layout from "../components/Layout.jsx";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, Select, Button, RefreshButton, PollStatus } from "../components/common.jsx";
-import { IconTag, IconTrash, IconChevronDown } from "../components/Icons.jsx";
-import { api } from "../lib/api.js";
-import { usePolling } from "../lib/usePolling.js";
-import { useConfig } from "../lib/ConfigContext.jsx";
-import { useFormat } from "../lib/useFormat.js";
-import { describeFailures } from "../lib/applyToAll.js";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, Select, Button, RefreshButton, PollStatus } from "../../components/common.jsx";
+import { IconTag, IconTrash, IconChevronDown } from "../../components/Icons.jsx";
+import { api } from "../../lib/api.js";
+import { usePolling } from "../../lib/usePolling.js";
+import { useConfig } from "../../lib/ConfigContext.jsx";
+import { useFormat } from "../../lib/useFormat.js";
+import { describeFailures } from "../../lib/applyToAll.js";
 import { useTranslation } from "react-i18next";
 
 // One failed action as per-instance results, so describeFailures renders every failure.
@@ -50,7 +49,7 @@ function groupByIp(aliases) {
   return groups;
 }
 
-export default function Aliases({ pollIntervalMs }) {
+export default function AliasesSettings({ pollIntervalMs }) {
   const { t } = useTranslation();
   const { formatDateTime } = useFormat();
   const config = useConfig();
@@ -159,15 +158,11 @@ export default function Aliases({ pollIntervalMs }) {
       : t("aliases.savedPartial", { count: f.targets.length, saved: f.saved, failures: failureText(f) });
 
   return (
-    <Layout
-      title={t("nav.aliases")}
-      headerExtra={
+    <>
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <p className="text-xs text-slate-400 dark:text-slate-500">{t("aliases.intro")}</p>
         <RefreshButton onClick={refresh} />
-      }
-    >
-      <p className="mb-4 text-xs text-slate-400 dark:text-slate-500">
-        {t("aliases.intro")}
-      </p>
+      </div>
 
       <Card className="p-4 sm:p-5">
         <h2 className="mb-3 text-sm font-semibold text-slate-700 dark:text-slate-300">{t("aliases.addTitle")}</h2>
@@ -380,6 +375,6 @@ export default function Aliases({ pollIntervalMs }) {
           </Card>
         )}
       </div>
-    </Layout>
+    </>
   );
 }

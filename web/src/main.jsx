@@ -1,16 +1,18 @@
 import React, { Suspense } from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./lib/i18n.js";
-import App from "./App.jsx";
+import { routes } from "./routes.jsx";
+import { installNavDirection } from "./lib/transitions.js";
 import "./index.css";
+
+const router = createBrowserRouter(routes);
+installNavDirection(router, document.documentElement);
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <Suspense fallback={null}>
-        <App />
-      </Suspense>
-    </BrowserRouter>
+    <Suspense fallback={null}>
+      <RouterProvider router={router} />
+    </Suspense>
   </React.StrictMode>
 );

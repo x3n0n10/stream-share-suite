@@ -5,6 +5,8 @@ import { Trans, useTranslation } from "react-i18next";
 import { serverText, jobLine, errorText } from "../../lib/serverText.js";
 import { useFormat } from "../../lib/useFormat.js";
 import { catalogText } from "../../lib/schemaKeys.js";
+import { api } from "../../lib/api.js";
+import { usePlan, usePlanJob } from "../settings/PlanContext.jsx";
 import { Card, Badge, Button, ErrorNote, ConfirmDialog } from "../../components/common.jsx";
 
 // How each plan action reads on screen. The wording matters more than usual
@@ -57,13 +59,13 @@ function RuntimeBadges({ runtime }) {
 // one is worse than saying nothing: a fresh install has nothing configured,
 // while a stack whose only component is switched off has everything configured
 // and simply isn't running any of it.
-function EmptyPlan({ components }) {
+function EmptyPlan({ components, px }) {
   const { t } = useTranslation();
   const { formatList } = useFormat();
   const switchedOff = components.filter((component) => !component.active);
 
   return (
-    <p className="px-5 py-6 text-sm text-slate-500 dark:text-slate-400">
+    <p className={`${px} py-6 text-sm text-slate-500 dark:text-slate-400`}>
       {switchedOff.length > 0 ? (
         t("stack.plan.emptySwitchedOff", {
           count: switchedOff.length,
@@ -99,7 +101,7 @@ function PlanSummary({ summary }) {
   return parts.join(" · ");
 }
 
-function PlanRow({ row, ordinal, onRemoveOrphan }) {
+function PlanRow({ row, ordinal, onRemoveOrphan, px }) {
   const { t } = useTranslation();
   const cascaded = !!row.cascadedFrom;
   // noop's reason is always the same boilerplate ("Matches the saved
@@ -109,7 +111,7 @@ function PlanRow({ row, ordinal, onRemoveOrphan }) {
 
   return (
     <li
-      className={`grid grid-cols-[1.75rem_1fr_auto] items-center gap-3 border-b border-slate-200 px-5 py-3 last:border-b-0 dark:border-slate-800 ${
+      className={`grid grid-cols-[1.75rem_1fr_auto] items-center gap-3 border-b border-slate-200 ${px} py-3 last:border-b-0 dark:border-slate-800 ${
         cascaded ? "bg-slate-50 dark:bg-slate-900/40" : ""
       }`}
     >
@@ -175,31 +177,36 @@ function JobLog({ job }) {
 // The live diff between stored config and real Docker state, plus Apply and
 // the job log — this is what stays visible regardless of which other tab is
 // open, since editing any of them changes what this shows.
-export default function PlanPanel({ plan, planError, components, busy, job, onApply, onConfirmRemoveOrphan }) {
+// inSheet: the Sheet already shows the title, so drop the card chrome and title.
+export default function PlanPanel({ components = [], inSheet = false }) {
   const { t } = useTranslation();
+  const { plan, planError, busy, runJob } = usePlan();
+  const job = usePlanJob();
   const [orphanToConfirm, setOrphanToConfirm] = useState(null);
+  const px = inSheet ? "" : "px-5";
+  const Wrapper = inSheet ? "div" : Card;
 
   async function confirmRemoveOrphan() {
     const target = orphanToConfirm;
     setOrphanToConfirm(null);
-    await onConfirmRemoveOrphan(target);
+    await runJob(() => api.removeOrphan(target.containerId));
   }
 
   return (
     <div className="flex flex-col gap-4">
-      {planError && <ErrorNote message={planError} />}
+      {planError && <ErrorNote message={errorText(planError, t)} />}
 
       {plan && (
-        <Card className="overflow-hidden">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t("stack.plan.title")}</h2>
+        <Wrapper className={inSheet ? "" : "overflow-hidden"}>
+          <div className={`flex flex-wrap items-baseline justify-between gap-3 border-b border-slate-200 py-4 dark:border-slate-800 ${inSheet ? "pt-0" : px}`}>
+            {!inSheet && <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t("stack.plan.title")}</h2>}
             <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
               <PlanSummary summary={plan.summary} />
             </p>
           </div>
 
           {plan.plans.length === 0 ? (
-            <EmptyPlan components={components} />
+            <EmptyPlan components={components} px={px} />
           ) : (
             <ul>
               {plan.plans.map((row, index) => (
@@ -208,19 +215,20 @@ export default function PlanPanel({ plan, planError, components, busy, job, onAp
                   row={row}
                   ordinal={index + 1}
                   onRemoveOrphan={setOrphanToConfirm}
+                  px={px}
                 />
               ))}
             </ul>
           )}
 
-          <div className="flex flex-wrap gap-2 border-t border-slate-200 px-5 py-4 dark:border-slate-800">
-            <Button tone="accent" onClick={onApply} loading={busy} disabled={busy || plan.summary.changes === 0}>
+          <div className={`flex flex-wrap gap-2 border-t border-slate-200 ${px} py-4 dark:border-slate-800`}>
+            <Button tone="accent" onClick={() => runJob(() => api.applyStack())} loading={busy} disabled={busy || plan.summary.changes === 0}>
               {plan.summary.changes === 0
                 ? t("stack.plan.nothingToApply")
                 : t("stack.plan.apply", { count: plan.summary.changes })}
             </Button>
           </div>
-        </Card>
+        </Wrapper>
       )}
 
       {job && <JobLog job={job} />}

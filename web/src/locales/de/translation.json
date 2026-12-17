@@ -634,17 +634,17 @@
     }
   },
   "nav": {
-    "overview": "Übersicht",
+    "main": "Hauptmenü",
+    "home": "Start",
+    "activity": "Aktivität",
+    "content": "Inhalte",
+    "back": "Zurück",
     "users": "Benutzer",
     "history": "Verlauf",
     "leaderboard": "Bestenliste",
     "instances": "Instanzen",
-    "vod": "VOD-Suche",
     "shares": "Freigabelinks",
-    "aliases": "Aliase",
     "vpn": "VPN",
-    "setup": "Einrichtungsassistent",
-    "stack": "Stack",
     "settings": "Einstellungen",
     "activeStreams": "aktive Streams",
     "signOut": "Abmelden",
@@ -896,7 +896,8 @@
       "addOne": "Füge mindestens eine Instanz hinzu, um fortzufahren",
       "continueWith_one": "Weiter mit {{count}} Instanz",
       "continueWith_other": "Weiter mit {{count}} Instanzen"
-    }
+    },
+    "close": "Schließen"
   },
   "stack": {
     "tabs": {
@@ -905,7 +906,6 @@
       "import": "Import",
       "plan": "Plan"
     },
-    "pendingChanges": "Ausstehende Änderungen",
     "dockerUnreachable": "Der Docker-Socket-Proxy ist nicht erreichbar. Setze DOCKER_PROXY_URL oder prüfe, ob der Dienst docker-socket-proxy läuft und erreichbar ist.",
     "card": {
       "notInStack": "Nicht im Stack",
@@ -967,6 +967,10 @@
     },
     "plan": {
       "title": "Stack-Plan",
+      "bar_one": "{{count}} Änderung bereit",
+      "bar_other": "{{count}} Änderungen bereit",
+      "review": "Prüfen",
+      "done": "Fertig",
       "nothingToApply": "Nichts anzuwenden",
       "apply_one": "{{count}} Änderung anwenden",
       "apply_other": "{{count}} Änderungen anwenden",
@@ -1013,10 +1017,10 @@
   "overview": {
     "nowPlaying": "Läuft gerade",
     "nothingPlaying": "Es läuft nichts",
-    "nothingPlayingHint": "Aktive Streams aller Instanzen erscheinen hier.",
-    "streams": "Streams"
+    "nothingPlayingHint": "Aktive Streams aller Instanzen erscheinen hier."
   },
   "instances": {
+    "streams": "Streams",
     "started": "Gestartet",
     "database": "Datenbank",
     "connected": "verbunden",
@@ -1074,20 +1078,12 @@
     "emptyHint": "Benutzer erscheinen hier, sobald sie sich mit einer stream-share-Instanz verbinden."
   },
   "vod": {
-    "shareLinksHint": "Du brauchst einen Live-Kanal-Link für ein Zeitfenster? Nutze <link>Freigabelinks</link>.",
-    "searchPlaceholder": "Filme und Serien in allen Instanzen suchen…",
-    "search": "Suchen",
     "copyUrl": "URL kopieren",
     "download": "Herunterladen",
-    "initialTitle": "Suche nach einem Film oder einer Serie",
-    "initialHint": "Ergebnisse werden live von jeder Instanz mit konfiguriertem Xtream-Anbieter abgerufen — hier wird nichts indiziert oder gespeichert.",
-    "searching": "Suche läuft…",
     "noResults": "Keine Ergebnisse für „{{query}}“",
     "noResultsHint": "Versuche einen anderen Titel oder eine andere Schreibweise.",
     "episodeCount_one": "{{count}} Folge",
-    "episodeCount_other": "{{count}} Folgen",
-    "hideEpisodes": "Folgen ausblenden",
-    "showEpisodes": "Folgen anzeigen"
+    "episodeCount_other": "{{count}} Folgen"
   },
   "settings": {
     "generalSaved": "Allgemeine Einstellungen gespeichert.",
@@ -1141,6 +1137,26 @@
       "revokeTitle": "Das API-Token widerrufen?",
       "replaceTitle": "Das API-Token ersetzen?",
       "confirmBody": "Alles, was noch das aktuelle Token verwendet, funktioniert sofort nicht mehr."
+    },
+    "sections": {
+      "appearance": "Darstellung",
+      "stack": "Stack",
+      "vpn": "VPN",
+      "aliases": "Aliase",
+      "general": "Allgemein",
+      "backup": "Backup",
+      "password": "Passwort",
+      "api": "API-Zugriff"
+    },
+    "groups": {
+      "system": "System",
+      "suite": "Suite"
+    },
+    "wizard": "Assistent",
+    "appearance": {
+      "theme": "Design",
+      "light": "Hell",
+      "dark": "Dunkel"
     }
   },
   "vpn": {
@@ -1227,5 +1243,36 @@
       "limits": "Maximal erlaubt: 24 Stunden. Bis zu 3 Geräte können einen Link gleichzeitig nutzen.",
       "create": "Link erstellen"
     }
+  },
+  "home": {
+    "review": "Prüfen",
+    "online": "{{online}}/{{total}} online",
+    "vpnSettings": "VPN-Einstellungen",
+    "sharedLinks": "Geteilte Links",
+    "activeShares_one": "{{count}} aktiv",
+    "activeShares_other": "{{count}} aktiv"
+  },
+  "contentSearch": {
+    "allInstancesLong": "Alle Instanzen",
+    "instanceFilter": "Nach Instanz filtern",
+    "allInstances": "Alle",
+    "tab": "Suche",
+    "placeholder": "Sender, Serien und Filme suchen…",
+    "clear": "Suche löschen",
+    "hintTitle": "Jede Instanz durchsuchen",
+    "hint": "Mindestens 2 Zeichen für Live-Sender, 3 für Filme und Serien eingeben. Die Ergebnisse kommen live von jeder Instanz — hier wird nichts gespeichert.",
+    "live": "Live-Sender",
+    "series": "Serien",
+    "movies": "Filme",
+    "share": "Teilen",
+    "showAll": "Alle anzeigen ({{count}})",
+    "showLess": "Weniger anzeigen",
+    "seasons_one": "{{count}} Staffel",
+    "seasons_other": "{{count}} Staffeln",
+    "searchingVod": "Filme und Serien werden gesucht…",
+    "instanceFailed": "{{instance}} konnte nicht durchsucht werden.",
+    "vodFailed": "Suche nach Filmen und Serien fehlgeschlagen.",
+    "specials": "Specials",
+    "season": "Staffel {{count}}"
   }
 }

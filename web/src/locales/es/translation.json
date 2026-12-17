@@ -640,17 +640,17 @@
     }
   },
   "nav": {
-    "overview": "Resumen",
+    "main": "Menú principal",
+    "home": "Inicio",
+    "activity": "Actividad",
+    "content": "Contenido",
+    "back": "Atrás",
     "users": "Usuarios",
     "history": "Historial",
     "leaderboard": "Clasificación",
     "instances": "Instancias",
-    "vod": "Buscar VOD",
     "shares": "Enlaces compartidos",
-    "aliases": "Alias",
     "vpn": "VPN",
-    "setup": "Asistente de configuración",
-    "stack": "Stack",
     "settings": "Ajustes",
     "activeStreams": "streams activos",
     "signOut": "Cerrar sesión",
@@ -907,7 +907,8 @@
       "continueWith_one": "Continuar con {{count}} instancia",
       "continueWith_other": "Continuar con {{count}} instancias",
       "continueWith_many": "Continuar con {{count}} instancias"
-    }
+    },
+    "close": "Cerrar"
   },
   "stack": {
     "tabs": {
@@ -916,7 +917,6 @@
       "import": "Importar",
       "plan": "Plan"
     },
-    "pendingChanges": "Cambios pendientes",
     "dockerUnreachable": "No se puede acceder al proxy del socket de Docker. Define DOCKER_PROXY_URL, o comprueba que el servicio docker-socket-proxy esté en ejecución y accesible.",
     "card": {
       "notInStack": "No está en el stack",
@@ -978,6 +978,11 @@
     },
     "plan": {
       "title": "Plan del stack",
+      "bar_one": "{{count}} cambio listo",
+      "bar_other": "{{count}} cambios listos",
+      "bar_many": "{{count}} cambios listos",
+      "review": "Revisar",
+      "done": "Hecho",
       "nothingToApply": "Nada que aplicar",
       "apply_one": "Aplicar {{count}} cambio",
       "apply_other": "Aplicar {{count}} cambios",
@@ -1028,10 +1033,10 @@
   "overview": {
     "nowPlaying": "Reproduciendo ahora",
     "nothingPlaying": "No se está reproduciendo nada",
-    "nothingPlayingHint": "Los streams activos de todas las instancias aparecerán aquí.",
-    "streams": "Streams"
+    "nothingPlayingHint": "Los streams activos de todas las instancias aparecerán aquí."
   },
   "instances": {
+    "streams": "Streams",
     "started": "Iniciado",
     "database": "Base de datos",
     "connected": "conectada",
@@ -1094,21 +1099,13 @@
     "emptyHint": "Los usuarios aparecen aquí en cuanto se conectan a una instancia de stream-share."
   },
   "vod": {
-    "shareLinksHint": "¿Necesitas un enlace de canal en vivo para un intervalo de tiempo? Usa <link>Enlaces compartidos</link>.",
-    "searchPlaceholder": "Buscar películas y series en todas las instancias…",
-    "search": "Buscar",
     "copyUrl": "Copiar URL",
     "download": "Descargar",
-    "initialTitle": "Busca una película o serie",
-    "initialHint": "Los resultados se obtienen en vivo de cada instancia que tenga un proveedor Xtream configurado — aquí no se indexa ni almacena nada.",
-    "searching": "Buscando…",
     "noResults": "Sin resultados para «{{query}}»",
     "noResultsHint": "Prueba con otro título u otra ortografía.",
     "episodeCount_one": "{{count}} episodio",
     "episodeCount_other": "{{count}} episodios",
-    "episodeCount_many": "{{count}} episodios",
-    "hideEpisodes": "Ocultar episodios",
-    "showEpisodes": "Mostrar episodios"
+    "episodeCount_many": "{{count}} episodios"
   },
   "settings": {
     "generalSaved": "Ajustes generales guardados.",
@@ -1162,6 +1159,26 @@
       "revokeTitle": "¿Revocar el token de API?",
       "replaceTitle": "¿Sustituir el token de API?",
       "confirmBody": "Todo lo que siga usando el token actual dejará de funcionar de inmediato."
+    },
+    "sections": {
+      "appearance": "Apariencia",
+      "stack": "Stack",
+      "vpn": "VPN",
+      "aliases": "Alias",
+      "general": "General",
+      "backup": "Copia de seguridad",
+      "password": "Contraseña",
+      "api": "Acceso a la API"
+    },
+    "groups": {
+      "system": "Sistema",
+      "suite": "Suite"
+    },
+    "wizard": "Asistente",
+    "appearance": {
+      "theme": "Tema",
+      "light": "Claro",
+      "dark": "Oscuro"
     }
   },
   "vpn": {
@@ -1248,5 +1265,37 @@
       "limits": "Máximo permitido: 24 horas. Hasta 3 dispositivos pueden usar un enlace a la vez.",
       "create": "Crear enlace"
     }
+  },
+  "home": {
+    "review": "Revisar",
+    "online": "{{online}}/{{total}} en línea",
+    "vpnSettings": "Ajustes de VPN",
+    "sharedLinks": "Enlaces compartidos",
+    "activeShares_one": "{{count}} activo",
+    "activeShares_other": "{{count}} activos"
+  },
+  "contentSearch": {
+    "allInstancesLong": "Todas las instancias",
+    "instanceFilter": "Filtrar por instancia",
+    "allInstances": "Todas",
+    "tab": "Búsqueda",
+    "placeholder": "Buscar canales, series y películas…",
+    "clear": "Borrar búsqueda",
+    "hintTitle": "Buscar en cada instancia",
+    "hint": "Escribe al menos 2 caracteres para canales en directo, o 3 para películas y series. Los resultados llegan en vivo de cada instancia; aquí no se guarda nada.",
+    "live": "Canales en directo",
+    "series": "Series",
+    "movies": "Películas",
+    "share": "Compartir",
+    "showAll": "Ver todo ({{count}})",
+    "showLess": "Ver menos",
+    "seasons_one": "{{count}} temporada",
+    "seasons_other": "{{count}} temporadas",
+    "searchingVod": "Buscando películas y series…",
+    "instanceFailed": "No se pudo buscar en {{instance}}.",
+    "vodFailed": "Falló la búsqueda de películas y series.",
+    "specials": "Especiales",
+    "season": "Temporada {{count}}",
+    "seasons_many": "{{count}} temporadas"
   }
 }

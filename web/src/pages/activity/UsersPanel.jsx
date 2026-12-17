@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import Layout from "../components/Layout.jsx";
-import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus } from "../components/common.jsx";
-import { api } from "../lib/api.js";
-import { usePolling } from "../lib/usePolling.js";
-import { streamTypeText } from "../lib/format.js";
-import { useFormat } from "../lib/useFormat.js";
+import { Card, Badge, EmptyState, ErrorNote, RefreshError, Skeleton, RefreshButton, PollStatus, Toolbar } from "../../components/common.jsx";
+import { api } from "../../lib/api.js";
+import { usePolling } from "../../lib/usePolling.js";
+import { streamTypeText } from "../../lib/format.js";
+import { useDesktop } from "../../lib/useDesktop.js";
+import { useFormat } from "../../lib/useFormat.js";
 
-export default function Users({ pollIntervalMs }) {
+export default function UsersPanel({ pollIntervalMs }) {
   const { t } = useTranslation();
+  const desktop = useDesktop();
   const { formatDateTime } = useFormat();
   const [search, setSearch] = useState("");
   const { data, error, loading, updatedAt, refresh } = usePolling(() => api.users(), pollIntervalMs, []);
@@ -34,12 +35,10 @@ export default function Users({ pollIntervalMs }) {
   });
 
   return (
-    <Layout
-      title={t("nav.users")}
-      headerExtra={
+    <>
+      <Toolbar>
         <RefreshButton onClick={refresh} />
-      }
-    >
+      </Toolbar>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <input
           type="search"
@@ -65,6 +64,34 @@ export default function Users({ pollIntervalMs }) {
           <Skeleton className="h-96" />
         ) : sorted.length === 0 ? (
           <EmptyState title={t("users.empty")} subtitle={t("users.emptyHint")} />
+        ) : !desktop ? (
+          <Card className="overflow-hidden">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+              {sorted.map((u, idx) => (
+                <li key={`${u.instance_id}-${u.Username}-${idx}`} className="flex min-w-0 flex-col gap-1 px-4 py-3">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="min-w-0 break-words text-sm font-medium text-slate-800 dark:text-slate-100">
+                      {u.display_name || u.Username}
+                      {u.DiscordName && <span className="ml-1.5 text-xs font-normal text-slate-400">({u.DiscordName})</span>}
+                    </p>
+                    <span className="shrink-0">
+                      {u.StreamID ? <Badge tone="green">{t("users.watching")}</Badge> : <Badge tone="slate">{t("users.idle")}</Badge>}
+                    </span>
+                  </div>
+                  {u.StreamID && (
+                    <p className="break-words text-sm text-slate-600 dark:text-slate-300">
+                      {u.StreamID} ({streamTypeText(t, u.StreamType)})
+                    </p>
+                  )}
+                  <p className="flex min-w-0 flex-wrap gap-x-2 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="break-words">{u.instance_name}</span>
+                    <span className="break-all">{u.IPAddress || "—"}</span>
+                    <span>{formatDateTime(u.StartTime)}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Card>
         ) : (
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
@@ -111,6 +138,6 @@ export default function Users({ pollIntervalMs }) {
           </Card>
         )}
       </div>
-    </Layout>
+    </>
   );
 }

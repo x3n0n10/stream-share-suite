@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
-import Layout from "../components/Layout.jsx";
 import {
   Card,
   Badge,
@@ -11,17 +10,18 @@ import {
   Button,
   ConfirmDialog,
   RefreshButton,
+  Toolbar,
   PollStatus,
-} from "../components/common.jsx";
-import { IconCheck, IconCopy, IconTrash } from "../components/Icons.jsx";
-import { api } from "../lib/api.js";
-import { copyToClipboard } from "../lib/clipboard.js";
-import { usePolling } from "../lib/usePolling.js";
-import { useConfig } from "../lib/ConfigContext.jsx";
-import { errorText } from "../lib/serverText.js";
-import { useFormat } from "../lib/useFormat.js";
-import { failedPoll, formatWindow, shareState, sortShares } from "../lib/shareLinks.js";
-import NewShareDialog from "./shareLinks/NewShareDialog.jsx";
+} from "../../components/common.jsx";
+import { IconCheck, IconCopy, IconTrash } from "../../components/Icons.jsx";
+import { api } from "../../lib/api.js";
+import { copyToClipboard } from "../../lib/clipboard.js";
+import { usePolling } from "../../lib/usePolling.js";
+import { useConfig } from "../../lib/ConfigContext.jsx";
+import { errorText } from "../../lib/serverText.js";
+import { useFormat } from "../../lib/useFormat.js";
+import { failedPoll, formatWindow, shareState, sortShares } from "../../lib/shareLinks.js";
+import NewShareDialog from "./NewShareDialog.jsx";
 
 const STATE_TONE = { active: "green", scheduled: "amber", ended: "slate", revoked: "slate" };
 
@@ -36,7 +36,7 @@ async function loadShares(instanceId) {
   }
 }
 
-export default function ShareLinks({ pollIntervalMs }) {
+export default function SharedLinks({ pollIntervalMs }) {
   const { t } = useTranslation();
   const { formatWeekday } = useFormat();
   const config = useConfig();
@@ -106,11 +106,14 @@ export default function ShareLinks({ pollIntervalMs }) {
   }
 
   return (
-    <Layout title={t("nav.shares")} headerExtra={<RefreshButton onClick={refresh} />}>
+    <>
+      <Toolbar>
+        <RefreshButton onClick={refresh} />
+      </Toolbar>
       <p className="mb-4 text-xs text-slate-400 dark:text-slate-500">
         <Trans
           i18nKey="shareLinks.vodHint"
-          components={{ link: <Link to="/vod" className="text-accent-600 hover:underline dark:text-accent-400" /> }}
+          components={{ link: <Link to="/content?tab=search" className="text-accent-600 hover:underline dark:text-accent-400" /> }}
         />
       </p>
 
@@ -252,6 +255,6 @@ export default function ShareLinks({ pollIntervalMs }) {
         onConfirm={revoke}
         onCancel={() => setRevoking(null)}
       />
-    </Layout>
+    </>
   );
 }
