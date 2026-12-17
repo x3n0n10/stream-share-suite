@@ -20,7 +20,7 @@ const script = ({ uid, gid }) =>
 
 // Never throws: a helper that cannot run only costs the operator a warning.
 export async function prepareCacheFolder(key, values, { log = () => {}, ownership = realOwnership() } = {}) {
-  const cachePath = customCachePath(values);
+  const cachePath = customCachePath(values, key);
   if (!cachePath || !ownership || (ownership.uid === 0 && ownership.gid === 0)) return;
 
   const name = `${instanceContainerName(key, values)}-cache-init`;

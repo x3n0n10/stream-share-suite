@@ -131,7 +131,8 @@
     "port_range_too_small_one": "{{count}} Instanz liegt außerhalb des neuen Bereichs und dort sind nicht genug freie Plätze vorhanden ({{free}} verfügbar) — erweitere den Bereich oder entferne zuerst Instanzen.",
     "port_range_too_small_other": "{{count}} Instanzen liegen außerhalb des neuen Bereichs und dort sind nicht genug freie Plätze vorhanden ({{free}} verfügbar) — erweitere den Bereich oder entferne zuerst Instanzen.",
     "postgres_wait_timeout": "PostgreSQL unter {{describe}} hat innerhalb von {{seconds}} s keine Verbindungen angenommen: {{message}}",
-    "http_failed": "Anfrage an {{path}} fehlgeschlagen: HTTP {{status}}"
+    "http_failed": "Anfrage an {{path}} fehlgeschlagen: HTTP {{status}}",
+    "cache_root_invalid": "Der Cache-Ordner muss ein absoluter Pfad auf dem Docker-Host sein, z. B. /mnt/cache."
   },
   "validation": {
     "required": "{{field}} ist erforderlich.",
@@ -828,16 +829,18 @@
       "gluetunHelp": "Der Tunnel, über den der Datenverkehr jeder Instanz läuft."
     },
     "features": {
-      "intro": "Besondere Funktionen von StreamShare. Hier richtest du Dinge wie Caching und Pufferung ein. Der Ordner unten ist der Ort, an dem eine Instanz ihre temporären Dateien ablegt: VOD-Cache und Catchup-Puffer.",
-      "helper": "<i>Hilfe</i>: Du kannst hier einen übergeordneten Ordner auf dem Docker-Host angeben, der dann als übergeordneter Ordner für die Instanzen unten dient. Betroffen sind nur Instanzen, für die noch kein Dateipfad gesetzt ist. Unterordner werden automatisch angehängt.",
-      "pathNote": "Lass die Pfade unten leer, um jeden Cache im eigenen Datenordner der Suite zu halten. Caches können zig Gigabyte groß werden, daher empfehlen wir einen absoluten Pfad auf einer fürs Caching gedachten Festplatte mit entsprechend freiem Platz. Existiert der Ordner noch nicht, erstellt ihn die Suite für die PUID/PGID, unter der die Suite läuft. Ein vorhandener Ordner behält seinen Besitzer und muss daher für diesen Benutzer beschreibbar sein.",
-      "vodCache": "VOD lokal cachen",
+      "intro": "Besondere Funktionen von StreamShare, etwa Caching und Pufferung. Im Ordner unten legt eine Instanz ihre temporären Dateien ab: zwischengespeicherte Filme und Serien sowie Puffer für Live-Kanäle.",
+      "vodCache": "Filme und Serien lokal cachen (VOD)",
       "catchup": "Live-Kanäle für Catchup puffern",
-      "catchupHours": "Stunden Catchup, die behalten werden",
-      "cachePath": "Speicherort temporärer Dateien auf diesem Host",
-      "cachePathPlaceholder": "Leer: der Datenordner der Suite",
       "title": "Caching",
-      "use": "Caching einrichten"
+      "use": "Caching einrichten",
+      "root": "Cache-Ordner auf dem Host",
+      "rootPlaceholder": "z. B. /mnt/cache",
+      "rootHelp": "Jede Instanz bekommt hier einen eigenen Unterordner mit ihrem Namen. Caches können Dutzende Gigabyte groß werden, wähle also ein Laufwerk mit genug Platz. Leer lassen, um den Datenordner der Suite zu verwenden.",
+      "catalog": "Anbieterkatalog",
+      "catalogHelp": "Jede Instanz speichert die Kanal-, Film- und Serienliste ihres Anbieters. Arbeitsspeicher ist am schnellsten, aber ein sehr großer Katalog kann über 700 MB RAM belegen. Festplatte braucht nur etwa 90 MB RAM und legt die Liste stattdessen im Cache-Ordner ab, mit etwas langsamerer Suche. Wähle Festplatte, wenn dein Docker-Host wenig RAM hat.",
+      "memory": "Arbeitsspeicher",
+      "disk": "Festplatte"
     },
     "access": {
       "intro": "Völlig optional. Ermöglicht dir, die Instanzen von außerhalb deines lokalen Netzwerks zu erreichen. Für den DNS-/Routing-Teil bist du selbst zuständig — das hier teilt jeder Instanz nur ihre eigene von außen erreichbare Adresse mit.",
@@ -971,7 +974,17 @@
         "typeToConfirm": "Gib zur Bestätigung <strong>{{name}}</strong> ein",
         "confirmDrop": "Entfernen und Datenbank löschen"
       },
-      "passThrough": "Pass-through"
+      "passThrough": "Pass-through",
+      "cacheRoot": {
+        "title": "Cache-Ordner",
+        "description": "Ordner auf dem Host, unter dem die Caches der Instanzen liegen, ein Unterordner pro Instanz. Eine Instanz mit eigenem Cache-Ort behält ihn.",
+        "dialogTitle": "Cache-Ordner ändern?",
+        "dialogBody": "Diese Instanzen nutzen den aktuellen Ordner: {{list}}. Die Suite verschiebt oder löscht nie Dateien auf dem Host.",
+        "switch": "Auf den neuen Ordner umstellen",
+        "switchHelp": "Ihre Caches starten leer im neuen Ordner. Verschiebe die alten Unterordner selbst, wenn du den Cache behalten willst.",
+        "keep": "Dort lassen, wo sie sind",
+        "keepHelp": "Jede wird mit ihrem aktuellen Ordner als eigenem Cache-Ort festgelegt. Nur neue Instanzen nutzen den neuen Ordner."
+      }
     },
     "plan": {
       "title": "Stack-Plan",

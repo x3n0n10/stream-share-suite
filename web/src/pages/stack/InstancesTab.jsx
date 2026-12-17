@@ -62,6 +62,67 @@ function PortRangeSetting({ settings, onSave, busy }) {
   );
 }
 
+// The Suite-wide host folder that caches live under, one subfolder per
+// instance. Changing it never moves files: when instances already use the old
+// root, the user picks whether they follow the new root (starting empty) or
+// stay pinned to their current folder.
+function CacheRootSetting({ settings, onSave, busy }) {
+  const { t } = useTranslation();
+  const [draft, setDraft] = useState(settings.cacheRoot || "");
+  const [asking, setAsking] = useState(false);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    setDraft(settings.cacheRoot || "");
+  }, [settings.cacheRoot]);
+
+  async function save(keepExisting) {
+    setAsking(false);
+    setError(null);
+    try {
+      await onSave({ cacheRoot: draft, keepExisting });
+    } catch (err) {
+      setError(errorText(err, t));
+    }
+  }
+
+  const users = settings.cacheRootUsers || [];
+  const dirty = draft.trim().replace(/\/+$/, "") !== (settings.cacheRoot || "");
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div>
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t("stack.instances.cacheRoot.title")}</h2>
+        <p className="mt-1 max-w-prose text-xs text-slate-500 dark:text-slate-400">{t("stack.instances.cacheRoot.description")}</p>
+        {error && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{error}</p>}
+      </div>
+      <div className="flex items-center gap-2">
+        <input
+          className={FIELD}
+          value={draft}
+          disabled={busy}
+          placeholder={t("setup.features.rootPlaceholder")}
+          onChange={(e) => setDraft(e.target.value)}
+        />
+        <Button tone="ghost" onClick={() => (settings.cacheRoot && users.length ? setAsking(true) : save(false))} disabled={busy || !dirty}>
+          {t("common.save")}
+        </Button>
+      </div>
+      <Sheet open={asking} onClose={() => setAsking(false)} title={t("stack.instances.cacheRoot.dialogTitle")}>
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+          {t("stack.instances.cacheRoot.dialogBody", { list: users.join(", ") })}
+        </p>
+        <div className="mt-4 flex flex-col gap-2">
+          <Button tone="accent" onClick={() => save(false)}>{t("stack.instances.cacheRoot.switch")}</Button>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{t("stack.instances.cacheRoot.switchHelp")}</p>
+          <Button onClick={() => save(true)}>{t("stack.instances.cacheRoot.keep")}</Button>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{t("stack.instances.cacheRoot.keepHelp")}</p>
+        </div>
+      </Sheet>
+    </div>
+  );
+}
+
 // Removing an instance asks about its database rather than deciding for you.
 // The container is trivially rebuilt; the watch history is not, so keeping it
 // is the default and dropping it needs the name typed back.
@@ -257,6 +318,11 @@ export default function InstancesTab({
       {settings && (
         <Card className="p-5">
           <PortRangeSetting settings={settings} onSave={onSaveSettings} busy={busy} />
+        </Card>
+      )}
+      {settings && (
+        <Card className="p-5">
+          <CacheRootSetting settings={settings} onSave={onSaveSettings} busy={busy} />
         </Card>
       )}
 

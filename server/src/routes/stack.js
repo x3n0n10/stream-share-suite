@@ -44,6 +44,9 @@ import {
   instanceContainerName,
   portBand,
   busyBandPorts,
+  cacheRoot,
+  cacheRootUsers,
+  setCacheRoot,
   allocatedPorts,
   reassignOutOfRangeInstances,
   PORT_BAND_WIDTH,
@@ -195,6 +198,8 @@ export function createStackRouter() {
       caddyEnabled: isCaddyEnabled(),
       containerPrefix: containerPrefix(),
       instancePortStart: portBand().first,
+      cacheRoot: cacheRoot(),
+      cacheRootUsers: cacheRootUsers().map(({ key, values }) => values.displayName || key),
     };
   }
 
@@ -245,6 +250,13 @@ export function createStackRouter() {
         return sendError(res, 400, err);
       }
       setSetting(PORT_BAND_START_SETTING, start);
+    }
+    if (typeof req.body?.cacheRoot === "string") {
+      const root = req.body.cacheRoot.trim();
+      if (root && !root.startsWith("/")) {
+        return sendError(res, 400, new SuiteError("cache_root_invalid", "The cache folder must be an absolute path on the Docker host, like /mnt/cache."));
+      }
+      setCacheRoot(root, { keepExisting: req.body.keepExisting === true });
     }
     res.json(stackSettings());
   });

@@ -133,7 +133,8 @@
     "port_range_too_small_many": "{{count}} instancias quedan fuera del nuevo rango y no hay suficientes huecos libres ({{free}} disponibles) — amplía el rango o elimina instancias primero.",
     "port_range_too_small_other": "{{count}} instancias quedan fuera del nuevo rango y no hay suficientes huecos libres ({{free}} disponibles) — amplía el rango o elimina instancias primero.",
     "postgres_wait_timeout": "PostgreSQL en {{describe}} no aceptó conexiones en {{seconds}} s: {{message}}",
-    "http_failed": "La solicitud a {{path}} falló: HTTP {{status}}"
+    "http_failed": "La solicitud a {{path}} falló: HTTP {{status}}",
+    "cache_root_invalid": "La carpeta de caché debe ser una ruta absoluta en el host Docker, como /mnt/cache."
   },
   "validation": {
     "required": "{{field}} es obligatorio.",
@@ -838,16 +839,18 @@
       "gluetunHelp": "El túnel por el que se enrutará el tráfico de cada instancia."
     },
     "features": {
-      "intro": "Funciones especiales que ofrece StreamShare. Aquí puedes configurar cosas como la caché y el almacenamiento en búfer. La carpeta de abajo es donde una instancia guarda sus archivos temporales: la caché de VOD y los búferes de catchup.",
-      "helper": "<i>Ayuda</i>: puedes introducir aquí una carpeta padre del host de Docker que se usará como carpeta padre para las instancias de abajo. Solo afecta a las instancias que aún no tienen definida una ruta de archivos. Las subcarpetas se añadirán automáticamente.",
-      "pathNote": "Deja las rutas de abajo en blanco para mantener cada caché en la carpeta de datos de la propia Suite. Las cachés pueden crecer hasta decenas de gigabytes, así que recomendamos una ruta absoluta en un disco pensado para caché, con ese espacio libre. Si la carpeta aún no existe, la Suite la crea para el PUID/PGID con el que se ejecuta la Suite. Una carpeta existente conserva su propietario, por lo que debe poder escribirse para ese usuario.",
-      "vodCache": "Guardar VOD en caché local",
+      "intro": "Funciones especiales que ofrece StreamShare, como la caché y el búfer. La carpeta de abajo es donde una instancia guarda sus archivos temporales: películas y series en caché, y búferes de canales en vivo.",
+      "vodCache": "Guardar películas y series en caché local (VOD)",
       "catchup": "Almacenar canales en vivo para catchup",
-      "catchupHours": "Horas de catchup a conservar",
-      "cachePath": "Ubicación de los archivos temporales en este host",
-      "cachePathPlaceholder": "En blanco: la carpeta de datos de la Suite",
       "title": "Caché",
-      "use": "Configurar la caché"
+      "use": "Configurar la caché",
+      "root": "Carpeta de caché en el host",
+      "rootPlaceholder": "p. ej. /mnt/cache",
+      "rootHelp": "Cada instancia tiene aquí su propia subcarpeta, con su nombre. Las cachés pueden ocupar decenas de gigabytes, así que elige un disco con espacio de sobra. Déjalo vacío para usar la carpeta de datos de la Suite.",
+      "catalog": "Catálogo del proveedor",
+      "catalogHelp": "Cada instancia guarda la lista de canales, películas y series de su proveedor. La memoria es lo más rápido, pero un catálogo muy grande puede ocupar más de 700 MB de RAM. El disco solo necesita unos 90 MB de RAM y guarda la lista en la carpeta de caché, con búsquedas algo más lentas. Elige Disco si tu host de Docker tiene poca RAM.",
+      "memory": "Memoria",
+      "disk": "Disco"
     },
     "access": {
       "intro": "Totalmente opcional. Te permite acceder a las instancias desde fuera de tu red local. La parte de DNS/enrutamiento es cosa tuya — esto solo le dice a cada instancia cuál es su propia dirección accesible desde el exterior.",
@@ -982,7 +985,17 @@
         "typeToConfirm": "Escribe <strong>{{name}}</strong> para confirmar",
         "confirmDrop": "Quitar y eliminar la base de datos"
       },
-      "passThrough": "pass-through"
+      "passThrough": "pass-through",
+      "cacheRoot": {
+        "title": "Carpeta de caché",
+        "description": "Carpeta del host donde viven las cachés de las instancias, una subcarpeta por instancia. Una instancia con su propia ubicación de caché la conserva.",
+        "dialogTitle": "¿Cambiar la carpeta de caché?",
+        "dialogBody": "Estas instancias usan la carpeta actual: {{list}}. La Suite nunca mueve ni borra archivos del host.",
+        "switch": "Pasarlas a la nueva carpeta",
+        "switchHelp": "Sus cachés empiezan vacías en la nueva carpeta. Mueve tú las subcarpetas antiguas si quieres conservar lo cacheado.",
+        "keep": "Dejarlas donde están",
+        "keepHelp": "Cada una queda fijada a su carpeta actual como ubicación propia. Solo las instancias nuevas usan la nueva carpeta."
+      }
     },
     "plan": {
       "title": "Plan del stack",
