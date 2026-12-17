@@ -65,7 +65,14 @@ export async function renderGluetunSpec(values) {
   // never guessed.
   const selfNetworks = await getSelfNetworks();
   const subnets = selfNetworks.map((n) => n.subnet).filter(Boolean);
-  if (subnets.length > 0) env.FIREWALL_OUTBOUND_SUBNETS = subnets.join(",");
+  // Added to, never replacing, any subnets the operator listed under extraEnv
+  // (e.g. a LAN range): overwriting them silently dropped the operator's line.
+  const extraSubnets = String(env.FIREWALL_OUTBOUND_SUBNETS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const allSubnets = [...new Set([...subnets, ...extraSubnets])];
+  if (allSubnets.length > 0) env.FIREWALL_OUTBOUND_SUBNETS = allSubnets.join(",");
 
   const networks = String(values.networks || NETWORKS_FIELD.default)
     .split(",")

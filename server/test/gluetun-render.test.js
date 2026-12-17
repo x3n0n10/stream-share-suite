@@ -48,6 +48,11 @@ test("computes FIREWALL_OUTBOUND_SUBNETS from the Suite's own network", async ()
   assert.equal(spec.env.FIREWALL_OUTBOUND_SUBNETS, "172.18.0.0/24");
 });
 
+test("keeps subnets the operator added under extra environment variables", async () => {
+  const spec = await renderGluetunSpec({ ...WIREGUARD_VALUES, extraEnv: "FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24, 172.18.0.0/24" });
+  assert.equal(spec.env.FIREWALL_OUTBOUND_SUBNETS, "172.18.0.0/24,192.168.1.0/24");
+});
+
 test("joins multiple self-networks' subnets when the Suite is on more than one", async () => {
   nextInspectResponse.NetworkSettings.Networks.extra = { IPAddress: "10.0.0.5", IPPrefixLen: 16 };
   const spec = await renderGluetunSpec(WIREGUARD_VALUES);
