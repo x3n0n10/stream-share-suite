@@ -8,7 +8,8 @@
 // HTTP_CONTROL_SERVER_ADDRESS. Both are computed by the reconciler rather than
 // asked of the operator — see reconcile/gluetun.js — because both encode
 // something the Suite already knows (its own network's subnet; the fixed
-// control port it talks to) rather than a real choice.
+// control port it talks to) rather than a real choice. Extra subnets an
+// operator wants on top go in the outboundSubnets field.
 //
 // gluetun supports around 40 providers, and a handful need fields beyond the
 // common wireguard/openvpn pair below (Mullvad requires an explicit interface

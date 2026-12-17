@@ -156,6 +156,19 @@ test("importing gluetun folds unmodelled env into extraEnv but never the compute
   assert.doesNotMatch(values.extraEnv, /VPN_SERVICE_PROVIDER/, "modelled fields are not duplicated into extraEnv");
 });
 
+test("importing gluetun keeps FIREWALL_OUTBOUND_SUBNETS as the Extra outbound subnets field", async () => {
+  const c = addContainer({
+    name: "g",
+    image: "qmcgaw/gluetun:latest",
+    env: ["VPN_SERVICE_PROVIDER=nordvpn", "FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24"],
+  });
+  await importCandidate(c.Id, "gluetun");
+
+  const values = getComponentValues("gluetun");
+  assert.equal(values.outboundSubnets, "192.168.1.0/24");
+  assert.doesNotMatch(values.extraEnv || "", /FIREWALL_OUTBOUND_SUBNETS/);
+});
+
 test("re-importing gluetun without overwrite is refused once it is already configured", async () => {
   const c = addContainer({ name: "g", image: "qmcgaw/gluetun:latest", env: ["VPN_SERVICE_PROVIDER=nordvpn"] });
   await importCandidate(c.Id, "gluetun");
