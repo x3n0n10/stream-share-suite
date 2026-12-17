@@ -798,9 +798,6 @@
       "instances": "Instancias",
       "features": "Funciones",
       "database": "Base de datos",
-      "access": "Acceso externo",
-      "vpn": "VPN",
-      "health": "Estado",
       "done": "Listo"
     },
     "title": "Asistente de configuración",
@@ -809,12 +806,18 @@
         "instances": "Añade tus proveedores de IPTV como instancias — cada una tiene su propio contenedor, base de datos y clave de API, configurados por ti.",
         "caching": "Activa la caché de VOD y el almacenamiento de catchup, por instancia.",
         "external": "Haz una instancia accesible desde fuera de tu red, con HTTPS gestionado automáticamente si quieres.",
-        "vpn": "Enruta todo por una VPN, compartida por todas las instancias.",
-        "health": "Vigila el estado de las instancias y haz que la VPN se reconecte sola cuando un proveedor la bloquee."
+        "vpn": "Enruta todo por una VPN, compartida por todas las instancias."
       },
       "title": "Te damos la bienvenida",
       "intro": "Unos pocos pasos cortos dejan StreamShare Suite totalmente configurado. Responde lo que sepas; lo que dejes en blanco conserva un valor por defecto razonable, y todo lo de aquí se puede cambiar más tarde desde Ajustes o la página Stack. Tranquilo, no se cambiará ni creará nada hasta que pulses «Aplicar» en la página Stack al final de la configuración.",
-      "start": "¡Empezar!"
+      "start": "¡Empezar!",
+      "needTitle": "¿Qué necesitas?",
+      "needIntro": "La mayoría de instalaciones no lo necesitan. Marca una opción para añadir su paso.",
+      "needPorts": "Un rango de puertos personalizado",
+      "needPortsHelp": "Las instancias usan por defecto los puertos {{first}}–{{last}}.",
+      "portsBusy": "Algunos puertos por defecto ya están en uso en este host ({{ports}}), así que lo hemos marcado por ti.",
+      "needDb": "Mi propia base de datos PostgreSQL",
+      "needDbHelp": "Si no, se crea una automáticamente."
     },
     "done": {
       "title": "¡Todo configurado!",
@@ -842,27 +845,18 @@
       "catchup": "Almacenar canales en vivo para catchup",
       "catchupHours": "Horas de catchup a conservar",
       "cachePath": "Ubicación de los archivos temporales en este host",
-      "cachePathPlaceholder": "En blanco: la carpeta de datos de la Suite"
-    },
-    "health": {
-      "intro": "Opcional. Permite que el watchdog de VPN reconecte el túnel cuando un proveedor bloquea la IP de salida actual — elige qué instancias tener en cuenta.",
-      "probeTitle": "Canal de prueba por instancia",
-      "probeHelp": "Para que la comprobación de estado funcione, debes indicar un canal de prueba para cada instancia. Ese canal se «verá» de forma sintética para comprobar si es accesible. Escribe un nombre de canal para buscar y elegir un resultado, o introduce directamente un ID de stream si ya lo conoces.",
-      "streamId": "{{name}} — ID de stream",
-      "checkTimes": "Horas de comprobación (locales) — normalmente basta con dos veces al día. Elige horas que suelan quedar fuera de tus propias horas de visionado, para que la comprobación de estado no interfiera cuando estés viendo algo.",
-      "checkTimesLabel": "Horas de comprobación",
-      "skip": "Omitir"
+      "cachePathPlaceholder": "En blanco: la carpeta de datos de la Suite",
+      "title": "Caché",
+      "use": "Configurar la caché"
     },
     "access": {
       "intro": "Totalmente opcional. Te permite acceder a las instancias desde fuera de tu red local. La parte de DNS/enrutamiento es cosa tuya — esto solo le dice a cada instancia cuál es su propia dirección accesible desde el exterior.",
-      "discordEnable": "Activar el bot de Discord",
-      "discordNeedsUrl": "(necesita antes una URL base pública)",
-      "tokenSet": "Hay un token establecido. Déjalo en blanco para conservarlo, o escribe uno nuevo para sustituirlo.",
-      "tokenRequired": "Obligatorio para activar Discord.",
-      "adminRole": "ID del rol de administrador (opcional)",
       "caddyTitle": "¿Acceder a estas URL desde tu red local?",
-      "caddyHelp": "Para eso sirve Caddy. Redirige la URL que introduzcas arriba a la instancia y el puerto correctos. Ojo: sigues siendo tú quien debe apuntar el DNS de esa URL a este host; lo más probable es que necesites tu propio servidor DNS para ello (como AdGuard Home o Pi-hole).",
-      "caddyPublish": "Publicar instancias mediante Caddy"
+      "caddyHelp": "Para eso sirve Caddy. Redirige la URL que introduzcas arriba a la instancia y el puerto correctos. Ojo: sigues siendo tú quien debe apuntar el DNS de esa URL a este host; lo más probable es que necesites tu propio servidor DNS para ello (como AdGuard Home o Pi-hole). Solo necesitas Caddy si quieres usar esas direcciones públicas también dentro de tu red. Llegar a las instancias en casa por dirección IP o nombre de host funciona sin Caddy.",
+      "caddyPublish": "Publicar instancias mediante Caddy",
+      "title": "Acceso desde fuera",
+      "use": "Hacer las instancias accesibles fuera de mi red",
+      "privateNetwork": "¿Usas Tailscale, ZeroTier u otra red privada para llegar a casa? Entonces puedes saltarte esto: tus dispositivos ya llegan a las instancias por su dirección local."
     },
     "instances": {
       "accessModes": {
@@ -901,12 +895,26 @@
         "xtreamBaseUrl": "p. ej. http://provider.example:8080",
         "m3uUrl": "p. ej. http://provider.example/get.php?username=u&password=p&type=m3u_plus&output=m3u8"
       },
-      "signIn": "Cómo inician sesión los usuarios",
       "add": "Añadir instancia",
       "addOne": "Añade al menos una instancia para continuar",
       "continueWith_one": "Continuar con {{count}} instancia",
       "continueWith_other": "Continuar con {{count}} instancias",
-      "continueWith_many": "Continuar con {{count}} instancias"
+      "continueWith_many": "Continuar con {{count}} instancias",
+      "sub": {
+        "name": {
+          "title": "Ponle nombre a tu instancia",
+          "intro": "Cada instancia corresponde a una cuenta con un proveedor IPTV. ¿Tienes dos proveedores, o dos cuentas con el mismo? Simplemente añade otra instancia después. Ponle a esta un nombre que reconozcas, como el del proveedor."
+        },
+        "provider": {
+          "title": "Tu proveedor",
+          "intro": "De dónde vienen los streams. Encontrarás estos datos en el correo de bienvenida o el portal de tu proveedor."
+        },
+        "signIn": {
+          "title": "Cómo inician sesión los usuarios",
+          "intro": "Las credenciales que usan las apps para conectarse a esta instancia."
+        }
+      },
+      "moreOptions": "Más opciones"
     },
     "close": "Cerrar"
   },

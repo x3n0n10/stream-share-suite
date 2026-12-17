@@ -27,6 +27,7 @@ export default function SchemaForm({
   extraOptions,
   componentKey,
   beforeField,
+  collapsedGroups,
 }) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState(() => initialDraft(fields));
@@ -77,16 +78,33 @@ export default function SchemaForm({
         const basic = visible.filter((f) => !f.advanced);
         const advanced = visible.filter((f) => f.advanced);
         if (visible.length === 0) return null;
+        // A named group of only advanced fields becomes one toggle itself, rather
+        // than a heading over a separate "Advanced" toggle.
+        const allAdvanced = !!groupName && basic.length === 0;
+        const shown = allAdvanced ? advanced : basic;
+        const hidden = allAdvanced ? [] : advanced;
+        // An all-advanced group always starts closed; a group the caller asked to
+        // collapse starts open only when something in it was filled in before.
+        const collapsible = allAdvanced || collapsedGroups?.includes(groupName);
+        const Wrapper = collapsible ? "details" : "div";
+        const heading = (
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {groupText(t, kind, groupName)}
+          </h3>
+        );
 
         return (
-          <div key={groupName || "_"} className="flex flex-col gap-3">
-            {groupName && (
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                {groupText(t, kind, groupName)}
-              </h3>
-            )}
+          <Wrapper
+            key={groupName || "_"}
+            className={`flex flex-col gap-3 ${collapsible ? "group" : ""}`}
+            open={collapsible ? !allAdvanced && groupFieldList.some(hasStoredValue) : undefined}
+          >
+            {groupName && (collapsible ? <summary className="flex cursor-pointer list-none items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                <span className="text-[10px] transition-transform group-open:rotate-90">▶</span>
+                {heading}
+              </summary> : heading)}
             <div className="grid gap-3 sm:grid-cols-2">
-              {basic.map((field) => (
+              {shown.map((field) => (
                 <Fragment key={field.key}>
                   {beforeField?.[field.key]}
                   <FieldInput
@@ -106,13 +124,13 @@ export default function SchemaForm({
                 </Fragment>
               ))}
             </div>
-            {advanced.length > 0 && (
+            {hidden.length > 0 && (
               <details className="group">
                 <summary className="cursor-pointer text-xs font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
                   {t("schemaForm.advanced")}
                 </summary>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  {advanced.map((field) => (
+                  {hidden.map((field) => (
                     <FieldInput
                       key={field.key}
                       kind={kind}
@@ -127,7 +145,7 @@ export default function SchemaForm({
                 </div>
               </details>
             )}
-          </div>
+          </Wrapper>
         );
       })}
 
@@ -322,6 +340,12 @@ function renderControl(field, value, onChange, extra, componentKey, draft) {
       autoComplete={field.secret ? "new-password" : "off"}
     />
   );
+}
+
+function hasStoredValue(field) {
+  const v = field.value;
+  const empty = v === undefined || v === null || v === "" || v === false || (Array.isArray(v) && v.length === 0);
+  return !empty && String(v) !== String(field.default ?? "");
 }
 
 function initialDraft(fields) {

@@ -28,6 +28,7 @@ function blankDraft() {
     xtreamPassword: "",
     m3uUrl: "",
     accessMode: "provider",
+    timezone: BROWSER_TZ,
     authUser: "",
     authPassword: "",
     ldapServer: "",
@@ -45,6 +46,7 @@ function toPatch(draft) {
   const base = {
     displayName: draft.displayName,
     providerType: draft.providerType,
+    timezone: draft.timezone,
     ...(draft.providerType === "m3u"
       ? { m3uUrl: draft.m3uUrl }
       : {
@@ -73,9 +75,40 @@ function toPatch(draft) {
   return { ...base, authMode: "basic", authUser: draft.xtreamUser, authPassword: draft.xtreamPassword };
 }
 
-export default function StepInstances({ instances, setInstances, onNext, onBack }) {
+// Every zone the browser knows, plus the one it is in (older browsers may lack the list).
+const BROWSER_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+const TIMEZONES = [...new Set([BROWSER_TZ, ...(Intl.supportedValuesOf?.("timeZone") ?? [])])].sort();
+
+const SUB_STEPS = ["name", "provider", "signIn"];
+
+function ModeButtons({ modes, value, onChange, label }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {modes.map((mode) => (
+        <button
+          key={mode}
+          type="button"
+          onClick={() => onChange(mode)}
+          className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+            value === mode
+              ? "bg-accent-600 text-white"
+              : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+          }`}
+        >
+          {label(mode)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function StepInstances({ instances, setInstances, onNext, onBack, onSubStep }) {
   const { t } = useTranslation();
-  const [adding, setAdding] = useState(false);
+  // "overview", or the index of the add sub-step being shown. First run goes
+  // straight into adding.
+  const [sub, setSub] = useState(instances.length ? "overview" : 0);
+  const [subDirection, setSubDirection] = useState("forward");
+  const [showMoreSignIn, setShowMoreSignIn] = useState(false);
   const [draft, setDraft] = useState(blankDraft());
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
@@ -86,6 +119,22 @@ export default function StepInstances({ instances, setInstances, onNext, onBack 
   const [editFields, setEditFields] = useState(null);
   const [editSaving, setEditSaving] = useState(false);
   const [editError, setEditError] = useState(null);
+
+  useEffect(() => {
+    onSubStep(sub === "overview" ? null : { index: sub, count: SUB_STEPS.length });
+  }, [sub, onSubStep]);
+
+  function goSub(next) {
+    setSubDirection(sub === "overview" || next === "overview" || next > sub ? "forward" : "back");
+    setError(null);
+    setSub(next);
+  }
+
+  function subBack() {
+    if (sub > 0) goSub(sub - 1);
+    else if (instances.length) goSub("overview");
+    else onBack?.();
+  }
 
   useEffect(() => {
     if (!editingKey || editFields) return;
@@ -110,15 +159,15 @@ export default function StepInstances({ instances, setInstances, onNext, onBack 
     }));
   }
 
-  function toggleAdding() {
+  function startAdding() {
     setEditingKey(null);
     setEditFields(null);
-    setAdding((v) => !v);
-    setError(null);
+    setDraft(blankDraft());
+    setShowMoreSignIn(false);
+    goSub(0);
   }
 
   function toggleEditing(key) {
-    setAdding(false);
     setError(null);
     setEditingKey((current) => (current === key ? null : key));
     setEditFields(null);
@@ -133,7 +182,7 @@ export default function StepInstances({ instances, setInstances, onNext, onBack 
       const { key, port } = await api.createStackInstance(toPatch(draft));
       setInstances((prev) => [...prev, { key, port, displayName: draft.displayName }]);
       setDraft(blankDraft());
-      setAdding(false);
+      goSub("overview");
     } catch (err) {
       setError(errorText(err, t));
     } finally {
@@ -156,6 +205,199 @@ export default function StepInstances({ instances, setInstances, onNext, onBack 
     } finally {
       setEditSaving(false);
     }
+  }
+
+  if (sub !== "overview") {
+    const id = SUB_STEPS[sub];
+    const last = sub === SUB_STEPS.length - 1;
+    return (
+      <div key={sub} className={`wizard-step wizard-step-${subDirection}`}>
+        <Card className="p-6">
+          <form
+            onSubmit={(e) => (last ? addInstance(e) : (e.preventDefault(), goSub(sub + 1)))}
+            className="flex flex-col gap-5"
+          >
+            <div>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                {t(`setup.instances.sub.${id}.title`)}
+              </h2>
+              <p className="mt-1.5 max-w-prose text-sm text-slate-500 dark:text-slate-400">
+                {t(`setup.instances.sub.${id}.intro`)}
+              </p>
+            </div>
+
+            {id === "name" && (
+              <Field label={fieldText(t, "instance", "displayName", "label")}>
+                <input
+                  className={FIELD}
+                  value={draft.displayName}
+                  onChange={(e) => set("displayName", e.target.value)}
+                  required
+                  autoFocus
+                />
+              </Field>
+            )}
+
+            {id === "provider" && (
+              <>
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{fieldText(t, "instance", "providerType", "label")}</span>
+                  <ModeButtons
+                    modes={PROVIDER_TYPES}
+                    value={draft.providerType}
+                    onChange={setProviderType}
+                    label={(type) =>
+                      type === "xtream"
+                        ? t("setup.instances.recommendedOption", { label: fieldText(t, "instance", "providerType", `options.${type}`) })
+                        : fieldText(t, "instance", "providerType", `options.${type}`)
+                    }
+                  />
+                  <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                    {t(`setup.instances.providerTypes.${draft.providerType}.help`)}
+                  </span>
+                </div>
+                {draft.providerType === "xtream" ? (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Field label={fieldText(t, "instance", "xtreamBaseUrl", "label")} hint={t("setup.instances.hints.xtreamBaseUrl")}>
+                      <input className={FIELD} value={draft.xtreamBaseUrl} onChange={(e) => set("xtreamBaseUrl", e.target.value)} required autoFocus />
+                    </Field>
+                    <Field label={fieldText(t, "instance", "xtreamUser", "label")}>
+                      <input className={FIELD} value={draft.xtreamUser} onChange={(e) => set("xtreamUser", e.target.value)} required />
+                    </Field>
+                    <Field label={fieldText(t, "instance", "xtreamPassword", "label")}>
+                      <input className={FIELD} type="password" value={draft.xtreamPassword} onChange={(e) => set("xtreamPassword", e.target.value)} required />
+                    </Field>
+                  </div>
+                ) : (
+                  <Field label={t("setup.instances.fields.m3uUrl")} hint={t("setup.instances.hints.m3uUrl")}>
+                    <input className={FIELD} value={draft.m3uUrl} onChange={(e) => set("m3uUrl", e.target.value)} required autoFocus />
+                  </Field>
+                )}
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Field label={fieldText(t, "instance", "timezone", "label")} hint={fieldText(t, "instance", "timezone", "help")}>
+                    <select className={FIELD} value={draft.timezone} onChange={(e) => set("timezone", e.target.value)}>
+                      {TIMEZONES.map((tz) => (
+                        <option key={tz} value={tz}>
+                          {tz}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                </div>
+              </>
+            )}
+
+            {id === "signIn" && (
+              <>
+                {showMoreSignIn || draft.accessMode !== "provider" ? (
+                  <div className="flex flex-col gap-2">
+                    <ModeButtons
+                      modes={ACCESS_MODES.filter((mode) => mode !== "provider" || draft.providerType === "xtream")}
+                      value={draft.accessMode}
+                      onChange={(mode) => set("accessMode", mode)}
+                      label={(mode) => t(`setup.instances.accessModes.${mode}.label`)}
+                    />
+                    <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                      {t(`setup.instances.accessModes.${draft.accessMode}.help`)}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="rounded-lg border border-accent-500/30 bg-accent-50/50 px-4 py-3 dark:bg-accent-900/20">
+                    <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
+                      {t("setup.instances.accessModes.provider.label")}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      {t("setup.instances.accessModes.provider.help")}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowMoreSignIn(true)}
+                      className="mt-2 text-xs font-medium text-accent-700 hover:underline dark:text-accent-400"
+                    >
+                      {t("setup.instances.moreOptions")}
+                    </button>
+                  </div>
+                )}
+              {draft.accessMode === "custom" && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Field label={fieldText(t, "instance", "authUser", "label")}>
+                    <input
+                      className={FIELD}
+                      value={draft.authUser}
+                      onChange={(e) => set("authUser", e.target.value)}
+                      required
+                    />
+                  </Field>
+                  <Field label={fieldText(t, "instance", "authPassword", "label")}>
+                    <input
+                      className={FIELD}
+                      type="password"
+                      value={draft.authPassword}
+                      onChange={(e) => set("authPassword", e.target.value)}
+                      required
+                    />
+                  </Field>
+                </div>
+              )}
+
+              {draft.accessMode === "ldap" && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Field label={fieldText(t, "instance", "ldapServer", "label")} hint={fieldText(t, "instance", "ldapServer", "help")}>
+                    <input
+                      className={FIELD}
+                      value={draft.ldapServer}
+                      onChange={(e) => set("ldapServer", e.target.value)}
+                      required
+                    />
+                  </Field>
+                  <Field label={fieldText(t, "instance", "ldapBaseDn", "label")}>
+                    <input
+                      className={FIELD}
+                      value={draft.ldapBaseDn}
+                      onChange={(e) => set("ldapBaseDn", e.target.value)}
+                      required
+                    />
+                  </Field>
+                  <Field label={fieldText(t, "instance", "ldapBindDn", "label")}>
+                    <input
+                      className={FIELD}
+                      value={draft.ldapBindDn}
+                      onChange={(e) => set("ldapBindDn", e.target.value)}
+                      required
+                    />
+                  </Field>
+                  <Field label={fieldText(t, "instance", "ldapBindPassword", "label")}>
+                    <input
+                      className={FIELD}
+                      type="password"
+                      value={draft.ldapBindPassword}
+                      onChange={(e) => set("ldapBindPassword", e.target.value)}
+                      required
+                    />
+                  </Field>
+                </div>
+              )}
+              </>
+            )}
+
+            {error && <ErrorNote message={error} />}
+
+            <div className="flex items-center gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+              {(sub > 0 || instances.length > 0 || onBack) && (
+                <Button type="button" tone="ghost" onClick={subBack}>
+                  {t("common.back")}
+                </Button>
+              )}
+              <div className="ml-auto">
+                <Button type="submit" tone="accent" loading={saving} disabled={saving}>
+                  {last ? t("setup.instances.add") : t("common.continue")}
+                </Button>
+              </div>
+            </div>
+          </form>
+        </Card>
+      </div>
+    );
   }
 
   return (
@@ -233,191 +475,10 @@ export default function StepInstances({ instances, setInstances, onNext, onBack 
       )}
 
       <div className="mt-4">
-        <Button type="button" tone="ghost" onClick={toggleAdding}>
-          {adding ? t("common.cancel") : t("setup.instances.addAnother")}
+        <Button type="button" tone="ghost" onClick={startAdding}>
+          {t("setup.instances.addAnother")}
         </Button>
       </div>
-
-      {adding && (
-        <form
-          onSubmit={addInstance}
-          className="mt-4 flex flex-col gap-5 border-t border-slate-200 pt-4 dark:border-slate-800"
-        >
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field label={fieldText(t, "instance", "displayName", "label")}>
-              <input
-                className={FIELD}
-                value={draft.displayName}
-                onChange={(e) => set("displayName", e.target.value)}
-                required
-                autoFocus
-              />
-            </Field>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{fieldText(t, "instance", "providerType", "label")}</span>
-            <div className="flex flex-wrap gap-2">
-              {PROVIDER_TYPES.map((type) => (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => setProviderType(type)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-                    draft.providerType === type
-                      ? "bg-accent-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
-                  }`}
-                >
-                  {type === "xtream"
-                    ? t("setup.instances.recommendedOption", { label: fieldText(t, "instance", "providerType", `options.${type}`) })
-                    : fieldText(t, "instance", "providerType", `options.${type}`)}
-                </button>
-              ))}
-            </div>
-            <span className="text-[11px] text-slate-400 dark:text-slate-500">
-              {t(`setup.instances.providerTypes.${draft.providerType}.help`)}
-            </span>
-          </div>
-
-          {draft.providerType === "xtream" ? (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Field label={fieldText(t, "instance", "xtreamBaseUrl", "label")} hint={t("setup.instances.hints.xtreamBaseUrl")}>
-                <input
-                  className={FIELD}
-                  value={draft.xtreamBaseUrl}
-                  onChange={(e) => set("xtreamBaseUrl", e.target.value)}
-                  required
-                />
-              </Field>
-              <Field label={fieldText(t, "instance", "xtreamUser", "label")}>
-                <input
-                  className={FIELD}
-                  value={draft.xtreamUser}
-                  onChange={(e) => set("xtreamUser", e.target.value)}
-                  required
-                />
-              </Field>
-              <Field label={fieldText(t, "instance", "xtreamPassword", "label")}>
-                <input
-                  className={FIELD}
-                  type="password"
-                  value={draft.xtreamPassword}
-                  onChange={(e) => set("xtreamPassword", e.target.value)}
-                  required
-                />
-              </Field>
-            </div>
-          ) : (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Field
-                label={t("setup.instances.fields.m3uUrl")}
-                hint={t("setup.instances.hints.m3uUrl")}
-              >
-                <input
-                  className={FIELD}
-                  value={draft.m3uUrl}
-                  onChange={(e) => set("m3uUrl", e.target.value)}
-                  required
-                />
-              </Field>
-            </div>
-          )}
-
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{t("setup.instances.signIn")}</span>
-            <div className="flex flex-wrap gap-2">
-              {ACCESS_MODES.filter((mode) => mode !== "provider" || draft.providerType === "xtream").map(
-                (mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => set("accessMode", mode)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-                      draft.accessMode === mode
-                        ? "bg-accent-600 text-white"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
-                    }`}
-                  >
-                    {t(`setup.instances.accessModes.${mode}.label`)}
-                  </button>
-                )
-              )}
-            </div>
-            <span className="text-[11px] text-slate-400 dark:text-slate-500">
-              {t(`setup.instances.accessModes.${draft.accessMode}.help`)}
-            </span>
-          </div>
-
-          {draft.accessMode === "custom" && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Field label={fieldText(t, "instance", "authUser", "label")}>
-                <input
-                  className={FIELD}
-                  value={draft.authUser}
-                  onChange={(e) => set("authUser", e.target.value)}
-                  required
-                />
-              </Field>
-              <Field label={fieldText(t, "instance", "authPassword", "label")}>
-                <input
-                  className={FIELD}
-                  type="password"
-                  value={draft.authPassword}
-                  onChange={(e) => set("authPassword", e.target.value)}
-                  required
-                />
-              </Field>
-            </div>
-          )}
-
-          {draft.accessMode === "ldap" && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Field label={fieldText(t, "instance", "ldapServer", "label")} hint={fieldText(t, "instance", "ldapServer", "help")}>
-                <input
-                  className={FIELD}
-                  value={draft.ldapServer}
-                  onChange={(e) => set("ldapServer", e.target.value)}
-                  required
-                />
-              </Field>
-              <Field label={fieldText(t, "instance", "ldapBaseDn", "label")}>
-                <input
-                  className={FIELD}
-                  value={draft.ldapBaseDn}
-                  onChange={(e) => set("ldapBaseDn", e.target.value)}
-                  required
-                />
-              </Field>
-              <Field label={fieldText(t, "instance", "ldapBindDn", "label")}>
-                <input
-                  className={FIELD}
-                  value={draft.ldapBindDn}
-                  onChange={(e) => set("ldapBindDn", e.target.value)}
-                  required
-                />
-              </Field>
-              <Field label={fieldText(t, "instance", "ldapBindPassword", "label")}>
-                <input
-                  className={FIELD}
-                  type="password"
-                  value={draft.ldapBindPassword}
-                  onChange={(e) => set("ldapBindPassword", e.target.value)}
-                  required
-                />
-              </Field>
-            </div>
-          )}
-
-          {error && <ErrorNote message={error} />}
-
-          <div>
-            <Button type="submit" tone="accent" loading={saving} disabled={saving}>
-              {t("setup.instances.add")}
-            </Button>
-          </div>
-        </form>
-      )}
 
       <div className="mt-5 flex items-center gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
         {onBack && (
@@ -426,7 +487,7 @@ export default function StepInstances({ instances, setInstances, onNext, onBack 
           </Button>
         )}
         <div className="ml-auto">
-          <Button type="button" tone="accent" onClick={() => onNext("features")} disabled={instances.length === 0}>
+          <Button type="button" tone="accent" onClick={() => onNext()} disabled={instances.length === 0}>
             {instances.length === 0
               ? t("setup.instances.addOne")
               : t("setup.instances.continueWith", { count: instances.length })}

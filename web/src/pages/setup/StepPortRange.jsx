@@ -23,7 +23,7 @@ export default function StepPortRange({ onNext, onBack }) {
     setError(null);
     try {
       await api.saveStackSettings({ instancePortStart: Number(draft) });
-      onNext("instances");
+      onNext();
     } catch (err) {
       setError(errorText(err, t));
     } finally {

@@ -798,9 +798,6 @@
       "instances": "Instances",
       "features": "Fonctions",
       "database": "Base de données",
-      "access": "Accès externe",
-      "vpn": "VPN",
-      "health": "Contrôle",
       "done": "Terminé"
     },
     "title": "Assistant de configuration",
@@ -809,12 +806,18 @@
         "instances": "Ajoutez votre ou vos fournisseurs IPTV comme instances — chacune reçoit son propre conteneur, sa propre base de données et sa propre clé d'API, configurés pour vous.",
         "caching": "Activez le cache VOD et la mise en tampon catchup, par instance.",
         "external": "Rendez une instance accessible depuis l'extérieur de votre réseau, avec HTTPS géré automatiquement si vous le souhaitez.",
-        "vpn": "Faites tout passer par un VPN, partagé par toutes les instances.",
-        "health": "Surveillez la santé des instances et laissez le VPN se reconnecter tout seul lorsqu'un fournisseur le bloque."
+        "vpn": "Faites tout passer par un VPN, partagé par toutes les instances."
       },
       "title": "Bienvenue",
       "intro": "Quelques étapes rapides suffisent pour configurer entièrement StreamShare Suite. Répondez à ce que vous savez ; tout ce que vous laissez vide garde une valeur par défaut raisonnable, et tout ce qui est ici peut être modifié plus tard depuis Paramètres ou la page Stack. Pas d'inquiétude, rien ne sera modifié ni créé tant que vous n'aurez pas cliqué sur « Appliquer » sur la page Stack à la fin de la configuration.",
-      "start": "C'est parti !"
+      "start": "C'est parti !",
+      "needTitle": "De quoi avez-vous besoin ?",
+      "needIntro": "La plupart des installations n'en ont pas besoin. Cochez une option pour ajouter son étape.",
+      "needPorts": "Une plage de ports personnalisée",
+      "needPortsHelp": "Les instances utilisent par défaut les ports {{first}}–{{last}}.",
+      "portsBusy": "Certains ports par défaut sont déjà utilisés sur cet hôte ({{ports}}), nous avons donc coché cette option pour vous.",
+      "needDb": "Ma propre base PostgreSQL",
+      "needDbHelp": "Sinon, une base est créée automatiquement pour vous."
     },
     "done": {
       "title": "Tout est prêt !",
@@ -842,27 +845,18 @@
       "catchup": "Mettre en tampon les chaînes en direct pour le catchup",
       "catchupHours": "Heures de catchup à conserver",
       "cachePath": "Emplacement des fichiers temporaires sur cet hôte",
-      "cachePathPlaceholder": "Vide : le dossier de données de la Suite"
-    },
-    "health": {
-      "intro": "Facultatif. Permet au watchdog VPN de reconnecter le tunnel lorsqu'un fournisseur bloque l'IP de sortie actuelle — choisissez les instances à prendre en compte.",
-      "probeTitle": "Chaîne de test par instance",
-      "probeHelp": "Pour que le contrôle de santé fonctionne, vous devez indiquer une chaîne de test pour chaque instance. Cette chaîne sera « regardée » de façon synthétique pour vérifier qu'elle est accessible. Saisissez un nom de chaîne pour chercher et choisir un résultat, ou entrez directement un ID de flux si vous le connaissez déjà.",
-      "streamId": "{{name}} — ID du flux",
-      "checkTimes": "Heures de vérification (locales) — deux fois par jour suffisent en général. Choisissez des heures qui tombent habituellement en dehors de vos propres heures de visionnage, pour que le contrôle de santé ne gêne pas votre lecture.",
-      "checkTimesLabel": "Heures de vérification",
-      "skip": "Passer"
+      "cachePathPlaceholder": "Vide : le dossier de données de la Suite",
+      "title": "Mise en cache",
+      "use": "Configurer la mise en cache"
     },
     "access": {
       "intro": "Entièrement facultatif. Permet d'atteindre les instances depuis l'extérieur de votre réseau local. La partie DNS/routage est de votre ressort — ceci indique simplement à chaque instance quelle est sa propre adresse joignable de l'extérieur.",
-      "discordEnable": "Activer le bot Discord",
-      "discordNeedsUrl": "(nécessite d'abord une URL de base publique)",
-      "tokenSet": "Un jeton est défini. Laissez vide pour le conserver, ou saisissez-en un nouveau pour le remplacer.",
-      "tokenRequired": "Requis pour activer Discord.",
-      "adminRole": "ID du rôle admin (facultatif)",
       "caddyTitle": "Atteindre ces URL depuis votre réseau local ?",
-      "caddyHelp": "C'est à cela que sert Caddy. Il redirige l'URL saisie ci-dessus vers la bonne instance et le bon port. Attention : c'est à vous de faire pointer le DNS de cette URL vers cet hôte ; vous aurez très probablement besoin de votre propre serveur DNS pour cela (comme AdGuard Home ou Pi-hole).",
-      "caddyPublish": "Publier les instances via Caddy"
+      "caddyHelp": "C'est à cela que sert Caddy. Il redirige l'URL saisie ci-dessus vers la bonne instance et le bon port. Attention : c'est à vous de faire pointer le DNS de cette URL vers cet hôte ; vous aurez très probablement besoin de votre propre serveur DNS pour cela (comme AdGuard Home ou Pi-hole). Vous n'avez besoin de Caddy que si vous voulez aussi utiliser ces adresses publiques sur votre propre réseau. Accéder aux instances chez vous par adresse IP ou nom d'hôte fonctionne sans Caddy.",
+      "caddyPublish": "Publier les instances via Caddy",
+      "title": "Accès depuis l'extérieur",
+      "use": "Rendre les instances accessibles hors de mon réseau",
+      "privateNetwork": "Vous utilisez Tailscale, ZeroTier ou un autre réseau privé pour accéder à votre domicile ? Vous pouvez alors passer cette étape : vos appareils atteignent déjà les instances via leur adresse locale."
     },
     "instances": {
       "accessModes": {
@@ -901,12 +895,26 @@
         "xtreamBaseUrl": "p. ex. http://provider.example:8080",
         "m3uUrl": "p. ex. http://provider.example/get.php?username=u&password=p&type=m3u_plus&output=m3u8"
       },
-      "signIn": "Connexion des utilisateurs",
       "add": "Ajouter l'instance",
       "addOne": "Ajoutez au moins une instance pour continuer",
       "continueWith_one": "Continuer avec {{count}} instance",
       "continueWith_other": "Continuer avec {{count}} instances",
-      "continueWith_many": "Continuer avec {{count}} instances"
+      "continueWith_many": "Continuer avec {{count}} instances",
+      "sub": {
+        "name": {
+          "title": "Nommez votre instance",
+          "intro": "Chaque instance correspond à un compte chez un fournisseur IPTV. Vous avez deux fournisseurs, ou deux comptes chez le même ? Ajoutez simplement une autre instance ensuite. Donnez à celle-ci un nom facile à reconnaître, comme celui du fournisseur."
+        },
+        "provider": {
+          "title": "Votre fournisseur",
+          "intro": "D'où viennent les flux. Ces informations figurent dans l'e-mail de bienvenue ou le portail de votre fournisseur."
+        },
+        "signIn": {
+          "title": "Connexion des utilisateurs",
+          "intro": "Les identifiants utilisés par les applications pour se connecter à cette instance."
+        }
+      },
+      "moreOptions": "Plus d'options"
     },
     "close": "Fermer"
   },

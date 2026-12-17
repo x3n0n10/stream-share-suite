@@ -95,6 +95,7 @@ export default function GluetunCard({
             kind="gluetun"
             fields={fields}
             onSave={save}
+            collapsedGroups={["Server selection"]}
             saving={saving}
             error={error}
             submitLabel={t("stack.card.saveConfiguration")}

@@ -788,9 +788,6 @@
       "instances": "Instances",
       "features": "Features",
       "database": "Database",
-      "access": "External access",
-      "vpn": "VPN",
-      "health": "Health check",
       "done": "Done"
     },
     "title": "Setup wizard",
@@ -799,12 +796,18 @@
         "instances": "Add your IPTV provider(s) as instances — each gets its own container, database and API key, set up for you.",
         "caching": "Turn on VOD caching and catchup buffering, per instance.",
         "external": "Make an instance reachable from outside your network, with HTTPS handled automatically if you want it.",
-        "vpn": "Route everything through a VPN, shared across every instance.",
-        "health": "Watch instance health and have the VPN reconnect itself when a provider blocks it."
+        "vpn": "Route everything through a VPN, shared across every instance."
       },
       "title": "Welcome",
       "intro": "A few short steps get StreamShare Suite fully configured. Answer what you know; anything you leave blank keeps a sensible default, and everything here can be changed again later from Settings or the Stack page. Don't worry, nothing will be changed or created until you hit \"Apply\" on the Stack page at the end of the setup.",
-      "start": "Get started!"
+      "start": "Get started!",
+      "needTitle": "What do you need?",
+      "needIntro": "Most setups don't need these. Tick one to add its step.",
+      "needPorts": "A custom port range",
+      "needPortsHelp": "Instances use ports {{first}}–{{last}} by default.",
+      "portsBusy": "Some default ports are already in use on this host ({{ports}}), so we ticked this for you.",
+      "needDb": "My own PostgreSQL database",
+      "needDbHelp": "Otherwise one is created for you automatically."
     },
     "done": {
       "title": "You're set up!",
@@ -832,27 +835,18 @@
       "catchup": "Buffer live channels for catchup",
       "catchupHours": "Hours of catchup to keep",
       "cachePath": "Temporary files location on this host",
-      "cachePathPlaceholder": "Blank: the Suite's data folder"
-    },
-    "health": {
-      "intro": "Optional. Lets the VPN watchdog reconnect the tunnel when a provider blocks the current exit IP — pick which instances to take into account.",
-      "probeTitle": "Probe channel per instance",
-      "probeHelp": "In order for the health check to work, you need to specify a channel to probe for each instance. This channel will be synthetically 'viewed' to see if it's accessible. Type a channel name to search and pick a result, or enter a stream ID directly if you already know it.",
-      "streamId": "{{name}} — Stream ID",
-      "checkTimes": "Check times (local) — usually twice a day should be enough. Pick times that are usually outside of your own viewing hours, so the health check doesn't interfere with you watching.",
-      "checkTimesLabel": "Check times",
-      "skip": "Skip"
+      "cachePathPlaceholder": "Blank: the Suite's data folder",
+      "title": "Caching",
+      "use": "Set up caching"
     },
     "access": {
       "intro": "Completely optional. Allows you to reach the instances from outside your local network. You're responsible for the DNS/routing part — this just tells each instance what its own externally-reachable address is.",
-      "discordEnable": "Enable Discord bot",
-      "discordNeedsUrl": "(needs a public base URL first)",
-      "tokenSet": "A token is set. Leave blank to keep it, or type a new one to replace it.",
-      "tokenRequired": "Required to enable Discord.",
-      "adminRole": "Admin role ID (optional)",
       "caddyTitle": "Reach these URLs from your local network?",
-      "caddyHelp": "This is what Caddy is for. It redirects the URL you enter above to the right instance and port. Beware: you're still responsible for pointing that URL's DNS at this host; you will most likely need your own DNS server for this (like AdGuard Home or Pi-hole).",
-      "caddyPublish": "Publish instances through Caddy"
+      "caddyHelp": "This is what Caddy is for. It redirects the URL you enter above to the right instance and port. Beware: you're still responsible for pointing that URL's DNS at this host; you will most likely need your own DNS server for this (like AdGuard Home or Pi-hole). You only need Caddy if you want to use those public addresses inside your own network too. Reaching the instances at home by IP address or hostname works without Caddy.",
+      "caddyPublish": "Publish instances through Caddy",
+      "title": "Reach it from outside",
+      "use": "Make instances reachable from outside my network",
+      "privateNetwork": "Using Tailscale, ZeroTier or another private network to reach home? Then you can skip this: your devices already reach the instances at their local address."
     },
     "instances": {
       "accessModes": {
@@ -891,11 +885,25 @@
         "xtreamBaseUrl": "e.g. http://provider.example:8080",
         "m3uUrl": "e.g. http://provider.example/get.php?username=u&password=p&type=m3u_plus&output=m3u8"
       },
-      "signIn": "How users sign in",
       "add": "Add instance",
       "addOne": "Add at least one instance to continue",
       "continueWith_one": "Continue with {{count}} instance",
-      "continueWith_other": "Continue with {{count}} instances"
+      "continueWith_other": "Continue with {{count}} instances",
+      "sub": {
+        "name": {
+          "title": "Name your instance",
+          "intro": "Each instance stands for one account with one IPTV provider. Got two providers, or two accounts with the same one? You'll simply add another instance afterwards. Give this one a name you'll recognise, like the provider's."
+        },
+        "provider": {
+          "title": "Your provider",
+          "intro": "Where the streams come from. You'll find these details in your provider's welcome email or portal."
+        },
+        "signIn": {
+          "title": "How users sign in",
+          "intro": "The credentials apps use to connect to this instance."
+        }
+      },
+      "moreOptions": "More options"
     },
     "close": "Close"
   },

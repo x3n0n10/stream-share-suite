@@ -184,6 +184,7 @@ export const api = {
   stackComponents: () => get("/api/stack/components"),
   stackSettings: () => get("/api/stack/settings"),
   saveStackSettings: (payload) => put("/api/stack/settings", payload),
+  stackPortCheck: () => get("/api/stack/port-check"),
   stackPlan: () => get("/api/stack/plan"),
   stackInstances: () => get("/api/stack/instances"),
   failoverSupport: () => get("/api/stack/failover-support"),

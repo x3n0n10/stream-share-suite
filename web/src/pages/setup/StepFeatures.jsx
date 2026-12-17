@@ -7,6 +7,7 @@ import { Trans, useTranslation } from "react-i18next";
 export default function StepFeatures({ instances, onNext, onBack }) {
   const { t } = useTranslation();
   const [byKey, setByKey] = useState(null); // null until seeded
+  const [wanted, setWanted] = useState(false); // the yes/no question; off by default
   const [parentPath, setParentPath] = useState("");
   // key -> the last value auto-suggested for it, so typing a new parent path
   // knows whether to re-suggest (untouched) or leave a hand-edited path alone.
@@ -27,6 +28,7 @@ export default function StepFeatures({ instances, onNext, onBack }) {
         };
       });
       setByKey(seeded);
+      setWanted(Object.values(seeded).some((v) => v.vodCacheEnabled || v.catchupEnabled));
     });
     // Runs once, when this step is first shown — the instance list doesn't
     // change while this step is on screen.
@@ -65,7 +67,8 @@ export default function StepFeatures({ instances, onNext, onBack }) {
     try {
       const results = await Promise.allSettled(
         instances.map((i) => {
-          const values = byKey[i.key];
+          // Answering "no" switches caching off everywhere.
+          const values = wanted ? byKey[i.key] : { ...byKey[i.key], vodCacheEnabled: false, catchupEnabled: false };
           const cachingOn = values.vodCacheEnabled || values.catchupEnabled;
           return api.updateStackInstance(i.key, {
             vodCacheEnabled: values.vodCacheEnabled ? "true" : "false",
@@ -84,7 +87,7 @@ export default function StepFeatures({ instances, onNext, onBack }) {
         setError(failureMessage);
         return;
       }
-      onNext("database");
+      onNext();
     } finally {
       setSaving(false);
     }
@@ -93,7 +96,7 @@ export default function StepFeatures({ instances, onNext, onBack }) {
   if (byKey === null) {
     return (
       <Card className="p-6">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t("setup.steps.features")}</h2>
+        <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t("setup.features.title")}</h2>
         <p className="mt-5 text-sm text-slate-400">{t("common.loading")}</p>
       </Card>
     );
@@ -101,12 +104,19 @@ export default function StepFeatures({ instances, onNext, onBack }) {
 
   return (
     <Card className="p-6">
-      <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t("setup.steps.features")}</h2>
+      <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t("setup.features.title")}</h2>
       <p className="mt-1.5 max-w-prose text-sm text-slate-500 dark:text-slate-400">
         {t("setup.features.intro")}
       </p>
 
-      <label className="mt-4 flex flex-col gap-1.5">
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <span className="text-sm text-slate-700 dark:text-slate-300">{t("setup.features.use")}</span>
+        <OnOffToggle value={wanted} onChange={setWanted} />
+      </div>
+
+      {wanted && (
+      <div className="wizard-rise mt-5 border-t border-slate-200 pt-5 dark:border-slate-800">
+      <label className="flex flex-col gap-1.5">
         <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
           <Trans i18nKey="setup.features.helper" components={{ i: <span className="italic" /> }} />
         </span>
@@ -180,6 +190,8 @@ export default function StepFeatures({ instances, onNext, onBack }) {
           );
         })}
       </div>
+      </div>
+      )}
 
       {error && (
         <div className="mt-4">

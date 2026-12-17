@@ -388,7 +388,16 @@ export const INSTANCE_SCHEMA = {
       group: "Error slates",
       dependsOn: { key: "errorSlateEnabled", equals: "true" },
     },
-    // --- the container itself -----------------------------------------------
+    {
+      key: "fallbacks",
+      ...PASS_THROUGH_DISABLES,
+      envVar: null,
+      label: "Fallback instances",
+      help: "When a live channel cannot start on this instance (its provider fails, or all its connections are in use by other viewers), try these instances in order. Each one serves the channel only while it has a free provider connection of its own.",
+      type: "fallbacks",
+      default: "",
+      group: "Failover",
+    },
     {
       key: "passThrough",
       envVar: "PASS_THROUGH",
@@ -400,6 +409,7 @@ export const INSTANCE_SCHEMA = {
       default: "false",
       group: "Pass-through",
     },
+    // --- the container itself -----------------------------------------------
     {
       key: "image",
       envVar: null,
@@ -425,16 +435,6 @@ export const INSTANCE_SCHEMA = {
       help: "Allocated automatically from the instance port range set under Stack. Change it only if something else on this host already uses the allocated one.",
       group: "Container",
       advanced: true,
-    },
-    {
-      key: "fallbacks",
-      ...PASS_THROUGH_DISABLES,
-      envVar: null,
-      label: "Fallback instances",
-      help: "When a live channel cannot start on this instance (its provider fails, or all its connections are in use by other viewers), try these instances in order. Each one serves the channel only while it has a free provider connection of its own.",
-      type: "fallbacks",
-      default: "",
-      group: "Failover",
     },
     {
       key: "extraEnv",

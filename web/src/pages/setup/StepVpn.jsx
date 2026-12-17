@@ -35,7 +35,7 @@ export default function StepVpn({ onNext, onBack }) {
     setError(null);
     try {
       await api.saveComponent("gluetun", patch);
-      onNext("health");
+      onNext();
     } catch (err) {
       setError(errorText(err, t));
     } finally {
@@ -46,7 +46,7 @@ export default function StepVpn({ onNext, onBack }) {
   if (vpnEnabled === null) {
     return (
       <Card className="p-6">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t("setup.steps.vpn")}</h2>
+        <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t("setup.vpn.title")}</h2>
         <p className="mt-5 text-sm text-slate-400">{t("common.loading")}</p>
       </Card>
     );
@@ -96,6 +96,7 @@ export default function StepVpn({ onNext, onBack }) {
                 kind="gluetun"
                 fields={fields}
                 onSave={saveGluetun}
+                collapsedGroups={["Server selection"]}
                 saving={saving}
                 error={error}
                 submitLabel={t("common.continue")}
@@ -118,7 +119,7 @@ export default function StepVpn({ onNext, onBack }) {
             </Button>
           )}
           <div className="ml-auto">
-            <Button tone="accent" onClick={() => onNext("done")}>
+            <Button tone="accent" onClick={() => onNext()}>
               {t("common.continue")}
             </Button>
           </div>

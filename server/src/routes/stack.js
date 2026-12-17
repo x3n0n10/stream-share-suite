@@ -37,12 +37,13 @@ import {
   checkForUpdate,
 } from "../reconcile/reconciler.js";
 import { createJob, appendError, jobLogger, finishJob, getJob, isApplyRunning, setApplyRunning } from "../reconcile/jobs.js";
-import { ping, DockerError } from "../docker/client.js";
+import { ping, listContainers, DockerError } from "../docker/client.js";
 import { getSelfContainerName } from "../docker/self.js";
 import {
   instanceUrl,
   instanceContainerName,
   portBand,
+  busyBandPorts,
   allocatedPorts,
   reassignOutOfRangeInstances,
   PORT_BAND_WIDTH,
@@ -203,6 +204,19 @@ export function createStackRouter() {
 
   router.get("/settings", (req, res) => {
     res.json(stackSettings());
+  });
+
+  // For the setup wizard's "default range is taken" warning. Docker being
+  // unreachable isn't this check's problem to report, so it answers "none busy".
+  router.get("/port-check", async (req, res) => {
+    const band = portBand();
+    let busy = [];
+    try {
+      busy = busyBandPorts(await listContainers(), band);
+    } catch {
+      // Docker unreachable: report nothing busy.
+    }
+    res.json({ ...band, busy });
   });
 
   router.put("/settings", (req, res) => {

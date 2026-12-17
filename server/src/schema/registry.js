@@ -215,6 +215,7 @@ export function toPublicFields(schema, values) {
       dependsOn: field.dependsOn || null,
       disabledWhen: field.disabledWhen || null,
       disabledHint: field.disabledHint || null,
+      default: field.default ?? null,
     };
     if (field.type === "directiveEnv") {
       // dnsEnv packs several named secrets (one per {env.NAME} the sibling
