@@ -839,10 +839,9 @@
       "gluetunHelp": "El túnel por el que se enrutará el tráfico de cada instancia."
     },
     "features": {
-      "intro": "Funciones especiales que ofrece StreamShare. Aquí puedes configurar cosas como la caché y el almacenamiento en búfer. La carpeta de abajo es donde una instancia guarda sus archivos temporales: la caché de VOD y los búferes de catchup.",
-      "vodCache": "Guardar VOD en caché local",
+      "intro": "Funciones especiales que ofrece StreamShare, como la caché y el búfer. La carpeta de abajo es donde una instancia guarda sus archivos temporales: películas y series en caché, y búferes de canales en vivo.",
+      "vodCache": "Guardar películas y series en caché local (VOD)",
       "catchup": "Almacenar canales en vivo para catchup",
-      "catchupHours": "Horas de catchup a conservar",
       "title": "Caché",
       "use": "Configurar la caché",
       "root": "Carpeta de caché en el host",

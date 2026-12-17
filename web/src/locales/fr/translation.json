@@ -839,10 +839,9 @@
       "gluetunHelp": "Le tunnel par lequel passera le trafic de chaque instance."
     },
     "features": {
-      "intro": "Fonctions spéciales proposées par StreamShare. Vous pouvez ici régler des éléments comme le cache et la mise en tampon. Le dossier ci-dessous est l'endroit où une instance conserve ses fichiers temporaires : cache VOD et tampons catchup.",
-      "vodCache": "Mettre la VOD en cache localement",
+      "intro": "Fonctions spéciales proposées par StreamShare, comme le cache et la mise en tampon. Le dossier ci-dessous est l'endroit où une instance conserve ses fichiers temporaires : films et séries en cache, et tampons des chaînes en direct.",
+      "vodCache": "Mettre les films et séries en cache localement (VOD)",
       "catchup": "Mettre en tampon les chaînes en direct pour le catchup",
-      "catchupHours": "Heures de catchup à conserver",
       "title": "Mise en cache",
       "use": "Configurer la mise en cache",
       "root": "Dossier de cache sur l'hôte",

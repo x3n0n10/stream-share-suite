@@ -829,10 +829,9 @@
       "gluetunHelp": "The tunnel every instance's traffic will route through."
     },
     "features": {
-      "intro": "Special features offered by StreamShare. Here you can set up stuff like caching and buffering. The folder below is where an instance keeps its temporary files: VOD cache and catchup buffers.",
-      "vodCache": "Cache VOD locally",
+      "intro": "Special features offered by StreamShare, like caching and buffering. The folder below is where an instance keeps its temporary files: cached movies and TV series, and live channel buffers.",
+      "vodCache": "Cache movies and TV series locally (VOD)",
       "catchup": "Buffer live channels for catchup",
-      "catchupHours": "Hours of catchup to keep",
       "title": "Caching",
       "use": "Set up caching",
       "root": "Cache folder on the host",

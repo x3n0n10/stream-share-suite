@@ -829,10 +829,9 @@
       "gluetunHelp": "Der Tunnel, über den der Datenverkehr jeder Instanz läuft."
     },
     "features": {
-      "intro": "Besondere Funktionen von StreamShare. Hier richtest du Dinge wie Caching und Pufferung ein. Der Ordner unten ist der Ort, an dem eine Instanz ihre temporären Dateien ablegt: VOD-Cache und Catchup-Puffer.",
-      "vodCache": "VOD lokal cachen",
+      "intro": "Besondere Funktionen von StreamShare, etwa Caching und Pufferung. Im Ordner unten legt eine Instanz ihre temporären Dateien ab: zwischengespeicherte Filme und Serien sowie Puffer für Live-Kanäle.",
+      "vodCache": "Filme und Serien lokal cachen (VOD)",
       "catchup": "Live-Kanäle für Catchup puffern",
-      "catchupHours": "Stunden Catchup, die behalten werden",
       "title": "Caching",
       "use": "Caching einrichten",
       "root": "Cache-Ordner auf dem Host",

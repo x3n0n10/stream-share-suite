@@ -829,10 +829,9 @@
       "gluetunHelp": "De tunnel waar het verkeer van elke instance doorheen gaat."
     },
     "features": {
-      "intro": "Speciale functies van StreamShare. Hier stel je zaken in als caching en buffering. De map hieronder is waar een instance zijn tijdelijke bestanden bewaart: VOD-cache en catchup-buffers.",
-      "vodCache": "VOD lokaal cachen",
+      "intro": "Speciale functies van StreamShare, zoals caching en buffering. De map hieronder is waar een instance zijn tijdelijke bestanden bewaart: gecachete films en series, en buffers van live-kanalen.",
+      "vodCache": "Films en series lokaal cachen (VOD)",
       "catchup": "Live-kanalen bufferen voor catchup",
-      "catchupHours": "Uren catchup om te bewaren",
       "title": "Caching",
       "use": "Caching instellen",
       "root": "Cachemap op de host",

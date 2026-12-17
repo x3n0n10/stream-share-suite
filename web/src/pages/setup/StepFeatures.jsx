@@ -22,7 +22,6 @@ export default function StepFeatures({ instances, onNext, onBack }) {
         seeded[instances[idx].key] = {
           vodCacheEnabled: values.vodCacheEnabled === "true",
           catchupEnabled: values.catchupEnabled === "true",
-          catchupDurationHours: values.catchupDurationHours || "4",
         };
       });
       setByKey(seeded);
@@ -62,7 +61,6 @@ export default function StepFeatures({ instances, onNext, onBack }) {
           return api.updateStackInstance(i.key, {
             vodCacheEnabled: values.vodCacheEnabled ? "true" : "false",
             catchupEnabled: values.catchupEnabled ? "true" : "false",
-            ...(values.catchupEnabled ? { catchupDurationHours: values.catchupDurationHours } : {}),
           });
         })
       );
@@ -141,20 +139,6 @@ export default function StepFeatures({ instances, onNext, onBack }) {
                     onChange={(catchupEnabled) => patch(instance.key, { catchupEnabled })}
                   />
                 </div>
-                {values.catchupEnabled && (
-                  <label className="ml-6 flex flex-col gap-1.5">
-                    <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                      {t("setup.features.catchupHours")}
-                    </span>
-                    <input
-                      type="number"
-                      min="1"
-                      className={`${FIELD} w-32`}
-                      value={values.catchupDurationHours}
-                      onChange={(e) => patch(instance.key, { catchupDurationHours: e.target.value })}
-                    />
-                  </label>
-                )}
               </div>
 
             </div>
