@@ -25,6 +25,8 @@ export const DEFAULTS = {
 // its roles config, so both are stored and basic auth wins when both are set —
 // a client maps to exactly one method.
 function readGluetun() {
+  // Switched off on the Stack page: no VPN page or Home card, even with an explicit URL.
+  if (!isVpnEnabled()) return null;
   // An operator who lets the reconciler create gluetun (the Stack page) never
   // has to type its address in a second time here: with no explicit URL, fall
   // back to the same container name and fixed port renderGluetunSpec creates
@@ -38,11 +40,10 @@ function readGluetun() {
   let managedApiKey = "";
   if (!url) {
     // Only once the operator has actually filled in gluetun's own form on the
-    // Stack page — never on isVpnEnabled()'s bare default (true on a totally
-    // fresh install), which would otherwise report a VPN page "enabled"
-    // against a gluetun container that doesn't exist yet.
+    // Stack page, so a fresh install doesn't report a VPN page against a
+    // gluetun container that doesn't exist yet.
     const gluetunValues = getComponentValues("gluetun");
-    if (isVpnEnabled() && Object.keys(gluetunValues).length > 0) {
+    if (Object.keys(gluetunValues).length > 0) {
       url = `http://${gluetunContainerName(gluetunValues)}:8000`;
       managedApiKey = gluetunValues._controlServerApiKey || "";
     }

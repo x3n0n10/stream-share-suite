@@ -1,4 +1,5 @@
 import { Field } from "../settings/parts.jsx";
+import Segmented from "../../components/Segmented.jsx";
 import { useEffect, useState } from "react";
 import { Card, Button, ErrorNote, FIELD } from "../../components/common.jsx";
 import { IconEdit } from "../../components/Icons.jsx";
@@ -83,22 +84,7 @@ const SUB_STEPS = ["name", "provider", "signIn"];
 
 function ModeButtons({ modes, value, onChange, label }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      {modes.map((mode) => (
-        <button
-          key={mode}
-          type="button"
-          onClick={() => onChange(mode)}
-          className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
-            value === mode
-              ? "bg-accent-600 text-white"
-              : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
-          }`}
-        >
-          {label(mode)}
-        </button>
-      ))}
-    </div>
+    <Segmented value={value} onChange={onChange} options={modes.map((mode) => ({ id: mode, label: label(mode) }))} />
   );
 }
 

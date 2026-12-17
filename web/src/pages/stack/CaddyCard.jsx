@@ -4,7 +4,6 @@ import { Card, Badge, Button, OnOffToggle, FIELD } from "../../components/common
 import { IconRefresh } from "../../components/Icons.jsx";
 import SchemaForm from "../../components/SchemaForm.jsx";
 import { api } from "../../lib/api.js";
-import OffCard from "./OffCard.jsx";
 import HistoryPanel from "./HistoryPanel.jsx";
 import { useTranslation } from "react-i18next";
 import { catalogText } from "../../lib/schemaKeys.js";
@@ -54,9 +53,7 @@ export default function CaddyCard({
     await onSaved();
   }
 
-  if (settings && !settings.caddyEnabled) {
-    return <OffCard label={catalogText(t, component, "label")} disabled={busy} onChange={(caddyEnabled) => onSaveSettings({ caddyEnabled })} />;
-  }
+  const off = !!settings && !settings.caddyEnabled;
 
   return (
     <Card className="p-5">
@@ -77,7 +74,8 @@ export default function CaddyCard({
           )}
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          {!component.active && <Badge tone="slate">{t("stack.card.notInStack")}</Badge>}
+          {off && <Badge tone="slate">{t("common.off")}</Badge>}
+          {!off && !component.active && <Badge tone="slate">{t("stack.card.notInStack")}</Badge>}
           {component.active && (
             <button
               onClick={onPull}
@@ -92,6 +90,7 @@ export default function CaddyCard({
         </div>
       </div>
 
+      {!off && (<>
       <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-800">
         {fields === null ? (
           <p className="text-sm text-slate-400">{t("common.loading")}</p>
@@ -130,6 +129,7 @@ export default function CaddyCard({
           </div>
         )}
       </div>
+      </>)}
     </Card>
   );
 }
