@@ -133,7 +133,8 @@
     "port_range_too_small_other": "{{count}} instances sont en dehors de la nouvelle plage et il n'y a pas assez d'emplacements libres ({{free}} disponibles) — élargissez la plage ou supprimez d'abord des instances.",
     "postgres_wait_timeout": "PostgreSQL à {{describe}} n'a pas accepté de connexions en {{seconds}} s : {{message}}",
     "http_failed": "La requête vers {{path}} a échoué : HTTP {{status}}",
-    "cache_root_invalid": "Le dossier de cache doit être un chemin absolu sur l'hôte Docker, comme /mnt/cache."
+    "cache_root_invalid": "Le dossier de cache doit être un chemin absolu sur l'hôte Docker, comme /mnt/cache.",
+    "instances_update_failed": "Certaines instances n'ont pas pu être mises à jour : {{names}}"
   },
   "validation": {
     "required": "{{field}} est requis.",
@@ -208,7 +209,9 @@
     "step_progress": "[{{done}}/{{total}}] {{label}}",
     "applied_changes_one": "{{count}} modification appliquée.",
     "applied_changes_other": "{{count}} modifications appliquées.",
-    "applied_changes_many": "{{count}} modifications appliquées."
+    "applied_changes_many": "{{count}} modifications appliquées.",
+    "instance_updating": "Mise à jour de {{name}}...",
+    "instance_update_failed": "{{name}} n'a pas pu être mis à jour : {{error}}"
   },
   "plan": {
     "reason": {
@@ -1002,7 +1005,8 @@
         "switchHelp": "Leurs caches repartent à vide dans le nouveau dossier. Déplacez vous-même les anciens sous-dossiers pour garder le contenu.",
         "keep": "Les laisser où elles sont",
         "keepHelp": "Chacune est fixée à son dossier actuel comme emplacement propre. Seules les nouvelles instances utilisent le nouveau dossier."
-      }
+      },
+      "updateAll": "Tout mettre à jour"
     },
     "plan": {
       "title": "Plan de la stack",

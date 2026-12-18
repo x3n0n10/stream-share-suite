@@ -131,7 +131,8 @@
     "port_range_too_small_other": "{{count}} Instanzen liegen außerhalb des neuen Bereichs und dort sind nicht genug freie Plätze vorhanden ({{free}} verfügbar) — erweitere den Bereich oder entferne zuerst Instanzen.",
     "postgres_wait_timeout": "PostgreSQL unter {{describe}} hat innerhalb von {{seconds}} s keine Verbindungen angenommen: {{message}}",
     "http_failed": "Anfrage an {{path}} fehlgeschlagen: HTTP {{status}}",
-    "cache_root_invalid": "Der Cache-Ordner muss ein absoluter Pfad auf dem Docker-Host sein, z. B. /mnt/cache."
+    "cache_root_invalid": "Der Cache-Ordner muss ein absoluter Pfad auf dem Docker-Host sein, z. B. /mnt/cache.",
+    "instances_update_failed": "Einige Instanzen konnten nicht aktualisiert werden: {{names}}"
   },
   "validation": {
     "required": "{{field}} ist erforderlich.",
@@ -202,7 +203,9 @@
     "instance_stopping_for_port": "{{label}} läuft noch und belegt seinen eigenen Port — wird gestoppt, bevor {{gluetun}} zurückkommt.",
     "step_progress": "[{{done}}/{{total}}] {{label}}",
     "applied_changes_one": "{{count}} Änderung angewendet.",
-    "applied_changes_other": "{{count}} Änderungen angewendet."
+    "applied_changes_other": "{{count}} Änderungen angewendet.",
+    "instance_updating": "{{name}} wird aktualisiert...",
+    "instance_update_failed": "{{name}} konnte nicht aktualisiert werden: {{error}}"
   },
   "plan": {
     "reason": {
@@ -991,7 +994,8 @@
         "switchHelp": "Ihre Caches starten leer im neuen Ordner. Verschiebe die alten Unterordner selbst, wenn du den Cache behalten willst.",
         "keep": "Dort lassen, wo sie sind",
         "keepHelp": "Jede wird mit ihrem aktuellen Ordner als eigenem Cache-Ort festgelegt. Nur neue Instanzen nutzen den neuen Ordner."
-      }
+      },
+      "updateAll": "Alle aktualisieren"
     },
     "plan": {
       "title": "Stack-Plan",

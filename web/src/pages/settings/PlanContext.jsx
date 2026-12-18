@@ -38,6 +38,8 @@ export function PlanProvider({ pollIntervalMs = 15000, children }) {
   const { job, setJob, poll: pollJob } = useJobPolling(api.job, 500, () => {
     setBusy(false);
     refreshPlan();
+    // A pull may have cleared an update: re-read versions now, not on the next minute's poll.
+    window.dispatchEvent(new Event("versions:refresh"));
   });
 
   useEffect(() => {

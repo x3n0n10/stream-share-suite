@@ -206,6 +206,7 @@ export const api = {
   restoreComponentHistory: (kind, id, key) =>
     request("POST", `/api/stack/components/${kind}/history/${id}/restore`, { params: { key } }),
   applyComponent: (kind, payload) => post(`/api/stack/components/${kind}/apply`, payload),
+  pullAllInstances: () => post("/api/stack/instances/pull-all", {}),
   pullComponent: (kind, key) => request("POST", `/api/stack/components/${kind}/pull`, { params: { key } }),
   job: (jobId) => get(`/api/stack/jobs/${jobId}`),
   importCandidates: () => get("/api/stack/import/candidates"),

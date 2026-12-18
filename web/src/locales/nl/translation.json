@@ -131,7 +131,8 @@
     "port_range_too_small_other": "{{count}} instanties vallen buiten het nieuwe bereik en daar zijn niet genoeg vrije plekken ({{free}} beschikbaar) — vergroot het bereik of verwijder eerst instanties.",
     "postgres_wait_timeout": "PostgreSQL op {{describe}} accepteerde binnen {{seconds}} s geen verbindingen: {{message}}",
     "http_failed": "Verzoek naar {{path}} mislukt: HTTP {{status}}",
-    "cache_root_invalid": "De cachemap moet een absoluut pad op de Docker-host zijn, zoals /mnt/cache."
+    "cache_root_invalid": "De cachemap moet een absoluut pad op de Docker-host zijn, zoals /mnt/cache.",
+    "instances_update_failed": "Sommige instances konden niet worden bijgewerkt: {{names}}"
   },
   "validation": {
     "required": "{{field}} is vereist.",
@@ -202,7 +203,9 @@
     "instance_stopping_for_port": "{{label}} draait nog en houdt zijn eigen poort vast — wordt gestopt voordat {{gluetun}} terugkomt.",
     "step_progress": "[{{done}}/{{total}}] {{label}}",
     "applied_changes_one": "{{count}} wijziging toegepast.",
-    "applied_changes_other": "{{count}} wijzigingen toegepast."
+    "applied_changes_other": "{{count}} wijzigingen toegepast.",
+    "instance_updating": "{{name}} bijwerken...",
+    "instance_update_failed": "{{name}} kon niet worden bijgewerkt: {{error}}"
   },
   "plan": {
     "reason": {
@@ -991,7 +994,8 @@
         "switchHelp": "Hun caches beginnen leeg in de nieuwe map. Verplaats de oude submappen zelf als je de cache wilt behouden.",
         "keep": "Laten waar ze staan",
         "keepHelp": "Elke instantie wordt vastgezet op haar huidige map als eigen cachelocatie. Alleen nieuwe instanties gebruiken de nieuwe map."
-      }
+      },
+      "updateAll": "Alles bijwerken"
     },
     "plan": {
       "title": "Stackplan",

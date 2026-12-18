@@ -427,6 +427,31 @@ export function createStackRouter() {
   // Instances are the first kind of which there can be several, so unlike the
   // singletons they need creating and removing rather than only configuring.
 
+  // The same pull as /components/:kind/pull for every instance, one after another in one job.
+  // Other kinds (VPN, Caddy, ...) stay separate on purpose. One instance
+  // failing doesn't stop the rest; the job fails at the end if any did.
+  router.post("/instances/pull-all", (req, res) => {
+    const nodes = activeComponents().filter((node) => node.kind === "instance");
+    startJob(res, "instance", async (log) => {
+      const failed = [];
+      for (const node of nodes) {
+        log(`Updating ${node.label}...`, { code: "instance_updating", params: { name: node.label } });
+        try {
+          const values = getComponentValues("instance", node.key);
+          const errors = validate(node.schema, values);
+          if (errors.length > 0) throw new Error(`invalid configuration (${errors.map((e) => e.key).join(", ")})`);
+          await checkForUpdate(node, await node.render(values, node.key), { log });
+        } catch (err) {
+          log(`${node.label}: ${err.message}`, { code: "instance_update_failed", params: { name: node.label, error: err.message } });
+          failed.push(node.label);
+        }
+      }
+      if (failed.length > 0) {
+        throw new SuiteError("instances_update_failed", `Some instances could not be updated: ${failed.join(", ")}`, { names: failed.join(", ") });
+      }
+    });
+  });
+
   router.get("/instances", (req, res) => {
     res.json({
       instances: listComponents("instance").map((row) => {
