@@ -35,6 +35,17 @@ export function createUpstream({ fetch = globalThis.fetch, userAgent = "stream-s
   }
 
   return {
+    // `git describe` for a commit against the first of `tags` it equals or descends
+    // from ("v3.41.0-405-g2c0628e"), or null when it does neither.
+    async describe(repo, sha, tags) {
+      for (const tag of tags) {
+        const body = await get(`/repos/${repo}/compare/${tag}...${sha}`);
+        if (body?.status === "identical") return tag;
+        if (body?.status === "ahead") return `${tag}-${body.ahead_by}-g${sha}`;
+      }
+      return null;
+    },
+
     // Tag name of the latest published release, or null when there is none.
     async latestRelease(repo) {
       const body = await get(`/repos/${repo}/releases/latest`);

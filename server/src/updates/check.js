@@ -69,7 +69,9 @@ function target(kind, { status, version, source, image }) {
   const parsed = parseVersion(version);
   if (!parsed) return null;
   if (kind === "caddy" && !(source === "tag" && parsed.type === "release")) return null;
-  return { ...entry, parsed };
+  // A release-branch build ("v3.41-gabc1234") follows that branch, not the default.
+  const branch = /^(v\d+\.\d+)-g[0-9a-f]+$/.exec(version)?.[1] ?? entry.branch;
+  return { ...entry, branch, parsed };
 }
 
 const rowKey = (row) => `${row.kind}:${row.key}`;
@@ -80,8 +82,33 @@ const rowKey = (row) => `${row.kind}:${row.key}`;
 export async function runUpdateCheck({ versions, upstream, now = () => new Date() }) {
   const prev = settingsStore.get() || {};
   const prevRows = prev.rows || {};
+  const prevDescribed = prev.described || {};
   const releases = new Map();
+  const described = {};
   let failed = false;
+
+  function latestRelease(repo) {
+    if (!releases.has(repo)) releases.set(repo, upstream.latestRelease(repo));
+    return releases.get(repo);
+  }
+
+  // Names a running Gluetun commit after the release it builds on, for display
+  // (its :latest image only reports a commit). Best effort: a miss just leaves the commit as it is.
+  async function describe(kind, current) {
+    const t = target(kind, current);
+    if (kind !== "gluetun" || t?.parsed.type !== "commit") return;
+    const key = rowKey(current);
+    if (prevDescribed[key]?.sha === t.parsed.sha) return void (described[key] = prevDescribed[key]);
+    try {
+      const latest = await latestRelease(t.repo);
+      const minor = (tag) => tag?.replace(/^(v?\d+\.\d+)\..*$/, "$1.0");
+      const tags = [...new Set([latest, minor(latest), t.branch !== REPOS[kind].branch && `${t.branch}.0`])].filter(Boolean);
+      const text = await upstream.describe(t.repo, t.parsed.sha, tags);
+      if (text) described[key] = { sha: t.parsed.sha, text };
+    } catch (err) {
+      console.warn(`[updates] describe ${kind}: ${err.message}`);
+    }
+  }
 
   // The newer version for one row, or a falsy value when there is none or the row
   // is not checked.
@@ -89,8 +116,7 @@ export async function runUpdateCheck({ versions, upstream, now = () => new Date(
     const t = target(kind, current);
     if (!t) return null;
     if (t.parsed.type === "release") {
-      if (!releases.has(t.repo)) releases.set(t.repo, upstream.latestRelease(t.repo));
-      const tag = await releases.get(t.repo);
+      const tag = await latestRelease(t.repo);
       if (!tag || !isNewerRelease(current.version, tag)) return null;
       const bare = tag.replace(/^v/, "");
       return t.parsed.hasV ? `v${bare}` : bare;
@@ -115,10 +141,11 @@ export async function runUpdateCheck({ versions, upstream, now = () => new Date(
   for (const row of versions.components) {
     const latest = await settle(row.kind, row, prevRows[rowKey(row)]);
     if (latest) rows[rowKey(row)] = latest;
+    await describe(row.kind, row);
   }
 
   const at = now().toISOString();
-  const result = { checkedAt: failed ? prev.checkedAt : at, attemptedAt: at, rows };
+  const result = { checkedAt: failed ? prev.checkedAt : at, attemptedAt: at, rows, described };
   if (suite) result.suite = suite;
   if (!result.checkedAt) delete result.checkedAt;
   settingsStore.set(result);
@@ -141,9 +168,11 @@ export function withUpdates(versions) {
   return {
     ...versions,
     suite: { ...versions.suite, latest: pick(versions.suite.version, stored?.suite) },
-    components: versions.components.map((row) => ({
-      ...row,
-      latest: pick(row.version, stored?.rows?.[rowKey(row)]),
-    })),
+    components: versions.components.map((row) => {
+      const latest = pick(row.version, stored?.rows?.[rowKey(row)]);
+      const d = stored?.described?.[rowKey(row)];
+      const sha = parseVersion(row.version)?.sha;
+      return { ...row, ...(sha && d?.sha === sha && { version: d.text }), latest };
+    }),
   };
 }

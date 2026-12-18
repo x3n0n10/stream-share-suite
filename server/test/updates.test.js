@@ -114,10 +114,14 @@ const row = (kind, key, version, source = "self", status = "running", image = ST
   image,
 });
 
-function fakeUpstream({ releases = {}, ahead = {}, fail = [] } = {}) {
+function fakeUpstream({ releases = {}, ahead = {}, fail = [], describe = {} } = {}) {
   const asked = [];
   return {
     asked,
+    async describe(repo, sha, tags) {
+      asked.push(`describe ${repo}@${sha} ${tags.join(",")}`);
+      return describe[sha] ?? null;
+    },
     async latestRelease(repo) {
       asked.push(repo);
       if (fail.includes(repo)) throw new Error("boom");
@@ -295,4 +299,40 @@ test("runUpdateCheck: the standard image counts under any tag or Docker Hub pref
     });
     assert.deepEqual(r.rows, { "gluetun:": "v3.41.0" }, image);
   }
+});
+
+test("runUpdateCheck: a commit is named after its release and shown as such", async () => {
+  const versions = { suite: { version: "1.0.0" }, components: [row("gluetun", "g", "2c0628e")] };
+  const upstream = fakeUpstream({
+    releases: { "qdm12/gluetun": "v3.41.3" },
+    describe: { "2c0628e": "v3.41.0-405-g2c0628e" },
+  });
+  const result = await runUpdateCheck({ versions, upstream, now: () => NOW });
+  assert.ok(upstream.asked.includes("describe qdm12/gluetun@2c0628e v3.41.3,v3.41.0"));
+  assert.deepEqual(result.described["gluetun:g"], { sha: "2c0628e", text: "v3.41.0-405-g2c0628e" });
+  assert.equal(withUpdates(versions).components[0].version, "v3.41.0-405-g2c0628e");
+  // A different running commit is not renamed.
+  const other = { ...versions, components: [row("gluetun", "g", "f51da40")] };
+  assert.equal(withUpdates(other).components[0].version, "f51da40");
+});
+
+test("runUpdateCheck: a release-branch build follows its branch", async () => {
+  const versions = { suite: { version: "1.0.0" }, components: [row("gluetun", "g", "v3.40-gabc1234")] };
+  const calls = [];
+  const upstream = { ...fakeUpstream(), async commitsAhead(repo, sha, branch) { calls.push(branch); return null; } };
+  await runUpdateCheck({ versions, upstream, now: () => NOW });
+  assert.deepEqual(calls, ["v3.40"]);
+  assert.ok(upstream.asked.some((a) => a.endsWith("v3.40.0")));
+});
+
+test("upstream: describe names the commit after the first matching tag", async () => {
+  const f = stubFetch({
+    "/repos/a/b/compare/v2.0.1...abc1234": [200, { status: "diverged" }],
+    "/repos/a/b/compare/v2.0.0...abc1234": [200, { status: "ahead", ahead_by: 5 }],
+    "/repos/a/b/compare/v1.0.0...def5678": [200, { status: "identical" }],
+  });
+  const up = createUpstream({ fetch: f });
+  assert.equal(await up.describe("a/b", "abc1234", ["v2.0.1", "v2.0.0"]), "v2.0.0-5-gabc1234");
+  assert.equal(await up.describe("a/b", "def5678", ["v1.0.0"]), "v1.0.0");
+  assert.equal(await up.describe("a/b", "def5678", ["v9.0.0"]), null);
 });
