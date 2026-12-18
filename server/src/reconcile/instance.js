@@ -27,7 +27,7 @@ import { SuiteError } from "../errors.js";
 
 // Where stream-share keeps things inside its own container. Fixed rather than
 // configurable: they are the image's own paths, not a preference.
-const CONFIG_MOUNT = "/root";
+const CONFIG_MOUNT = "/home/appuser";
 const CACHE_MOUNT = "/cache";
 
 // The band instance ports are allocated from. 20 slots is wide enough for far
@@ -229,6 +229,9 @@ export async function renderInstanceSpec(values, key) {
   // Computed rather than asked for — see the schema's header for why each one
   // is not a field.
   env.PORT = String(port);
+  // Pinned so the config mount is $HOME whatever the image defaults to (older
+  // images used /root): Suite and image upgrades then work in either order.
+  env.HOME = CONFIG_MOUNT;
   env.INSTANCE_NAME = values.displayName || key;
   if (cacheDir) env.CACHE_FOLDER = CACHE_MOUNT;
   env.LDAP_ENABLED = values.authMode === "ldap" ? "true" : "false";

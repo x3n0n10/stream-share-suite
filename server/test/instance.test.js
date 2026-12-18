@@ -323,7 +323,8 @@ test("an instance with no caching enabled gets no cache volume at all", async ()
 
   assert.equal(spec.volumes.some((v) => v.endsWith(":/cache")), false);
   assert.equal("CACHE_FOLDER" in spec.env, false, "no CACHE_FOLDER without a mounted /cache");
-  assert.equal(spec.volumes.some((v) => v.endsWith(":/root")), true, "the config mount is still there");
+  assert.equal(spec.volumes.some((v) => v.endsWith(":/home/appuser")), true, "the config mount is still there");
+  assert.equal(spec.env.HOME, "/home/appuser", "HOME pinned to the config mount");
 });
 
 test("an instance with VOD caching on gets a cache volume from its own cachePath", async () => {
@@ -718,7 +719,7 @@ test("renderEnv still omits XTREAM_* for a stale value once providerType switche
 // --- error slates ------------------------------------------------------------
 
 function configMountPath(spec) {
-  return spec.volumes.find((v) => v.endsWith(":/root")).split(":")[0];
+  return spec.volumes.find((v) => v.endsWith(":/home/appuser")).split(":")[0];
 }
 
 test("error slates off means neither env var is set, regardless of leftover messages", () => {
@@ -750,7 +751,7 @@ test("error slates on with custom messages: written into the config mount, path 
 
   const spec = await renderInstanceSpec(getComponentValues("instance", key), key);
 
-  assert.equal(spec.env.ERROR_SLATE_MESSAGES_FILE, "/root/error-slate-messages.json");
+  assert.equal(spec.env.ERROR_SLATE_MESSAGES_FILE, "/home/appuser/error-slate-messages.json");
   const written = readFileSync(`${configMountPath(spec)}/error-slate-messages.json`, "utf8");
   assert.equal(written, messages);
 });
