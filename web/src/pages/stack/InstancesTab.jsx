@@ -6,6 +6,7 @@ import SchemaForm from "../../components/SchemaForm.jsx";
 import UseProviderCredentialsButton, { CopyProviderCredentialsButton } from "../../components/UseProviderCredentialsButton.jsx";
 import { IconRefresh, IconEdit, IconTrash } from "../../components/Icons.jsx";
 import { api } from "../../lib/api.js";
+import { useUpdates } from "../../lib/updates.jsx";
 import { previewContainerName } from "../../lib/containerName.js";
 import HistoryPanel from "./HistoryPanel.jsx";
 import { Trans, useTranslation } from "react-i18next";
@@ -234,9 +235,11 @@ export default function InstancesTab({
   onEdit,
   onConfirmRemove,
   onPull,
+  onPullAll,
   onRestored,
 }) {
   const { t } = useTranslation();
+  const { versions } = useUpdates();
   const [adding, setAdding] = useState(false);
   const [addFields, setAddFields] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -313,8 +316,14 @@ export default function InstancesTab({
     await onConfirmRemove(target.key, { dropDatabase: drop });
   }
 
+  const updatable = new Set(
+    (versions?.components ?? []).filter((c) => c.kind === "instance" && c.latest).map((c) => c.key)
+  );
+
   return (
     <div className="flex flex-col gap-4">
+      {instances.length > 0 && <ConnectInfo instances={instances} />}
+
       {settings && (
         <Card className="p-5">
           <PortRangeSetting settings={settings} onSave={onSaveSettings} busy={busy} />
@@ -326,17 +335,22 @@ export default function InstancesTab({
         </Card>
       )}
 
-      {instances.length > 0 && <ConnectInfo instances={instances} />}
-
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
           <div>
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t("stack.instances.title")}</h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("stack.instances.subtitle", { first: portBand?.first, last: portBand?.last })}</p>
           </div>
-          <Button tone="accent" onClick={toggleAdding} disabled={busy}>
-            {adding ? t("common.cancel") : t("stack.instances.add")}
-          </Button>
+          <div className="flex items-center gap-2">
+            {instances.length > 1 && updatable.size > 0 && (
+              <Button tone="ghost" onClick={onPullAll} disabled={busy}>
+                {t("stack.instances.updateAll")}
+              </Button>
+            )}
+            <Button tone="accent" onClick={toggleAdding} disabled={busy}>
+              {adding ? t("common.cancel") : t("stack.instances.add")}
+            </Button>
+          </div>
         </div>
 
         {instances.length === 0 && !adding && (
@@ -365,15 +379,17 @@ export default function InstancesTab({
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
-                    <button
-                      onClick={() => onPull(instance.key)}
-                      disabled={busy}
-                      aria-label={t("stack.card.checkUpdates")}
-                      title={t("stack.instances.checkUpdatesTitle")}
-                      className="rounded-lg p-1.5 text-accent-600 hover:bg-accent-50 disabled:opacity-50 dark:text-accent-400 dark:hover:bg-accent-900/30"
-                    >
-                      <IconRefresh className="h-4 w-4" />
-                    </button>
+                    {updatable.has(instance.key) && (
+                      <button
+                        onClick={() => onPull(instance.key)}
+                        disabled={busy}
+                        aria-label={t("stack.card.checkUpdates")}
+                        title={t("stack.instances.checkUpdatesTitle")}
+                        className="rounded-lg p-1.5 text-accent-600 hover:bg-accent-50 disabled:opacity-50 dark:text-accent-400 dark:hover:bg-accent-900/30"
+                      >
+                        <IconRefresh className="h-4 w-4" />
+                      </button>
+                    )}
                     <button
                       onClick={() => toggleEditing(instance.key)}
                       disabled={busy}

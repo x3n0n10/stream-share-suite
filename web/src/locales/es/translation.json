@@ -133,7 +133,8 @@
     "port_range_too_small_other": "{{count}} instancias quedan fuera del nuevo rango y no hay suficientes huecos libres ({{free}} disponibles) — amplía el rango o elimina instancias primero.",
     "postgres_wait_timeout": "PostgreSQL en {{describe}} no aceptó conexiones en {{seconds}} s: {{message}}",
     "http_failed": "La solicitud a {{path}} falló: HTTP {{status}}",
-    "cache_root_invalid": "La carpeta de caché debe ser una ruta absoluta en el host Docker, como /mnt/cache."
+    "cache_root_invalid": "La carpeta de caché debe ser una ruta absoluta en el host Docker, como /mnt/cache.",
+    "instances_update_failed": "Algunas instancias no se pudieron actualizar: {{names}}"
   },
   "validation": {
     "required": "{{field}} es obligatorio.",
@@ -208,7 +209,9 @@
     "step_progress": "[{{done}}/{{total}}] {{label}}",
     "applied_changes_one": "{{count}} cambio aplicado.",
     "applied_changes_other": "{{count}} cambios aplicados.",
-    "applied_changes_many": "{{count}} cambios aplicados."
+    "applied_changes_many": "{{count}} cambios aplicados.",
+    "instance_updating": "Actualizando {{name}}...",
+    "instance_update_failed": "No se pudo actualizar {{name}}: {{error}}"
   },
   "plan": {
     "reason": {
@@ -1002,7 +1005,8 @@
         "switchHelp": "Sus cachés empiezan vacías en la nueva carpeta. Mueve tú las subcarpetas antiguas si quieres conservar lo cacheado.",
         "keep": "Dejarlas donde están",
         "keepHelp": "Cada una queda fijada a su carpeta actual como ubicación propia. Solo las instancias nuevas usan la nueva carpeta."
-      }
+      },
+      "updateAll": "Actualizar todo"
     },
     "plan": {
       "title": "Plan del stack",

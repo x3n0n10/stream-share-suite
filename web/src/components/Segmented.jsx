@@ -1,3 +1,4 @@
+// Equal-width pills wrap a long label rather than spill out of a narrow card.
 // scroll: pills in a horizontally scrollable row (for many options) instead of the equal-width pill.
 export default function Segmented({ value, onChange, options, className = "", scroll = options.length > 4, disabled = false }) {
   const idx = Math.max(0, options.findIndex((o) => o.id === value)); // unknown value = first
@@ -23,7 +24,7 @@ export default function Segmented({ value, onChange, options, className = "", sc
           aria-selected={o.id === active}
           disabled={disabled}
           onClick={() => onChange(o.id)}
-          className={`relative z-10 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+          className={`relative z-10 shrink-0 rounded-full ${scroll ? "whitespace-nowrap" : "text-balance leading-tight"} px-3.5 py-1.5 text-sm font-medium transition-colors ${
             o.id === active ? (scroll ? "bg-accent-600 text-white" : "text-white") : "text-[var(--smuted)] hover:text-[var(--sfg)]"
           }`}
         >

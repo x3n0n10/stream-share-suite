@@ -2,7 +2,7 @@
 
 Caddy publishes an instance under a real hostname instead of a raw port, with
 HTTPS handled for you. It is off by default. Most deployments publish nothing, so
-it stays out of the plan until you switch it on under **Stack**.
+it stays out of the plan until you switch it on under **Settings → Stack**.
 
 ## Routes come from instances
 

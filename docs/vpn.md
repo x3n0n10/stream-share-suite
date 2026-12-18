@@ -7,7 +7,7 @@ gluetun container each.
 
 ## Turning it off and on
 
-<img align="right" width="320" src="images/gluetun-card.png" alt="The Gluetun card on the Stack page with its off and on switch and the VPN provider field">
+<img align="right" width="320" src="images/gluetun-card.png" alt="The Gluetun card under Settings → Stack with its off and on switch and the VPN provider field">
 
 **Off:** gluetun leaves the stack. Its card stays on the Stack page, but it no
 longer appears in any plan as something to act on. A running container is handled
@@ -34,16 +34,16 @@ Advanced. It passes raw `KEY=VALUE` lines straight to the container. Those lines
 are not validated like the named fields. A named field always wins if both set the
 same key, so the extra box can fill gaps but cannot override a validated setting.
 
-## The VPN page
+## The VPN section
 
-The **VPN** page talks to the Suite's own gluetun container, using the control-server
+**Settings → VPN** talks to the Suite's own gluetun container, using the control-server
 API key the Suite generated for it. gluetun rejects every request without that key.
 The key is created the first time the gluetun form is saved with real values, and
 it stays the same afterwards.
 
 If you run a gluetun that the Suite did not create, set `GLUETUN_URL` and
-`GLUETUN_API_KEY`. The VPN page shows a message when neither is available. If the
-VPN page shows no connection after an upgrade, open the gluetun card on the Stack
+`GLUETUN_API_KEY`. It shows a message when neither is available. If it
+shows no connection after an upgrade, open the gluetun card on the Stack
 page and click Save once. This creates the key.
 
 For the automatic reconnect that keeps your exit IP usable, see the

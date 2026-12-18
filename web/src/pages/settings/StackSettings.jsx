@@ -94,33 +94,34 @@ export default function StackSettings() {
       </Toolbar>
 
       {activeTab === "instances" && (
-          <InstancesTab
-            settings={settings}
-            onSaveSettings={saveSettings}
-            instances={instances}
-            portBand={portBand}
-            containerPrefix={settings?.containerPrefix || ""}
-            busy={busy}
-            onAdd={addInstance}
-            onEdit={editInstance}
-            onConfirmRemove={removeInstance}
-            onPull={(key) => runJob(() => api.pullComponent("instance", key))}
-            onRestored={() => reload()}
-          />
-        )}
-        {activeTab === "components" && (
-          <ComponentsTab
-            components={components}
-            settings={settings}
-            onSaveSettings={saveSettings}
-            busy={busy}
-            onSaved={refreshPlan}
-            plan={plan}
-            onApplyTakeover={(kind) => runJob(() => api.applyComponent(kind, { takeover: true }))}
-            onPull={(kind) => runJob(() => api.pullComponent(kind))}
-          />
-        )}
-        {activeTab === "import" && <ImportTab onImported={() => reload()} />}
+        <InstancesTab
+          settings={settings}
+          onSaveSettings={saveSettings}
+          instances={instances}
+          portBand={portBand}
+          containerPrefix={settings?.containerPrefix || ""}
+          busy={busy}
+          onAdd={addInstance}
+          onEdit={editInstance}
+          onConfirmRemove={removeInstance}
+          onPull={(key) => runJob(() => api.pullComponent("instance", key))}
+          onPullAll={() => runJob(() => api.pullAllInstances())}
+          onRestored={() => reload()}
+        />
+      )}
+      {activeTab === "components" && (
+        <ComponentsTab
+          components={components}
+          settings={settings}
+          onSaveSettings={saveSettings}
+          busy={busy}
+          onSaved={refreshPlan}
+          plan={plan}
+          onApplyTakeover={(kind) => runJob(() => api.applyComponent(kind, { takeover: true }))}
+          onPull={(kind) => runJob(() => api.pullComponent(kind))}
+        />
+      )}
+      {activeTab === "import" && <ImportTab onImported={() => reload()} />}
     </>
   );
 }

@@ -47,11 +47,11 @@ Coming from stream-share-dashboard? See [migrating](docs/migrating-from-dashboar
 | --- | --- |
 | [Quick start](docs/quick-start.md) | Get the Suite running |
 | [Configuration](docs/configuration.md) | Set environment variables, data directory, PUID/PGID and networks |
-| [Dashboard](docs/dashboard.md) | Find your way around the pages |
+| [Dashboard](docs/dashboard.md) | Find your way around Home, Activity, Content and Settings |
 | [Setup wizard](docs/setup-wizard.md) | Walk through first-time setup |
 | [Stack management](docs/stack-management.md) | Plan and apply changes to the stack |
 | [Instances](docs/instances.md) | Add, edit and remove StreamShare instances |
-| [Share links](docs/share-links.md) | Create, copy and revoke time-limited live channel links |
+| [Share links](docs/share-links.md) | Share a live channel, movie or episode with a guest for a limited time |
 | [Caddy](docs/caddy.md) | Publish instances under a hostname with HTTPS |
 | [VPN](docs/vpn.md) | Switch the VPN on or off, and pick a provider |
 | [VPN watchdog](docs/vpn-watchdog.md) | Reconnect automatically when the exit IP is blocked |
