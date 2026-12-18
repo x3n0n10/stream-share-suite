@@ -71,11 +71,20 @@ Paths are validated when you save them. A typo or unmounted path shows up as an
 ## Cache paths
 
 Each instance's VOD cache, catchup buffer and (when kept on disk) provider catalogue
-share one **cache location** on its form (in the wizard or on the Stack page).
+share one cache folder on the host. Where it goes, in order:
 
-**Leave it blank** and the cache goes in the data directory, in the instance's own
-`cache/` subfolder. The Suite creates it, like its other folders, so nothing more
-is needed.
+1. The instance's own **cache location**, on its form under **Settings → Stack**.
+2. Otherwise a subfolder of the Suite-wide **cache folder** (set in the setup
+   wizard, or on the Instances tab under **Settings → Stack**), named after the
+   instance's key. The name is fixed when the instance is created, so renaming it
+   never moves the cache.
+3. With neither set, the data directory, in the instance's own `cache/`
+   subfolder. The Suite creates it, like its other folders, so nothing more is
+   needed.
+
+Changing the cache folder never moves files. The Suite asks whether instances
+already caching there switch to the new folder (starting empty) or keep their
+current folder as their own cache location.
 
 **Caches can reach tens of gigabytes.** For anything beyond a small setup, enter a
 path of your own on a disk meant for caching, with that much room free. This also

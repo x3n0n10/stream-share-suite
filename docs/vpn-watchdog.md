@@ -9,13 +9,15 @@ examples, so you do not need that container any more.
 
 <img align="right" width="420" src="images/vpn-watchdog.png" alt="The VPN watchdog card with its check times, reconnect attempts, and Run now button">
 
-*The watchdog card on the VPN page.*
+*The watchdog card under Settings → VPN.*
 
-Enable it on the **VPN** page. It then probes every instance that has **Watch
+Enable it under **Settings → VPN**. After your first apply, Home also offers a
+**Set up the health check** card that walks you through it. It then probes every instance that has **Watch
 this instance's provider** turned on. That setting is under the instance's
 **Health check** group, alongside:
 
-- **Probe channel id:** a live channel ID from your provider.
+- **Probe channel:** a live channel from your provider, picked by searching its
+  name.
 - **Blocked status codes** (under Advanced): the codes your provider returns when
   it blocks an IP. The default is 456, the common Xtream convention.
 
@@ -29,7 +31,7 @@ On the schedule you set (local `HH:MM` times, comma-separated), the watchdog pro
 every watched instance. If any of them report their provider is blocking the
 current exit IP, it reconnects gluetun. That means it stops gluetun, confirms it
 stopped, starts it, confirms it is running, and waits for a usable exit IP. This is
-the same routine the VPN page's **Reconnect** button uses.
+the same routine the **Reconnect** button under Settings → VPN uses.
 
 It repeats up to the configured number of attempts. After each attempt it probes
 again. It stops once every previously blocked instance is healthy, or when the

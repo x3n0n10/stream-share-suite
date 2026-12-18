@@ -38,10 +38,10 @@ app answers until that account exists.
 
 ## 3. Set up your first instance
 
-The [setup wizard](setup-wizard.md) walks you through the rest: your port range,
-your first provider, storage, the database, and optional VPN and public access.
-It only saves settings. Nothing is created in Docker until you apply the plan on
-the [Stack page](stack-management.md).
+The [setup wizard](setup-wizard.md) walks you through the rest: your first
+provider, and optional caching, public access and VPN. It only saves settings.
+Nothing is created in Docker until you apply the plan under
+[Settings → Stack](stack-management.md).
 
 ## Next steps
 

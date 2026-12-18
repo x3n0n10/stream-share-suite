@@ -14,7 +14,7 @@ It is useful to keep but can be rebuilt. `suite.db` is the one that matters.
 
 <img align="right" width="380" src="images/backup-restore.png" alt="The Backup and restore card in Settings, with Download backup and Restore from backup">
 
-Settings has a **Backup & restore** section.
+Settings has a **Backup** section.
 
 - **Download backup** takes a consistent snapshot, using SQLite's `VACUUM INTO`, so
   a write in progress can never produce a torn copy. It then streams the snapshot
