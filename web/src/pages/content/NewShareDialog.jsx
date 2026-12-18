@@ -5,7 +5,8 @@ import ChannelSearchInput from "../../components/ChannelSearchInput.jsx";
 import { IconCheck, IconCopy } from "../../components/Icons.jsx";
 import { api } from "../../lib/api.js";
 import { copyToClipboard } from "../../lib/clipboard.js";
-import { defaultWindow, toDatetimeLocal, validateWindow } from "../../lib/shareLinks.js";
+import { QUICK_DURATIONS, defaultWindow, shareType, toDatetimeLocal, validateWindow } from "../../lib/shareLinks.js";
+import Segmented from "../../components/Segmented.jsx";
 import Sheet from "../../components/Sheet.jsx";
 import { errorText } from "../../lib/serverText.js";
 
@@ -43,8 +44,9 @@ function AddressRow({ label, hint, url, path }) {
 }
 
 // Creates a share link on one instance. Two views: the form, then — once the
-// instance has created the link — its addresses.
-export default function NewShareDialog({ open, instance, channel, onClose, onCreated }) {
+// instance has created the link — its addresses. `channel` presets a live
+// channel; `vod` ({ streamId, name, vodType, seriesId }) a movie or episode.
+export default function NewShareDialog({ open, instance, channel, vod, onClose, onCreated = () => {} }) {
   const { t } = useTranslation();
   const [channelText, setChannelText] = useState("");
   const [picked, setPicked] = useState(null); // { streamId, name }
@@ -58,21 +60,28 @@ export default function NewShareDialog({ open, instance, channel, onClose, onCre
   // Every opening starts from a clean form with the default window.
   useEffect(() => {
     if (!open) return;
-    const w = defaultWindow(Date.now());
-    setChannelText(channel?.name ?? "");
-    setPicked(channel ?? null);
+    const w = defaultWindow(Date.now(), !!vod);
+    const preset = vod ?? channel;
+    setChannelText(preset?.name ?? "");
+    setPicked(preset ?? null);
     setGuest("");
     setFrom(toDatetimeLocal(w.startsAt));
     setUntil(toDatetimeLocal(w.endsAt));
     setSaving(false);
     setError(null);
     setCreated(null);
-  }, [open, channel]);
+  }, [open, channel, vod]);
 
   const startsAt = new Date(from);
   const endsAt = new Date(until);
   const windowProblem = from && until ? validateWindow(startsAt, endsAt, Date.now()) : null; // a shareLinks.windowProblem.* suffix
   const canSubmit = !!picked && !!from && !!until && !windowProblem;
+  const length = endsAt.getTime() - startsAt.getTime();
+  const quick = Object.keys(QUICK_DURATIONS).find((k) => QUICK_DURATIONS[k] === length) ?? null;
+  const pickQuick = (k) => {
+    const start = Number.isNaN(startsAt.getTime()) ? new Date() : startsAt;
+    setUntil(toDatetimeLocal(new Date(start.getTime() + QUICK_DURATIONS[k])));
+  };
 
   async function submit(e) {
     e.preventDefault();
@@ -82,6 +91,7 @@ export default function NewShareDialog({ open, instance, channel, onClose, onCre
     try {
       const share = await api.createShare(instance.id, {
         guest: guest.trim() || undefined,
+        ...(vod && { kind: "vod", vodType: vod.vodType, seriesId: vod.seriesId }),
         streamId: picked.streamId,
         startsAt: startsAt.toISOString(),
         endsAt: endsAt.toISOString(),
@@ -118,7 +128,11 @@ export default function NewShareDialog({ open, instance, channel, onClose, onCre
               url={created.urls?.playlist}
               path={created.paths.playlist}
             />
-            <AddressRow label={t("shareLinks.dialog.streamLink")} hint={t("shareLinks.dialog.streamHint")} url={created.urls?.stream} path={created.paths.stream} />
+            {created.kind === "vod" ? (
+              <AddressRow label={t("shareLinks.dialog.directLink")} hint={t("shareLinks.dialog.directHint")} url={created.urls?.vod} path={created.paths.vod} />
+            ) : (
+              <AddressRow label={t("shareLinks.dialog.streamLink")} hint={t("shareLinks.dialog.streamHint")} url={created.urls?.stream} path={created.paths.stream} />
+            )}
             {!created.urls && (
               <ErrorNote message={t("shareLinks.dialog.pathsOnly")} />
             )}
@@ -129,7 +143,9 @@ export default function NewShareDialog({ open, instance, channel, onClose, onCre
         ) : (
           <form onSubmit={submit} className="space-y-4">
             <div>
-              <label className={LABEL}>{t("shareLinks.dialog.channel")}</label>
+              <label className={LABEL}>
+                {vod ? t(`shareLinks.type.${shareType({ kind: "vod", vodType: vod.vodType })}`) : t("shareLinks.dialog.channel")}
+              </label>
               <ChannelSearchInput
                 instanceKey={instance.id}
                 value={channelText}
@@ -141,8 +157,8 @@ export default function NewShareDialog({ open, instance, channel, onClose, onCre
                 pickValue={(match) => match.name}
                 onPick={(match) => setPicked({ streamId: match.id, name: match.name })}
                 placeholder={t("shareLinks.dialog.channelPlaceholder")}
-                autoFocus={!channel}
-                readOnly={!!channel}
+                autoFocus={!channel && !vod}
+                readOnly={!!channel || !!vod}
               />
             </div>
             <div>
@@ -154,6 +170,14 @@ export default function NewShareDialog({ open, instance, channel, onClose, onCre
                 placeholder={t("shareLinks.dialog.guestPlaceholder")}
                 value={guest}
                 onChange={(e) => setGuest(e.target.value)}
+              />
+            </div>
+            <div>
+              <label className={LABEL}>{t("shareLinks.dialog.lasts")}</label>
+              <Segmented
+                value={quick}
+                onChange={pickQuick}
+                options={Object.keys(QUICK_DURATIONS).map((k) => ({ id: k, label: t(`shareLinks.dialog.quick.${k}`) }))}
               />
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">

@@ -20,7 +20,7 @@ import { usePolling } from "../../lib/usePolling.js";
 import { useConfig } from "../../lib/ConfigContext.jsx";
 import { errorText } from "../../lib/serverText.js";
 import { useFormat } from "../../lib/useFormat.js";
-import { failedPoll, formatWindow, shareState, sortShares } from "../../lib/shareLinks.js";
+import { failedPoll, formatWindow, shareState, shareType, sortShares } from "../../lib/shareLinks.js";
 import NewShareDialog from "./NewShareDialog.jsx";
 
 const STATE_TONE = { active: "green", scheduled: "amber", ended: "slate", revoked: "slate" };
@@ -38,7 +38,7 @@ async function loadShares(instanceId) {
 
 export default function SharedLinks({ pollIntervalMs }) {
   const { t } = useTranslation();
-  const { formatWeekday } = useFormat();
+  const { formatWeekday, formatDate } = useFormat();
   const config = useConfig();
   const instances = config?.instances || [];
 
@@ -161,7 +161,7 @@ export default function SharedLinks({ pollIntervalMs }) {
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 <tr>
-                  <th className="px-4 py-3 font-medium">{t("shareLinks.channel")}</th>
+                  <th className="px-4 py-3 font-medium">{t("shareLinks.item")}</th>
                   <th className="px-4 py-3 font-medium">{t("shareLinks.for")}</th>
                   <th className="px-4 py-3 font-medium">{t("shareLinks.window")}</th>
                   <th className="px-4 py-3 font-medium">{t("shareLinks.state")}</th>
@@ -178,12 +178,13 @@ export default function SharedLinks({ pollIntervalMs }) {
                       className={`border-t border-slate-100 dark:border-slate-800 ${live ? "" : "opacity-60"}`}
                     >
                       <td className="max-w-[16rem] truncate px-4 py-3 text-slate-900 dark:text-white">
-                        {share.title}
+                        <Badge tone="slate">{t(`shareLinks.type.${shareType(share)}`)}</Badge>
+                        <span className="ml-1.5">{share.title}</span>
                         <span className="ml-1.5 text-xs text-slate-400">{share.streamId}</span>
                       </td>
                       <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{share.guest || "-"}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-slate-600 dark:text-slate-300">
-                        {formatWindow(new Date(share.startsAt), new Date(share.endsAt), t, formatWeekday)}
+                        {formatWindow(new Date(share.startsAt), new Date(share.endsAt), t, formatWeekday, formatDate)}
                       </td>
                       <td className="px-4 py-3">
                         <Badge tone={STATE_TONE[state]}>{t(`shareLinks.stateName.${state}`)}</Badge>
@@ -192,20 +193,21 @@ export default function SharedLinks({ pollIntervalMs }) {
                         {live && (
                           <div className="flex flex-wrap items-center justify-end gap-2">
                             {share.urls ? (
-                              ["playlist", "stream"].map((kind) => (
+                              Object.keys(share.urls).map((kind) => (
                                 <Button key={kind} tone="ghost" onClick={() => copy(share, kind)}>
                                   {copied === `${share.token}:${kind}` ? (
                                     <IconCheck className="h-3.5 w-3.5" />
                                   ) : (
                                     <IconCopy className="h-3.5 w-3.5" />
                                   )}
-                                  {kind === "playlist" ? t("shareLinks.playlist") : t("shareLinks.stream")}
+                                  {t(`shareLinks.${kind}`)}
                                 </Button>
                               ))
                             ) : (
                               <span className="flex flex-col text-right text-xs text-slate-400">
-                                <code>{share.paths.playlist}</code>
-                                <code>{share.paths.stream}</code>
+                                {Object.values(share.paths).map((p) => (
+                                  <code key={p}>{p}</code>
+                                ))}
                               </span>
                             )}
                             <Button tone="ghost" onClick={() => setRevoking(share)}>

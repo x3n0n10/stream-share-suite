@@ -35,6 +35,23 @@ test("shareAddresses returns paths only when the public base url is unknown", ()
   }
 });
 
+test("shareAddresses gives a VOD link its direct file instead of a stream", () => {
+  assert.deepEqual(shareAddresses("https://tv.example.com", "tok", "vod"), {
+    paths: { playlist: "/share/tok.m3u", vod: "/share/tok/vod" },
+    urls: { playlist: "https://tv.example.com/share/tok.m3u", vod: "https://tv.example.com/share/tok/vod" },
+  });
+});
+
+test("shapeShare treats links without a kind (older instances) as live, and keeps a VOD link's type", () => {
+  const old = shapeShare({ token: "a" }, "https://tv.example.com");
+  assert.equal(old.kind, "live");
+  assert.ok(old.urls.stream);
+  const vod = shapeShare({ token: "b", kind: "vod", vod_type: "series" }, "https://tv.example.com");
+  assert.equal(vod.kind, "vod");
+  assert.equal(vod.vodType, "series");
+  assert.equal(vod.urls.vod, "https://tv.example.com/share/b/vod");
+});
+
 test("shapeShare camel-cases the instance fields and defaults the optional ones", () => {
   const raw = {
     token: "tok",

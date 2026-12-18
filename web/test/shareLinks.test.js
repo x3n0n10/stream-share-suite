@@ -9,6 +9,8 @@ import {
   shareState, countActive,
   sortShares,
   MAX_WINDOW_MS,
+  QUICK_DURATIONS,
+  shareType,
   defaultWindow,
   validateWindow,
   toDatetimeLocal,
@@ -77,15 +79,15 @@ test("validateWindow rejects each bad window with its code", () => {
   assert.equal(validateWindow(oct(31, 10), oct(31, 12), now), "over");
 });
 
-test("validateWindow accepts exactly 24 hours and an ordinary window", () => {
+test("validateWindow accepts exactly 30 days and an ordinary window", () => {
   const now = oct(31, 13);
   const start = oct(31, 14);
   assert.equal(validateWindow(start, new Date(start.getTime() + MAX_WINDOW_MS), now), null);
   assert.equal(validateWindow(oct(31, 20), oct(31, 23), now), null);
 });
 
-test("MAX_WINDOW_MS is 24 hours", () => {
-  assert.equal(MAX_WINDOW_MS, 24 * 60 * 60 * 1000);
+test("MAX_WINDOW_MS is 30 days", () => {
+  assert.equal(MAX_WINDOW_MS, 30 * 24 * 60 * 60 * 1000);
 });
 
 test("defaultWindow starts now and lasts two hours", () => {
@@ -104,6 +106,9 @@ const weekday = (d) => formatWeekday(d, "en");
 test("formatWindow shows weekday and local times, naming the end day when it differs", () => {
   assert.equal(formatWindow(oct(31, 20), oct(31, 23), t, weekday), "Sat 20:00 to 23:00");
   assert.equal(formatWindow(oct(31, 22), nov1(1), t, weekday), "Sat 22:00 to Sun 01:00");
+  const date = (d) => `${d.getDate()}/${d.getMonth() + 1}`;
+  const week = new Date(oct(31, 20).getTime() + 7 * 24 * 60 * 60 * 1000);
+  assert.equal(formatWindow(oct(31, 20), week, t, weekday, date), "31/10 20:00 to 7/11 20:00");
 });
 
 test("failedPoll keeps the last good rows of the same instance and carries the error", () => {
@@ -134,4 +139,17 @@ test("countActive counts only active shares across lists", () => {
   const ended = { startsAt: "2026-01-01T09:00:00Z", endsAt: "2026-01-01T10:00:00Z" };
   const revoked = { ...a, revokedAt: "2026-01-01T11:30:00Z" };
   assert.equal(countActive([[a, ended], [revoked, a]], now), 2);
+});
+
+test("shareType names live, movie and episode links", () => {
+  assert.equal(shareType({}), "live");
+  assert.equal(shareType({ kind: "live" }), "live");
+  assert.equal(shareType({ kind: "vod", vodType: "movie" }), "movie");
+  assert.equal(shareType({ kind: "vod", vodType: "series" }), "episode");
+});
+
+test("defaultWindow gives movies and episodes a day, and the quick choices fit the cap", () => {
+  const { startsAt, endsAt } = defaultWindow(0, true);
+  assert.equal(endsAt - startsAt, QUICK_DURATIONS.day);
+  for (const ms of Object.values(QUICK_DURATIONS)) assert.ok(ms <= MAX_WINDOW_MS);
 });

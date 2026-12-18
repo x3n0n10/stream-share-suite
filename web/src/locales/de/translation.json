@@ -1106,7 +1106,6 @@
     "emptyHint": "Benutzer erscheinen hier, sobald sie sich mit einer stream-share-Instanz verbinden."
   },
   "vod": {
-    "copyUrl": "URL kopieren",
     "download": "Herunterladen",
     "noResults": "Keine Ergebnisse für „{{query}}“",
     "noResultsHint": "Versuche einen anderen Titel oder eine andere Schreibweise.",
@@ -1223,14 +1222,13 @@
     }
   },
   "shareLinks": {
-    "vodHint": "Du brauchst einen Film- oder Folgenlink? Nutze die <link>VOD-Suche</link>.",
+    "vodHint": "Um einen Film oder eine Folge zu teilen, nutze Teilen in der <link>Suche</link>.",
     "newLink": "+ Neuer Link",
     "noPublicUrl": "Die Suite kennt die öffentliche Adresse dieser Instanz nicht und kann daher keine kopierbaren Links erstellen. Lege die öffentliche Basis-URL bei der Instanz (Stack-Seite) fest, um Kopieren zu aktivieren.",
     "unsupported": "Diese Instanz unterstützt keine Freigabelinks",
     "unsupportedHint": "Aktualisiere sie auf ein neueres Image und lade neu.",
     "empty": "Noch keine Freigabelinks",
     "emptyHint": "Erstelle einen, damit ein Gast eine Weile einen Kanal ansehen kann.",
-    "channel": "Kanal",
     "for": "Für",
     "window": "Zeitfenster",
     "state": "Status",
@@ -1250,7 +1248,7 @@
     "windowProblem": {
       "pick": "Wähle eine Start- und eine Endzeit.",
       "order": "Das Ende muss nach dem Start liegen.",
-      "tooLong": "Ein Freigabelink darf höchstens 24 Stunden gelten.",
+      "tooLong": "Ein Freigabelink darf höchstens 30 Tage gelten.",
       "over": "Das Zeitfenster ist bereits vorbei."
     },
     "dialog": {
@@ -1268,9 +1266,24 @@
       "guestPlaceholder": "z. B. Onkel Bert",
       "from": "Von",
       "until": "Bis",
-      "limits": "Maximal erlaubt: 24 Stunden. Bis zu 3 Geräte können einen Link gleichzeitig nutzen.",
-      "create": "Link erstellen"
-    }
+      "limits": "Maximal erlaubt: 30 Tage. Bis zu 3 Geräte können einen Link gleichzeitig nutzen.",
+      "create": "Link erstellen",
+      "directLink": "Direktlink",
+      "directHint": "spielt im Browser oder Player ab",
+      "lasts": "Dauer",
+      "quick": {
+        "hour": "1 Stunde",
+        "day": "1 Tag",
+        "week": "1 Woche"
+      }
+    },
+    "item": "Titel",
+    "type": {
+      "live": "Live",
+      "movie": "Film",
+      "episode": "Folge"
+    },
+    "vod": "Direktlink"
   },
   "home": {
     "review": "Prüfen",

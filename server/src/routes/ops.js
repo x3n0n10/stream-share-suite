@@ -382,14 +382,14 @@ export function createOpsRouter() {
     const instance = findInstance(req.config, req.params.id);
     if (!instance) return sendError(res, 404, UNKNOWN_INSTANCE);
 
-    const { guest, streamId, startsAt, endsAt } = req.body;
+    const { guest, kind, vodType, seriesId, streamId, startsAt, endsAt } = req.body;
     if (!streamId) return sendError(res, 400, new SuiteError("stream_id_required", "streamId is required"));
     if (!endsAt) return sendError(res, 400, new SuiteError("ends_at_required", "endsAt is required"));
 
     try {
       const created = await createShare(
         instance,
-        { username: req.config.vodActorUsername, guest, streamId, startsAt, endsAt },
+        { username: req.config.vodActorUsername, guest, kind, vodType, seriesId, streamId, startsAt, endsAt },
         timeouts(req)
       );
       res.json(shapeShare(created, instance.publicBaseUrl));
