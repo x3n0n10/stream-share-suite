@@ -3,7 +3,6 @@ import Sheet from "../../components/Sheet.jsx";
 import { Button } from "../../components/common.jsx";
 import PlanPanel from "../stack/PlanPanel.jsx";
 import { useEffect } from "react";
-import { useDesktop } from "../../lib/useDesktop.js";
 import { usePlan, usePlanJob } from "./PlanContext.jsx";
 
 function DoneButton() {
@@ -20,15 +19,14 @@ function DoneButton() {
   );
 }
 
-// Phone only: unsaved-changes bar above the tab bar, opening the plan sheet.
+// The plan sheet (all sizes), plus on phone an unsaved-changes bar above the tab bar.
 export default function PlanBar() {
   const { t } = useTranslation();
   const { plan, busy, sheetOpen, openPlan, closePlan } = usePlan();
-  const desktop = useDesktop();
-  // A job started from anywhere in Settings shows its log in the sheet on phone.
+  // A job started from anywhere in Settings shows its log in the sheet.
   useEffect(() => {
-    if (busy && !desktop) openPlan();
-  }, [busy, desktop, openPlan]);
+    if (busy) openPlan();
+  }, [busy, openPlan]);
   const count = plan?.summary.changes ?? 0;
   return (
     <>

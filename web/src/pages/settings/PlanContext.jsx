@@ -71,11 +71,10 @@ export function PlanProvider({ pollIntervalMs = 15000, children }) {
 
   const openPlan = useCallback(() => setSheetOpen(true), []);
   const closePlan = useCallback(() => setSheetOpen(false), []);
-  const hasJob = job != null;
 
   const value = useMemo(
-    () => ({ reachable, plan, planError, hasJob, busy, sheetOpen, openPlan, closePlan, refresh, refreshPlan, runJob }),
-    [reachable, plan, planError, hasJob, busy, sheetOpen, openPlan, closePlan, refresh, refreshPlan, runJob],
+    () => ({ reachable, plan, planError, busy, sheetOpen, openPlan, closePlan, refresh, refreshPlan, runJob }),
+    [reachable, plan, planError, busy, sheetOpen, openPlan, closePlan, refresh, refreshPlan, runJob],
   );
   return (
     <PlanContext.Provider value={value}>
