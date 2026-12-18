@@ -5,16 +5,16 @@ and edit instances from a form. There is no compose file to edit.
 
 ## Adding an instance
 
-<img align="right" width="340" src="images/instances-card.png" alt="The Instances card on the Stack page listing three instances with their container names and ports">
+<img align="right" width="340" src="images/instances-card.png" alt="The Instances card under Settings → Stack listing three instances with their container names and ports">
 
 Three things you would otherwise work out by hand are handled for you:
 
 - **Port.** Allocated from a band of 20 ports, `8080`–`8099` by default. Move the
-  band's start under **Stack** if those ports are taken on your host. An instance
+  band's start under **Settings → Stack** if those ports are taken on your host. An instance
   that already has a port keeps it. Allocation is sticky, so adding a fifth
   instance never renumbers the first four. That would recreate healthy containers
   for nothing and break anything pointing at them.
-- **API key.** Generated and injected, so a new instance appears on the Overview
+- **API key.** Generated and injected, so a new instance appears on the Home
   page already authenticated.
 - **Address.** Computed from your topology. With the VPN on, it is gluetun's
   address at the instance's port. With the VPN off, it is the container's own name.
@@ -60,14 +60,15 @@ The form is grouped. Each group maps to something StreamShare can do:
 - **Caching:** VOD caching, live **catchup** buffering (hours to keep), whether
   the provider catalogue is kept in **memory** (default) or on **disk** (far less
   RAM, about 2-3 times the catalogue size on disk), and the **cache location** on
-  the host. Blank keeps it in the data directory. See
+  the host. Blank uses the instance's subfolder of the Suite-wide cache folder. See
   [cache paths](configuration.md#cache-paths) before choosing your own.
 - **Now playing:** **Show stream details** (on by default) adds the video, audio
-  and subtitle tracks of each stream under Now playing on the Overview. It uses
+  and subtitle tracks of each stream under Now playing on Home. It uses
   no extra provider connection. Turning it on or off recreates the instance.
 - **Health check:** whether the [VPN watchdog](vpn-watchdog.md) probes this
   instance's provider, and which channel it uses. Search channel names (with their
-  category, since names repeat) or enter a stream ID.
+  category, since names repeat). The stream ID shows under the name, and you can
+  edit it by hand.
 - **Error slates:** instead of a frozen picture or a dropped connection, viewers
   see the reason on screen when the provider fails. Override the message per HTTP
   status code, or per connection failure (`UNREACHABLE`, `TIMEOUT`, `DNS`, `TLS`),

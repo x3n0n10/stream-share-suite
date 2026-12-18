@@ -1,9 +1,10 @@
 # Dashboard
 
-Every part of the Suite is a page in the sidebar. On wide screens the sidebar
-collapses to icons. On phones it becomes a drawer and a bottom bar.
+The Suite has four pages: **Home**, **Activity**, **Content** and **Settings**.
+On wide screens they sit in a sidebar, which you can collapse to icons. On phones
+they sit in a bottom bar.
 
-<img align="right" width="170" src="images/sidebar.png" alt="The Suite sidebar listing every page">
+<img align="right" width="170" src="images/sidebar.png" alt="The Suite sidebar with Home, Activity, Content and Settings">
 
 *The sidebar. Pages with nothing to show yet stay hidden.*
 
@@ -13,19 +14,26 @@ as `current → latest`. See
 
 | Page | What it does |
 | --- | --- |
-| **Overview** | What is playing right now across every instance, then each instance's status, streams, viewers and subscription. A badge on the menu icon counts the active streams, on every page |
-| **Users** | Known sessions: who is connected, and what they are playing |
-| **History** | Searchable watch history across instances |
-| **Leaderboard** | Top users and titles by watch time |
-| **Instances** | Per-instance status and provider subscription detail |
-| **VOD search** | Search movies and series across every Xtream instance. Copy the URL or start a download |
-| **Share links** | Create time-limited links to one live channel for a guest. See [share links](share-links.md) |
-| **Aliases** | Give a viewer that shows up as a bare IP address a friendly name |
-| **VPN** | gluetun status, reconnect, and the [VPN watchdog](vpn-watchdog.md) |
-| **Setup wizard** | Guided first-time setup. See [setup wizard](setup-wizard.md) |
-| **Stack** | Configure components and instances, review the plan, apply it. See [stack management](stack-management.md) |
-| **Settings** | Poll interval, admin password, [API access](api.md), and [backup and restore](backups-and-updates.md) |
+| **Home** | What is playing right now across every instance, then each instance's status, streams, viewers and subscription, and the active share links. A badge on Home counts the active streams, on every page |
+| **Activity** | Three tabs: **History** (searchable watch history across instances), **Users** (who is connected, and what they are playing) and **Leaderboard** (top users and titles by watch time) |
+| **Content** | Two tabs: **Search** finds live channels, movies and series across every instance, with **Share** on each result, and **Share links** lists the links you made. See [share links](share-links.md) |
+| **Settings** | Everything else, in two groups. See below |
 
-Pages with nothing to show stay hidden until they are useful. History, Users,
-Leaderboard, VOD search, Share links and Aliases appear once an instance exists. VPN appears
-once the VPN is switched on.
+Settings is split into sections:
+
+| Group | Section | What it does |
+| --- | --- | --- |
+| System | **Stack** | Configure components and instances, review the plan, apply it. See [stack management](stack-management.md) |
+| System | **Wizard** | Opens the [setup wizard](setup-wizard.md) |
+| System | **VPN** | gluetun status, reconnect, and the [VPN watchdog](vpn-watchdog.md) |
+| Suite | **Appearance** | Light or dark theme, and the language |
+| Suite | **Aliases** | Give a viewer that shows up as a bare IP address a friendly name |
+| Suite | **General** | Title, poll interval and [update checks](backups-and-updates.md#checking-for-updates) |
+| Suite | **Backup** | [Backup and restore](backups-and-updates.md) |
+| Suite | **Password** | Change the admin password |
+| Suite | **API access** | [API token](api.md) |
+
+Pages with nothing to show stay hidden until they are useful. Activity, Content
+and Aliases appear once an instance exists. VPN appears once the VPN is switched
+on. Old addresses such as `/stack`, `/vod` or `/leaderboard` still work and lead
+to their new place.

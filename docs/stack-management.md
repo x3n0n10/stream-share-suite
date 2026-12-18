@@ -1,9 +1,12 @@
 # Stack management
 
-The **Stack** page is where you change what runs. It has two panes. On the left,
-tabs for **Instances**, **Components** (gluetun, PostgreSQL, Caddy) and
-**Import**. On the right, a **Plan** panel that always shows what applying would
-do. Drag the divider to resize the panes. The Suite remembers the position.
+**Settings → Stack** is where you change what runs. It has tabs for
+**Instances**, **Components** (gluetun, PostgreSQL, Caddy) and **Import**. On
+wide screens a **Plan** panel next to them always shows what applying would do.
+Drag the divider to resize the panes. The Suite remembers the position. When
+everything already matches, the panel folds away; the **Plan** button opens it.
+On phones, a **Review** bar appears at the bottom of Settings whenever changes
+are ready, and the plan opens as a sheet.
 
 ## How changes are applied
 
@@ -18,7 +21,7 @@ Changes are reviewed across the whole stack, not one component at a time. Order
 matters once components depend on each other. The plan is sorted by dependency,
 and each row says whether you asked for it or it follows from something else.
 
-<img align="right" width="320" src="images/stack-plan.png" alt="The Stack plan panel listing five planned containers, each marked Create">
+<img align="right" width="320" src="images/stack-plan.png" alt="The Stack plan panel listing six planned containers, each marked Create">
 
 *The plan panel on a fresh install: nothing exists in Docker yet, so every row is a Create.*
 
