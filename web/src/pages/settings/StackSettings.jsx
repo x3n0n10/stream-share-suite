@@ -14,7 +14,14 @@ const TABS = [{ id: "instances" }, { id: "components" }, { id: "import" }];
 
 export default function StackSettings() {
   const { t } = useTranslation();
-  const { reachable, plan, busy, refresh, refreshPlan, runJob, openPlan } = usePlan();
+  const { reachable, plan, busy, sheetOpen, refresh, refreshPlan, runJob, openPlan } = usePlan();
+  const changes = plan?.summary.changes ?? 0;
+  // The change count the user last saw in the plan; the Plan button wiggles until they open it.
+  const [seenChanges, setSeenChanges] = useState(0);
+  useEffect(() => {
+    if (sheetOpen) setSeenChanges(changes);
+  }, [sheetOpen, changes]);
+  const nudge = changes > 0 && changes !== seenChanges;
   const [components, setComponents] = useState([]);
   const [settings, setSettings] = useState(null);
   const [instances, setInstances] = useState([]);
@@ -79,7 +86,6 @@ export default function StackSettings() {
     );
   }
 
-  const changes = plan?.summary.changes ?? 0;
   const tabOptions = TABS.map((tab) => ({ id: tab.id, label: t(`stack.tabs.${tab.id}`) }));
 
   return (
@@ -87,7 +93,7 @@ export default function StackSettings() {
       <Toolbar>
         <Segmented value={activeTab} onChange={setActiveTab} options={tabOptions} className="mr-auto" />
         {/* key replays the wiggle each time the number of pending changes goes up or down */}
-        <Button key={changes} tone={changes > 0 ? "accent" : undefined} className={changes > 0 ? "animate-wiggle" : ""} onClick={openPlan}>
+        <Button key={changes} tone={changes > 0 ? "accent" : undefined} className={nudge ? "animate-wiggle" : ""} onClick={openPlan}>
           {t("stack.tabs.plan")}{changes > 0 && ` · ${changes}`}
         </Button>
         <RefreshButton onClick={() => reload()} />
