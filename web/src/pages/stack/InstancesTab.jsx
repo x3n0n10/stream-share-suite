@@ -315,6 +315,8 @@ export default function InstancesTab({
 
   return (
     <div className="flex flex-col gap-4">
+      {instances.length > 0 && <ConnectInfo instances={instances} />}
+
       {settings && (
         <Card className="p-5">
           <PortRangeSetting settings={settings} onSave={onSaveSettings} busy={busy} />
@@ -325,8 +327,6 @@ export default function InstancesTab({
           <CacheRootSetting settings={settings} onSave={onSaveSettings} busy={busy} />
         </Card>
       )}
-
-      {instances.length > 0 && <ConnectInfo instances={instances} />}
 
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
