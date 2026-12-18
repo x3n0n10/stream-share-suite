@@ -234,6 +234,7 @@ export default function InstancesTab({
   onEdit,
   onConfirmRemove,
   onPull,
+  onPullAll,
   onRestored,
 }) {
   const { t } = useTranslation();
@@ -334,9 +335,16 @@ export default function InstancesTab({
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t("stack.instances.title")}</h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("stack.instances.subtitle", { first: portBand?.first, last: portBand?.last })}</p>
           </div>
-          <Button tone="accent" onClick={toggleAdding} disabled={busy}>
-            {adding ? t("common.cancel") : t("stack.instances.add")}
-          </Button>
+          <div className="flex items-center gap-2">
+            {instances.length > 1 && (
+              <Button tone="ghost" onClick={onPullAll} disabled={busy}>
+                {t("stack.instances.updateAll")}
+              </Button>
+            )}
+            <Button tone="accent" onClick={toggleAdding} disabled={busy}>
+              {adding ? t("common.cancel") : t("stack.instances.add")}
+            </Button>
+          </div>
         </div>
 
         {instances.length === 0 && !adding && (

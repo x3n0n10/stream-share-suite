@@ -757,3 +757,16 @@ test("the instance list says which instances are pass-through", async () => {
   assert.equal(instances.find((i) => i.key === plain.key).passThrough, false);
   assert.equal(instances.find((i) => i.key === proxy.key).passThrough, true);
 });
+
+// Instance pulls themselves go through checkForUpdate, covered above; a real
+// instance would need a reachable database here.
+test("pull-all only touches instances, never the VPN or other components", async () => {
+  const c = await signedInClient(base);
+  await c.put("/api/stack/components/gluetun", GLUETUN_VALUES);
+
+  const res = await c.post("/api/stack/instances/pull-all", {});
+  assert.equal(res.status, 202);
+  const job = await waitForJob(c, res.body.jobId);
+  assert.equal(job.status, "success");
+  assert.equal(containers.has("streamshare-suite-gluetun"), false);
+});

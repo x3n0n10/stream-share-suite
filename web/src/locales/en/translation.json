@@ -131,7 +131,8 @@
     "port_range_too_small_other": "{{count}} instances fall outside the new range and there are not enough free slots there ({{free}} available) — widen the range or remove instances first.",
     "postgres_wait_timeout": "PostgreSQL at {{describe}} did not accept connections within {{seconds}} s: {{message}}",
     "http_failed": "Request to {{path}} failed: HTTP {{status}}",
-    "cache_root_invalid": "The cache folder must be an absolute path on the Docker host, like /mnt/cache."
+    "cache_root_invalid": "The cache folder must be an absolute path on the Docker host, like /mnt/cache.",
+    "instances_update_failed": "Some instances could not be updated: {{names}}"
   },
   "validation": {
     "required": "{{field}} is required.",
@@ -202,7 +203,9 @@
     "instance_stopping_for_port": "{{label}} is still running and holding its own port — stopping it before {{gluetun}} comes back.",
     "step_progress": "[{{done}}/{{total}}] {{label}}",
     "applied_changes_one": "Applied {{count}} change.",
-    "applied_changes_other": "Applied {{count}} changes."
+    "applied_changes_other": "Applied {{count}} changes.",
+    "instance_updating": "Updating {{name}}...",
+    "instance_update_failed": "{{name}} could not be updated: {{error}}"
   },
   "plan": {
     "reason": {
@@ -991,7 +994,8 @@
         "switchHelp": "Their caches start empty in the new folder. Move the old subfolders yourself if you want to keep what's cached.",
         "keep": "Keep them where they are",
         "keepHelp": "Each one is pinned to its current folder as its own cache location. Only new instances use the new folder."
-      }
+      },
+      "updateAll": "Update all"
     },
     "plan": {
       "title": "Stack plan",

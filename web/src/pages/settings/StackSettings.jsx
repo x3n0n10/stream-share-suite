@@ -148,6 +148,7 @@ export default function StackSettings() {
               onEdit={editInstance}
               onConfirmRemove={removeInstance}
               onPull={(key) => runJob(() => api.pullComponent("instance", key))}
+              onPullAll={() => runJob(() => api.pullAllInstances())}
               onRestored={() => reload()}
             />
           )}
