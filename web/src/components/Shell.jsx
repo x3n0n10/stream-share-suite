@@ -117,7 +117,11 @@ export default function Shell({ title, back, actions, children }) {
           ))}
         </nav>
         <div className="min-h-0 flex-1" />
-        {!collapsed && <VersionBlock />}
+        {!collapsed && (
+          <div className="flex min-h-0 shrink flex-col px-3 pt-4">
+            <VersionBlock />
+          </div>
+        )}
         <div className="flex flex-col gap-1 px-3 pt-4">
           {settings && (
             <NavLink viewTransition to={settings.to} title={collapsed ? t(settings.labelKey) : undefined} className={sideLink(collapsed)}>

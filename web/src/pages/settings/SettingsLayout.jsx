@@ -17,6 +17,7 @@ import Api from "./Api.jsx";
 import Appearance from "./Appearance.jsx";
 import { useSignOut } from "../../lib/useSignOut.jsx";
 import { IconSignOut } from "../../components/Icons.jsx";
+import VersionBlock from "../../components/VersionBlock.jsx";
 
 const PAGES = { stack: StackSettings, vpn: VpnSettings, aliases: AliasesSettings, general: General, backup: Backup, password: Password, api: Api, appearance: Appearance };
 const GROUPS = ["system", "suite"];
@@ -65,6 +66,10 @@ function SectionList({ sections }) {
         {t("nav.signOut")}
         <IconSignOut className="h-4 w-4 text-slate-400" />
       </button>
+      {/* The sidebar (and its version block) is desktop-only, so phones get it here. */}
+      <div className="lg:hidden">
+        <VersionBlock />
+      </div>
       {signOutDialog}
     </nav>
   );
