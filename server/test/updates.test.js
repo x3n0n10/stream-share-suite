@@ -77,6 +77,17 @@ test("upstream: commitsAhead ahead, behind and unknown", async () => {
   assert.equal(f.calls.filter((c) => c.path.endsWith("/commits/main")).length, 1, "head read once");
 });
 
+test("upstream: commitsAhead ignores commits outside the image paths", async () => {
+  const f = stubFetch({
+    "/repos/a/b/compare/aaaaaaa...main": [200, { ahead_by: 2, files: [{ filename: "README.md" }] }],
+    "/repos/a/b/compare/bbbbbbb...main": [200, { ahead_by: 1, files: [{ filename: "internal/x.go" }] }],
+    "/repos/a/b/commits/main": [200, { sha: "1234567890abcdef" }],
+  });
+  const up = createUpstream({ fetch: f });
+  assert.equal((await up.commitsAhead("a/b", "aaaaaaa", "main", ["internal/"])).ahead, false);
+  assert.equal((await up.commitsAhead("a/b", "bbbbbbb", "main", ["internal/"])).ahead, true);
+});
+
 test("upstream: 403, 429, 5xx and thrown errors throw", async () => {
   for (const status of [403, 429, 500, 503]) {
     const up = createUpstream({ fetch: stubFetch({ "/repos/a/b/releases/latest": [status, {}] }) });

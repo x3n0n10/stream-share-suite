@@ -42,10 +42,17 @@ export function createUpstream({ fetch = globalThis.fetch, userAgent = "stream-s
     },
 
     // null when GitHub does not know the commit (e.g. a local dirty build).
-    async commitsAhead(repo, sha, branch) {
+    // With `paths` (prefixes), only commits touching one of them count, for repos
+    // whose image is rebuilt only when those change.
+    async commitsAhead(repo, sha, branch, paths) {
       const body = await get(`/repos/${repo}/compare/${sha}...${branch}`);
       if (!body) return null;
-      return { ahead: body.ahead_by > 0, head: await head(repo, branch) };
+      let ahead = body.ahead_by > 0;
+      // GitHub lists at most 300 files; a longer diff is assumed to touch the image.
+      if (ahead && paths && Array.isArray(body.files) && body.files.length < 300) {
+        ahead = body.files.some((f) => paths.some((p) => f.filename.startsWith(p)));
+      }
+      return { ahead, head: await head(repo, branch) };
     },
   };
 }
