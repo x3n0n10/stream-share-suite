@@ -66,6 +66,10 @@ test("gluetun getVersion asks /v1/version with the API key and returns the versi
   assert.equal(seen.headers["x-api-key"], "gk");
 });
 
+test("gluetunVersionFrom keeps the commit of a release-branch build", () => {
+  assert.equal(gluetunVersionFrom({ version: "v3.41", commit: "2c0628eabc" }), "v3.41-g2c0628e");
+});
+
 test("gluetunVersionFrom passes a real version through", () => {
   assert.equal(gluetunVersionFrom({ version: "v3.40.0", commit: "abcdef1234" }), "v3.40.0");
 });

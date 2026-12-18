@@ -77,11 +77,13 @@ const PLACEHOLDER_VERSIONS = new Set(["", "latest", "unknown", "dev"]);
 
 export function gluetunVersionFrom(body) {
   const version = String(body?.version ?? "").trim();
+  const raw = String(body?.commit ?? "").trim();
+  const commit = raw && raw.toLowerCase() !== "unknown" ? raw.slice(0, 7) : null;
+  // A release-branch build (image tag `v3.41`) reports the branch as its version;
+  // keep the commit too, so the update check follows that branch.
+  if (/^v\d+\.\d+$/.test(version) && commit) return `${version}-g${commit}`;
   if (!PLACEHOLDER_VERSIONS.has(version.toLowerCase())) return version;
-
-  const commit = String(body?.commit ?? "").trim();
-  if (commit && commit.toLowerCase() !== "unknown") return commit.slice(0, 7);
-  return null;
+  return commit;
 }
 
 export async function getVersion(gluetun) {

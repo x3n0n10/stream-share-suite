@@ -77,6 +77,19 @@ test("upstream: commitsAhead ahead, behind and unknown", async () => {
   assert.equal(f.calls.filter((c) => c.path.endsWith("/commits/main")).length, 1, "head read once");
 });
 
+test("upstream: imageRevision reads the revision label through the index", async () => {
+  const f = stubFetch({
+    "/token": [200, { token: "t" }],
+    "/v2/a/b/manifests/latest": [200, { manifests: [{ digest: "sha256:m", platform: { os: "linux" } }] }],
+    "/v2/a/b/manifests/sha256:m": [200, { config: { digest: "sha256:c" } }],
+    "/v2/a/b/blobs/sha256:c": [200, { config: { Labels: { "org.opencontainers.image.revision": "2e32e25d6a" } } }],
+  });
+  const up = createUpstream({ fetch: f });
+  assert.equal(await up.imageRevision("a/b", "latest"), "2e32e25d6a");
+  assert.equal(f.calls[1].opts.headers.Authorization, "Bearer t");
+  assert.equal(await up.imageRevision("a/b", "nope"), null);
+});
+
 test("upstream: 403, 429, 5xx and thrown errors throw", async () => {
   for (const status of [403, 429, 500, 503]) {
     const up = createUpstream({ fetch: stubFetch({ "/repos/a/b/releases/latest": [status, {}] }) });
@@ -103,10 +116,18 @@ const row = (kind, key, version, source = "self", status = "running", image = ST
   image,
 });
 
-function fakeUpstream({ releases = {}, ahead = {}, fail = [] } = {}) {
+function fakeUpstream({ releases = {}, ahead = {}, fail = [], describe = {}, revisions = {} } = {}) {
   const asked = [];
   return {
     asked,
+    async imageRevision(image, tag) {
+      asked.push(`image ${image}:${tag}`);
+      return revisions[tag] ?? null;
+    },
+    async describe(repo, sha, tags) {
+      asked.push(`describe ${repo}@${sha} ${tags.join(",")}`);
+      return describe[sha] ?? null;
+    },
     async latestRelease(repo) {
       asked.push(repo);
       if (fail.includes(repo)) throw new Error("boom");
@@ -284,4 +305,43 @@ test("runUpdateCheck: the standard image counts under any tag or Docker Hub pref
     });
     assert.deepEqual(r.rows, { "gluetun:": "v3.41.0" }, image);
   }
+});
+
+test("runUpdateCheck: a commit is named after its release and shown as such", async () => {
+  const versions = { suite: { version: "1.0.0" }, components: [row("gluetun", "g", "2c0628e")] };
+  const upstream = fakeUpstream({
+    releases: { "qdm12/gluetun": "v3.41.3" },
+    describe: { "2c0628e": "v3.41.0-405-g2c0628e" },
+  });
+  const result = await runUpdateCheck({ versions, upstream, now: () => NOW });
+  assert.ok(upstream.asked.includes("describe qdm12/gluetun@2c0628e v3.41.3,v3.41.0"));
+  assert.deepEqual(result.described["gluetun:g"], { sha: "2c0628e", text: "v3.41.0-405-g2c0628e" });
+  assert.equal(withUpdates(versions).components[0].version, "v3.41.0-405-g2c0628e");
+  // A different running commit is not renamed.
+  const other = { ...versions, components: [row("gluetun", "g", "f51da40")] };
+  assert.equal(withUpdates(other).components[0].version, "f51da40");
+});
+
+test("runUpdateCheck: Gluetun commits are compared with the published image", async () => {
+  const versions = {
+    suite: { version: "1.0.0" },
+    components: [row("gluetun", "a", "2c0628e"), row("gluetun", "b", "v3.40-gabc1234"), row("gluetun", "c", "2e32e25")],
+  };
+  const upstream = fakeUpstream({ revisions: { latest: "2e32e25d6a", "v3.40": "abc1234ff" } });
+  const result = await runUpdateCheck({ versions, upstream, now: () => NOW });
+  assert.deepEqual(result.rows, { "gluetun:a": "2e32e25" });
+  assert.ok(upstream.asked.includes("image qdm12/gluetun:v3.40"));
+  assert.ok(upstream.asked.some((a) => a.endsWith("v3.40.0")), "branch minor is a describe base");
+});
+
+test("upstream: describe names the commit after the first matching tag", async () => {
+  const f = stubFetch({
+    "/repos/a/b/compare/v2.0.1...abc1234": [200, { status: "diverged" }],
+    "/repos/a/b/compare/v2.0.0...abc1234": [200, { status: "ahead", ahead_by: 5 }],
+    "/repos/a/b/compare/v1.0.0...def5678": [200, { status: "identical" }],
+  });
+  const up = createUpstream({ fetch: f });
+  assert.equal(await up.describe("a/b", "abc1234", ["v2.0.1", "v2.0.0"]), "v2.0.0-5-gabc1234");
+  assert.equal(await up.describe("a/b", "def5678", ["v1.0.0"]), "v1.0.0");
+  assert.equal(await up.describe("a/b", "def5678", ["v9.0.0"]), null);
 });
