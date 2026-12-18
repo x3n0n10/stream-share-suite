@@ -12,12 +12,9 @@ const RESULT_SETTING = "update_check_result";
 const REPOS = {
   suite: { repo: "x3n0n10/stream-share-suite", branch: "main" },
   instance: { repo: "x3n0n10/stream-share", branch: "master" },
-  // Gluetun's CI only publishes :latest when these change (.github/workflows/ci.yml).
-  gluetun: {
-    repo: "qdm12/gluetun",
-    branch: "master",
-    paths: [".github/workflows/ci.yml", "cmd/", "internal/", "pkg/", ".dockerignore", ".golangci.yml", "Dockerfile", "go.mod", "go.sum"],
-  },
+  // Gluetun's :latest is not rebuilt for every master commit, so its newest
+  // build is read from the registry instead of the branch head.
+  gluetun: { repo: "qdm12/gluetun", branch: "master", ghcr: "qdm12/gluetun" },
   caddy: { repo: "caddyserver/caddy", branch: null },
 };
 
@@ -121,7 +118,11 @@ export async function runUpdateCheck({ versions, upstream, now = () => new Date(
       const bare = tag.replace(/^v/, "");
       return t.parsed.hasV ? `v${bare}` : bare;
     }
-    const r = await upstream.commitsAhead(t.repo, t.parsed.sha, t.branch, t.paths);
+    if (t.ghcr) {
+      const rev = await upstream.imageRevision(t.ghcr, t.branch === REPOS[kind].branch ? "latest" : t.branch);
+      return rev && !rev.startsWith(t.parsed.sha) ? rev.slice(0, 7) : null;
+    }
+    const r = await upstream.commitsAhead(t.repo, t.parsed.sha, t.branch);
     return r?.ahead ? r.head : null;
   }
 

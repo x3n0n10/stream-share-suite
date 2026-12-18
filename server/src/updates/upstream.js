@@ -34,7 +34,34 @@ export function createUpstream({ fetch = globalThis.fetch, userAgent = "stream-s
     return heads.get(key);
   }
 
+  async function registry(url, token, accept) {
+    const res = await fetch(url, {
+      headers: { Accept: accept, ...(token && { Authorization: `Bearer ${token}` }) },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`ghcr.io answered ${res.status}`);
+    return res.json();
+  }
+
   return {
+    // The full commit a ghcr.io image tag was built from (its
+    // org.opencontainers.image.revision label), or null when the tag or label is missing.
+    async imageRevision(image, tag) {
+      const base = `https://ghcr.io/v2/${image}`;
+      const { token } = await registry(`https://ghcr.io/token?scope=repository:${image}:pull`, null, "application/json");
+      const INDEX = "application/vnd.oci.image.index.v1+json,application/vnd.docker.distribution.manifest.list.v2+json";
+      const MANIFEST = "application/vnd.oci.image.manifest.v1+json,application/vnd.docker.distribution.manifest.v2+json";
+      let manifest = await registry(`${base}/manifests/${tag}`, token, `${INDEX},${MANIFEST}`);
+      if (manifest?.manifests) {
+        const pick = manifest.manifests.find((m) => m.platform?.os !== "unknown") ?? manifest.manifests[0];
+        manifest = pick && (await registry(`${base}/manifests/${pick.digest}`, token, MANIFEST));
+      }
+      if (!manifest?.config?.digest) return null;
+      const config = await registry(`${base}/blobs/${manifest.config.digest}`, token, "application/json");
+      return config?.config?.Labels?.["org.opencontainers.image.revision"] || null;
+    },
+
     // `git describe` for a commit against the first of `tags` it equals or descends
     // from ("v3.41.0-405-g2c0628e"), or null when it does neither.
     async describe(repo, sha, tags) {
@@ -53,17 +80,10 @@ export function createUpstream({ fetch = globalThis.fetch, userAgent = "stream-s
     },
 
     // null when GitHub does not know the commit (e.g. a local dirty build).
-    // With `paths` (prefixes), only commits touching one of them count, for repos
-    // whose image is rebuilt only when those change.
-    async commitsAhead(repo, sha, branch, paths) {
+    async commitsAhead(repo, sha, branch) {
       const body = await get(`/repos/${repo}/compare/${sha}...${branch}`);
       if (!body) return null;
-      let ahead = body.ahead_by > 0;
-      // GitHub lists at most 300 files; a longer diff is assumed to touch the image.
-      if (ahead && paths && Array.isArray(body.files) && body.files.length < 300) {
-        ahead = body.files.some((f) => paths.some((p) => f.filename.startsWith(p)));
-      }
-      return { ahead, head: await head(repo, branch) };
+      return { ahead: body.ahead_by > 0, head: await head(repo, branch) };
     },
   };
 }

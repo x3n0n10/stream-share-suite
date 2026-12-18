@@ -11,14 +11,16 @@ function versionText(row, t) {
   if (row.status === "stopped") return { text: t("versions.stopped"), muted: true };
   if (!row.version) return { text: t("versions.unknown"), muted: true };
   if (row.source === "image-id") return { text: t("versions.image", { version: row.version }), muted: true };
-  return { text: row.version, muted: false };
+  // A described commit ("v3.41.0-405-g2c0628e") reads as "v3.41.0+405"; the full form is the tooltip.
+  const m = /^(v?\d+\.\d+\.\d+)-(\d+)-g[0-9a-f]+$/.exec(row.version);
+  return { text: m ? `${m[1]}+${m[2]}` : row.version, full: m ? row.version : undefined, muted: false };
 }
 
-function Row({ label, text, muted, running, latest }) {
+function Row({ label, text, full, muted, running, latest }) {
   const { t } = useTranslation();
   return (
     <li
-      title={latest ? t("versions.updateAvailableVersion", { latest }) : undefined}
+      title={latest ? t("versions.updateAvailableVersion", { latest }) : full}
       className="flex items-center justify-between gap-2"
     >
       <span className="flex min-w-0 items-center gap-1.5">
@@ -111,12 +113,13 @@ export default function VersionBlock() {
               />
             )}
             {(data.components ?? []).map((row) => {
-              const { text, muted } = versionText(row, t);
+              const { text, full, muted } = versionText(row, t);
               return (
                 <Row
                   key={`${row.kind}:${row.key}`}
                   label={row.label}
                   text={text}
+                  full={full}
                   muted={muted}
                   running={row.status === "running"}
                   latest={row.latest}

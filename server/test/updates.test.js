@@ -77,15 +77,17 @@ test("upstream: commitsAhead ahead, behind and unknown", async () => {
   assert.equal(f.calls.filter((c) => c.path.endsWith("/commits/main")).length, 1, "head read once");
 });
 
-test("upstream: commitsAhead ignores commits outside the image paths", async () => {
+test("upstream: imageRevision reads the revision label through the index", async () => {
   const f = stubFetch({
-    "/repos/a/b/compare/aaaaaaa...main": [200, { ahead_by: 2, files: [{ filename: "README.md" }] }],
-    "/repos/a/b/compare/bbbbbbb...main": [200, { ahead_by: 1, files: [{ filename: "internal/x.go" }] }],
-    "/repos/a/b/commits/main": [200, { sha: "1234567890abcdef" }],
+    "/token": [200, { token: "t" }],
+    "/v2/a/b/manifests/latest": [200, { manifests: [{ digest: "sha256:m", platform: { os: "linux" } }] }],
+    "/v2/a/b/manifests/sha256:m": [200, { config: { digest: "sha256:c" } }],
+    "/v2/a/b/blobs/sha256:c": [200, { config: { Labels: { "org.opencontainers.image.revision": "2e32e25d6a" } } }],
   });
   const up = createUpstream({ fetch: f });
-  assert.equal((await up.commitsAhead("a/b", "aaaaaaa", "main", ["internal/"])).ahead, false);
-  assert.equal((await up.commitsAhead("a/b", "bbbbbbb", "main", ["internal/"])).ahead, true);
+  assert.equal(await up.imageRevision("a/b", "latest"), "2e32e25d6a");
+  assert.equal(f.calls[1].opts.headers.Authorization, "Bearer t");
+  assert.equal(await up.imageRevision("a/b", "nope"), null);
 });
 
 test("upstream: 403, 429, 5xx and thrown errors throw", async () => {
@@ -114,10 +116,14 @@ const row = (kind, key, version, source = "self", status = "running", image = ST
   image,
 });
 
-function fakeUpstream({ releases = {}, ahead = {}, fail = [], describe = {} } = {}) {
+function fakeUpstream({ releases = {}, ahead = {}, fail = [], describe = {}, revisions = {} } = {}) {
   const asked = [];
   return {
     asked,
+    async imageRevision(image, tag) {
+      asked.push(`image ${image}:${tag}`);
+      return revisions[tag] ?? null;
+    },
     async describe(repo, sha, tags) {
       asked.push(`describe ${repo}@${sha} ${tags.join(",")}`);
       return describe[sha] ?? null;
@@ -316,13 +322,16 @@ test("runUpdateCheck: a commit is named after its release and shown as such", as
   assert.equal(withUpdates(other).components[0].version, "f51da40");
 });
 
-test("runUpdateCheck: a release-branch build follows its branch", async () => {
-  const versions = { suite: { version: "1.0.0" }, components: [row("gluetun", "g", "v3.40-gabc1234")] };
-  const calls = [];
-  const upstream = { ...fakeUpstream(), async commitsAhead(repo, sha, branch) { calls.push(branch); return null; } };
-  await runUpdateCheck({ versions, upstream, now: () => NOW });
-  assert.deepEqual(calls, ["v3.40"]);
-  assert.ok(upstream.asked.some((a) => a.endsWith("v3.40.0")));
+test("runUpdateCheck: Gluetun commits are compared with the published image", async () => {
+  const versions = {
+    suite: { version: "1.0.0" },
+    components: [row("gluetun", "a", "2c0628e"), row("gluetun", "b", "v3.40-gabc1234"), row("gluetun", "c", "2e32e25")],
+  };
+  const upstream = fakeUpstream({ revisions: { latest: "2e32e25d6a", "v3.40": "abc1234ff" } });
+  const result = await runUpdateCheck({ versions, upstream, now: () => NOW });
+  assert.deepEqual(result.rows, { "gluetun:a": "2e32e25" });
+  assert.ok(upstream.asked.includes("image qdm12/gluetun:v3.40"));
+  assert.ok(upstream.asked.some((a) => a.endsWith("v3.40.0")), "branch minor is a describe base");
 });
 
 test("upstream: describe names the commit after the first matching tag", async () => {
