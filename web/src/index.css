@@ -188,13 +188,13 @@ body { background: var(--ground) fixed; }
   .wizard-step { animation: vt-fade-in 150ms ease both; }
 }
 
-/* Plan button nudge when the plan has pending changes. */
+/* Plan button nudge: a 0.6s wiggle, then a 5s pause, until the plan is opened. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes wiggle {
-    0%, 100% { transform: rotate(0); }
-    15%, 45% { transform: rotate(-4deg); }
-    30%, 60% { transform: rotate(4deg); }
-    75% { transform: rotate(-2deg); }
+    0%, 10.7%, 100% { transform: rotate(0); }
+    1.6%, 4.8% { transform: rotate(-4deg); }
+    3.2%, 6.4% { transform: rotate(4deg); }
+    8% { transform: rotate(-2deg); }
   }
-  .animate-wiggle { animation: wiggle 0.6s ease-in-out 0.2s 2; }
+  .animate-wiggle { animation: wiggle 5.6s ease-in-out 0.2s infinite; }
 }
