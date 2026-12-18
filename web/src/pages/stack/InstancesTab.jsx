@@ -6,6 +6,7 @@ import SchemaForm from "../../components/SchemaForm.jsx";
 import UseProviderCredentialsButton, { CopyProviderCredentialsButton } from "../../components/UseProviderCredentialsButton.jsx";
 import { IconRefresh, IconEdit, IconTrash } from "../../components/Icons.jsx";
 import { api } from "../../lib/api.js";
+import { useUpdates } from "../../lib/updates.jsx";
 import { previewContainerName } from "../../lib/containerName.js";
 import HistoryPanel from "./HistoryPanel.jsx";
 import { Trans, useTranslation } from "react-i18next";
@@ -238,6 +239,7 @@ export default function InstancesTab({
   onRestored,
 }) {
   const { t } = useTranslation();
+  const { versions } = useUpdates();
   const [adding, setAdding] = useState(false);
   const [addFields, setAddFields] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -314,6 +316,10 @@ export default function InstancesTab({
     await onConfirmRemove(target.key, { dropDatabase: drop });
   }
 
+  const updatable = new Set(
+    (versions?.components ?? []).filter((c) => c.kind === "instance" && c.latest).map((c) => c.key)
+  );
+
   return (
     <div className="flex flex-col gap-4">
       {settings && (
@@ -373,15 +379,17 @@ export default function InstancesTab({
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
-                    <button
-                      onClick={() => onPull(instance.key)}
-                      disabled={busy}
-                      aria-label={t("stack.card.checkUpdates")}
-                      title={t("stack.instances.checkUpdatesTitle")}
-                      className="rounded-lg p-1.5 text-accent-600 hover:bg-accent-50 disabled:opacity-50 dark:text-accent-400 dark:hover:bg-accent-900/30"
-                    >
-                      <IconRefresh className="h-4 w-4" />
-                    </button>
+                    {updatable.has(instance.key) && (
+                      <button
+                        onClick={() => onPull(instance.key)}
+                        disabled={busy}
+                        aria-label={t("stack.card.checkUpdates")}
+                        title={t("stack.instances.checkUpdatesTitle")}
+                        className="rounded-lg p-1.5 text-accent-600 hover:bg-accent-50 disabled:opacity-50 dark:text-accent-400 dark:hover:bg-accent-900/30"
+                      >
+                        <IconRefresh className="h-4 w-4" />
+                      </button>
+                    )}
                     <button
                       onClick={() => toggleEditing(instance.key)}
                       disabled={busy}
