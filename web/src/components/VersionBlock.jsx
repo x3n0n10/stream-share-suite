@@ -74,7 +74,7 @@ export default function VersionBlock() {
     // The nav above never shrinks below its content, so this block is what
     // gives up height on a short screen (min-h-0 + a scrolling list) rather
     // than pushing Sign out off the bottom.
-    <div className="flex min-h-0 shrink flex-col px-3 pt-4">
+    <div className="flex min-h-0 shrink flex-col">
       <div className="flex min-h-0 flex-col rounded-xl bg-slate-50 p-3 text-xs dark:bg-slate-800/50">
         <button
           onClick={toggle}
