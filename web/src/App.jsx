@@ -36,6 +36,8 @@ function AppInner() {
       const c = await api.config();
       setConfig(c);
       document.title = c.title;
+      // iOS uses this as the home screen app name.
+      document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute("content", c.title);
     } catch {
       // A 401 here is already handled by the unauthorized handler below; any
       // other failure should still leave the shell usable.
