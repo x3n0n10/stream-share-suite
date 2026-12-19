@@ -489,6 +489,14 @@
             "false": "Uit"
           }
         },
+        "radioCardEnabled": {
+          "label": "Radiozenderkaart",
+          "help": "Toon het logo en de naam van de zender als afbeelding op radiokanalen, zodat spelers zonder radiomodus geen zwart scherm tonen. Zoekt logo's op via radio-browser.info.",
+          "options": {
+            "true": "Aan",
+            "false": "Uit"
+          }
+        },
         "healthCheckEnabled": {
           "label": "De provider van deze instance bewaken",
           "help": "Laat de VPN-watchdog (zie de VPN-pagina) de tunnel opnieuw verbinden wanneer de provider van deze instance het huidige uitgangs-IP blokkeert.",

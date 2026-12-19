@@ -305,6 +305,18 @@ export const INSTANCE_SCHEMA = {
       default: "true",
       group: "Now playing",
     },
+    {
+      key: "radioCardEnabled",
+      ...PASS_THROUGH_DISABLES,
+      envVar: "RADIO_CARD_ENABLED",
+      label: "Radio station card",
+      help: "Show the station's logo and name as a picture on radio channels, so players without a radio mode don't show a black screen. Looks logos up on radio-browser.info.",
+      type: "select",
+      options: ["false", "true"],
+      optionLabels: { true: "On", false: "Off" },
+      default: "false",
+      group: "Now playing",
+    },
 
     // --- health check ---------------------------------------------------------
     //

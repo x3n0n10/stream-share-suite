@@ -489,6 +489,14 @@
             "false": "Off"
           }
         },
+        "radioCardEnabled": {
+          "label": "Radio station card",
+          "help": "Show the station's logo and name as a picture on radio channels, so players without a radio mode don't show a black screen. Looks logos up on radio-browser.info.",
+          "options": {
+            "true": "On",
+            "false": "Off"
+          }
+        },
         "healthCheckEnabled": {
           "label": "Watch this instance's provider",
           "help": "Lets the VPN watchdog (see the VPN page) reconnect the tunnel when this instance's provider blocks the current exit IP.",

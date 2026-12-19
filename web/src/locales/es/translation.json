@@ -495,6 +495,14 @@
             "false": "Desactivado"
           }
         },
+        "radioCardEnabled": {
+          "label": "Tarjeta de emisora de radio",
+          "help": "Muestra el logotipo y el nombre de la emisora como imagen en los canales de radio, para que los reproductores sin modo radio no muestren una pantalla negra. Busca los logotipos en radio-browser.info.",
+          "options": {
+            "true": "Activado",
+            "false": "Desactivado"
+          }
+        },
         "healthCheckEnabled": {
           "label": "Vigilar el proveedor de esta instancia",
           "help": "Permite que el watchdog de VPN (consulta la página VPN) reconecte el túnel cuando el proveedor de esta instancia bloquea la IP de salida actual.",
