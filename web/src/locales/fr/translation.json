@@ -495,6 +495,14 @@
             "false": "Désactivé"
           }
         },
+        "radioCardEnabled": {
+          "label": "Carte de station radio",
+          "help": "Affiche le logo et le nom de la station sous forme d'image sur les chaînes radio, afin que les lecteurs sans mode radio n'affichent pas un écran noir. Recherche les logos sur radio-browser.info.",
+          "options": {
+            "true": "Activé",
+            "false": "Désactivé"
+          }
+        },
         "healthCheckEnabled": {
           "label": "Surveiller le fournisseur de cette instance",
           "help": "Permet au watchdog VPN (voir la page VPN) de reconnecter le tunnel lorsque le fournisseur de cette instance bloque l'IP de sortie actuelle.",

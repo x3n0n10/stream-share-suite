@@ -793,6 +793,11 @@ test("errorSlateRetryMaxMinutes is overridable", () => {
   assert.equal(env.ERROR_SLATE_RETRY_MAX_MINUTES, "30");
 });
 
+test("radioCardEnabled defaults off and renders RADIO_CARD_ENABLED", () => {
+  assert.equal(renderEnv(INSTANCE_SCHEMA, PROVIDER).RADIO_CARD_ENABLED, "false");
+  assert.equal(renderEnv(INSTANCE_SCHEMA, { ...PROVIDER, radioCardEnabled: "true" }).RADIO_CARD_ENABLED, "true");
+});
+
 test("renderEnv emits CATCHUP_PAUSE_GRACE_MINUTES only when catchup is on", () => {
   const on = renderEnv(INSTANCE_SCHEMA, { ...PROVIDER, catchupEnabled: "true" });
   assert.equal(on.CATCHUP_PAUSE_GRACE_MINUTES, "5");
@@ -812,7 +817,7 @@ test("pass-through disables the features it turns off, in the form", () => {
   const keys = [
     "vodCacheEnabled", "catchupEnabled", "catchupDurationHours", "catchupPauseGraceMinutes",
     "errorSlateEnabled", "errorSlateMessages", "errorSlateRetryMaxMinutes", "fallbacks",
-    "streamTechProbeEnabled", "discordEnabled", "discordBotToken", "discordAdminRoleId",
+    "streamTechProbeEnabled", "radioCardEnabled", "discordEnabled", "discordBotToken", "discordAdminRoleId",
   ];
   for (const key of keys) {
     assert.deepEqual(fields.find((f) => f.key === key).disabledWhen, { key: "passThrough", equals: "true" }, key);

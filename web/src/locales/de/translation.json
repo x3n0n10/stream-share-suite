@@ -489,6 +489,14 @@
             "false": "Aus"
           }
         },
+        "radioCardEnabled": {
+          "label": "Radiosender-Karte",
+          "help": "Zeigt Logo und Name des Senders als Bild auf Radiokanälen, damit Player ohne Radiomodus keinen schwarzen Bildschirm zeigen. Sucht Logos über radio-browser.info.",
+          "options": {
+            "true": "An",
+            "false": "Aus"
+          }
+        },
         "healthCheckEnabled": {
           "label": "Anbieter dieser Instanz überwachen",
           "help": "Lässt den VPN-Watchdog (siehe VPN-Seite) den Tunnel neu verbinden, wenn der Anbieter dieser Instanz die aktuelle Exit-IP blockiert.",
