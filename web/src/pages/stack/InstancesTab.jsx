@@ -342,7 +342,7 @@ export default function InstancesTab({
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("stack.instances.subtitle", { first: portBand?.first, last: portBand?.last })}</p>
           </div>
           <div className="flex items-center gap-2">
-            {instances.length > 1 && updatable.size > 0 && (
+            {instances.length > 0 && (
               <Button tone="ghost" onClick={onPullAll} disabled={busy}>
                 {t("stack.instances.updateAll")}
               </Button>
