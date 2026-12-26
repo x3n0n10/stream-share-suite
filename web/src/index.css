@@ -141,9 +141,9 @@ body { background: var(--ground) fixed; }
   box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-hi);
 }
 .beams-fade { background: linear-gradient(to bottom, transparent 0, transparent 10vh, var(--ground-solid) 45vh); }
-/* 16px stops iOS zooming on focus; desktop keeps its sizes. */
+/* 16px stops iOS zooming on focus; !important beats text-sm and similar utilities. Desktop keeps its sizes. */
 @media (max-width: 1023px) {
-  input, select, textarea { font-size: 16px; }
+  input, select, textarea { font-size: 16px !important; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: var(--glass-solid); }
@@ -197,4 +197,13 @@ body { background: var(--ground) fixed; }
     8% { transform: rotate(-2deg); }
   }
   .animate-wiggle { animation: wiggle 5.6s ease-in-out 0.2s infinite; }
+}
+
+/* Home screen app: bars run edge to edge like native iOS chrome. */
+@media (max-width: 1023px) {
+  .standalone .app-topbar { margin: 0; border-radius: 0; border-width: 0 0 1px; }
+  .standalone .app-tabbar { left: 0; right: 0; bottom: 0; border-radius: 0; border-width: 0.5px 0 0; }
+  /* iOS tab bar metrics: 49pt row, icon on top, 10pt label. */
+  .standalone .app-tabbar > a { height: 49px; justify-content: flex-start; gap: 1px; padding: 5px 0 0; border-radius: 0; }
+  .standalone .app-tabbar > a svg { width: 26px; height: 26px; }
 }
