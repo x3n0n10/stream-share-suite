@@ -200,10 +200,10 @@ body { background: var(--ground) fixed; }
 }
 
 /* Home screen app: bars run edge to edge like native iOS chrome. */
-@media (display-mode: standalone) and (max-width: 1023px) {
-  .app-topbar { margin: 0; border-radius: 0; border-width: 0 0 1px; }
-  .app-tabbar { left: 0; right: 0; bottom: 0; border-radius: 0; border-width: 0.5px 0 0; }
+@media (max-width: 1023px) {
+  .standalone .app-topbar { margin: 0; border-radius: 0; border-width: 0 0 1px; }
+  .standalone .app-tabbar { left: 0; right: 0; bottom: 0; border-radius: 0; border-width: 0.5px 0 0; }
   /* iOS tab bar metrics: 49pt row, icon on top, 10pt label. */
-  .app-tabbar > a { height: 49px; justify-content: flex-start; gap: 1px; padding: 5px 0 0; border-radius: 0; }
-  .app-tabbar > a svg { width: 26px; height: 26px; }
+  .standalone .app-tabbar > a { height: 49px; justify-content: flex-start; gap: 1px; padding: 5px 0 0; border-radius: 0; }
+  .standalone .app-tabbar > a svg { width: 26px; height: 26px; }
 }

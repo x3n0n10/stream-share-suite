@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 
 const THRESHOLD = 70;
-const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 
 // Home screen apps have no browser pull-to-refresh, so add one there.
 export default function PullToRefresh() {
   const [pull, setPull] = useState(0);
   useEffect(() => {
-    if (!standalone()) return;
+    if (!document.documentElement.classList.contains("standalone")) return;
     let startY = null;
     let dist = 0;
     const start = (e) => { startY = window.scrollY <= 0 ? e.touches[0].clientY : null; dist = 0; };

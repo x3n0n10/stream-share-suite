@@ -8,6 +8,10 @@ import "./index.css";
 
 const router = createBrowserRouter(routes);
 installNavDirection(router, document.documentElement);
+// iOS home screen apps installed via the Apple meta tags report navigator.standalone,
+// but WebKit only matches (display-mode: standalone) when a web manifest asks for it.
+const standalone = navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
+document.documentElement.classList.toggle("standalone", standalone);
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
