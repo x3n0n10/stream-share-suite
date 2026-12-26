@@ -187,15 +187,8 @@ export default function Shell({ title, back, actions, children }) {
               }`
             }
           >
-            {({ isActive }) => (
-              <>
-                <DestIcon item={d} />
-                {t(d.labelKey)}
-                {isActive && (
-                  <span aria-hidden="true" className="absolute -bottom-1.5 h-0 w-0 border-x-[6px] border-b-[6px] border-x-transparent border-b-accent-500" />
-                )}
-              </>
-            )}
+            <DestIcon item={d} />
+            {t(d.labelKey)}
           </NavLink>
         ))}
       </nav>
