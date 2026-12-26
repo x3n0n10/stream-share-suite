@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PullToRefresh from "./PullToRefresh.jsx";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { DESTINATIONS, isVisible } from "../lib/nav.js";
@@ -99,6 +100,7 @@ export default function Shell({ title, back, actions, children }) {
 
   return (
     <div className="min-h-dvh">
+      <PullToRefresh />
       {/* Desktop sidebar */}
       <aside
         style={{ viewTransitionName: "sidebar" }}
@@ -144,7 +146,7 @@ export default function Shell({ title, back, actions, children }) {
         {/* Top bar */}
         <header
           style={{ viewTransitionName: "topbar" }}
-          className="glass-strong sticky top-0 z-20 mx-3 mt-0 box-content flex h-14 items-center justify-between gap-3 rounded-b-2xl px-4 pt-[env(safe-area-inset-top)] lg:mx-4 lg:mt-3 lg:rounded-2xl"
+          className="glass-strong app-topbar sticky top-0 z-20 mx-3 mt-0 box-content flex h-14 items-center justify-between gap-3 rounded-b-2xl px-4 pt-[env(safe-area-inset-top)] lg:mx-4 lg:mt-3 lg:rounded-2xl"
         >
           <div className="flex min-w-0 items-center gap-2">
             {back ? (
@@ -171,7 +173,7 @@ export default function Shell({ title, back, actions, children }) {
       <nav
         aria-label={t("nav.main")}
         style={{ viewTransitionName: "tabbar", paddingBottom: "env(safe-area-inset-bottom)" }}
-        className="glass-strong fixed inset-x-3 bottom-3 z-30 flex rounded-2xl lg:hidden"
+        className="glass-strong app-tabbar fixed inset-x-3 bottom-3 z-30 flex rounded-2xl lg:hidden"
       >
         {items.map((d) => (
           <NavLink
