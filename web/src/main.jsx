@@ -12,6 +12,12 @@ installNavDirection(router, document.documentElement);
 // but WebKit only matches (display-mode: standalone) when a web manifest asks for it.
 const standalone = navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
 document.documentElement.classList.toggle("standalone", standalone);
+// iOS cold-starts home screen apps with fixed bottom bars placed a status bar too high,
+// and only re-lays them out on scroll. A 1px scroll nudge triggers that right away.
+if (standalone) {
+  const nudge = () => requestAnimationFrame(() => { window.scrollBy(0, 1); window.scrollBy(0, -1); });
+  window.addEventListener("pageshow", nudge);
+}
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
